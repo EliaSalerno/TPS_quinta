@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obiettivi Miniprogetto — Quaderno Web 5ª</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8F2326',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A83636',
+        'on-primary-container': '#FFEDEB',
+        'secondary': '#93B7F0',
+        'on-secondary': '#0A2244',
+        'secondary-container': '#1D3154',
+        'on-secondary-container': '#D6E4FF',
+        'tertiary': '#E09F67',
+        'on-tertiary': '#3A1E05',
+        'tertiary-container': '#4D2C10',
+        'on-tertiary-container': '#FFE3C9',
+        'success': '#6CD4AD',
+        'on-success': '#093626',
+        'success-container': '#13382C',
+        'on-success-container': '#B2ECD6',
+        'error': '#FF8984',
+        'on-error': '#5C090D',
+        'error-container': '#4D1619',
+        'on-error-container': '#FFDAD7',
+        'background': '#0B121E',
+        'on-background': '#E6EDF7',
+        'surface': '#0B121E',
+        'surface-dim': '#080E17',
+        'surface-bright': '#1E2B42',
+        'surface-container-lowest': '#111B2E',
+        'surface-container-low': '#142035',
+        'surface-container': '#19263E',
+        'surface-container-high': '#202F4B',
+        'surface-container-highest': '#283959',
+        'on-surface': '#E6EDF7',
+        'on-surface-variant': '#A9B8CE',
+        'outline': '#7D8FA8',
+        'outline-variant': '#2C3B57',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Outfit:wght@500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-gradient-to-br from-surface via-surface-container-low to-surface-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="ObiettiviMiniprogetto.html" class="inline-flex items-center gap-3 text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Quaderno Web 5ª</span>
+            <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">HTML · CSS · JavaScript</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigazione principale" class="flex items-center gap-2">
+          <a href="ObiettiviMiniprogetto.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary-container text-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Obiettivi</span>
+          </a>
+          <a href="../quiz/QuizVerifica.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quiz di verifica</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 md:py-10 flex flex-col gap-7">
+
+      <!-- Light Fluid Intro & Inline Progress -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">Classe 5ª Informatica · Miniprogetto</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Obiettivi del percorso web</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Segui le fasi su HTML, CSS e JavaScript e passa ai quiz quando vuoi verificare.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 bg-surface-container-lowest border border-outline-variant rounded-md px-4 py-3 shrink-0">
+          <div class="flex flex-col gap-1.5 min-w-[140px]">
+            <div class="flex items-center justify-between gap-3">
+              <span id="progress-caption" class="font-code text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">33% completato</span>
+              <span id="progress-badge" class="shrink-0 whitespace-nowrap font-code text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">2 / 6</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div id="progress-bar" class="h-full rounded-full bg-primary transition-colors duration-surface-enter ease-surface-enter" style="width: 33%;"></div>
+            </div>
+          </div>
+
+          <a href="../quiz/QuizVerifica.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Vai ai quiz</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <section aria-label="Filtra obiettivi per fase" class="flex flex-wrap items-center justify-between gap-4 border-y border-outline-variant py-3.5">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Fasi">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">Tutte le fasi (6)</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="HTML" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">Fase 1 · HTML</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="CSS" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">Fase 2 · CSS</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="JS" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">Fase 3 · JS</span>
+          </button>
+        </div>
+
+        <span id="visible-count" class="font-code text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Mostrati 6 obiettivi</span>
+      </section>
+
+      <!-- Compact Visual Objective Cards Grid -->
+      <section aria-label="Elenco obiettivi" id="objectives-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="HTML" data-goal-id="goal-html-1" data-completed="true" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUBRYHVJWKdEtnEljQM7288c9HuIX2jxLYk-p4Z9plk01k4M4RpmWDKMEqrmZVt34Iex-BeCBZa9DPEv_F3bzqgqC0Jc6lSQbyx6dO6aVf4d-pp4-CIQscDKUmWlNr-nJqONV2oijaVHxaquZWv7pox_tw1hnnTQ84u1wNchqyulWGEE8JU61N4IChyFNH8ttDGyyhbwbCeiYFrXS60yn2FyPwarHEWjii3UN5h6YkisnxZrOFcq8x9cs7" alt="Illustrazione struttura semantica HTML" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 1 · HTML</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-code text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span>Completato</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Struttura semantica</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface-container-low text-secondary border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Riapri</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="CSS" data-goal-id="goal-css-1" data-completed="true" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJ_Lhyqy_3ow3yRXDLLNaxw2bCvRTKUXo3alYDIHtjSb2easx-tjvKViquCVb7DFtQKV4K6ru_O3C7451PbsOteH8WPyj-coGbENj3dJn5bKOFqfTwqw4baX8I-iQC11EUyMWS_zJ2dhdlIzBjNMvNPiDSju96ddxYJguiwhvPXyW2COqy3yMxpgjCZk5oTtvulB6EVoXE1wZmMM5agzfIedgKfu1LV8YBKN_VCOOJXAQrYww" alt="Illustrazione griglie fluide CSS Grid" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 2 · CSS</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-code text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span>Completato</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Griglie CSS Grid</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface-container-low text-secondary border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Riapri</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="CSS" data-goal-id="goal-css-2" data-completed="false" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA826Eu56Jhtud58tb96_SaQj4Q23sx72Q33jfmjxG1kpbey5Dooye9n7Ofh9T8NZiCi40SJzwXB7MxkBUBSeIuKWFzshHKZAYmNV14pRiQ91PjANta2ADkqEi7ZNgHVGZtmil-MQ3szkyAT4KUkoJoX3Vn4GZJzKIHU49LyT4gvarKLpwrr0V31xDvC2E71tPOh4yFGB35WHLmMYI1CCxsr1VOZrGWLmZ8NHTUeDhBmiqObGjJ-rhrVu2k" alt="Illustrazione variabili e colori CSS" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 2 · CSS</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm" data-design-text-token="label-sm">
+                <span>In corso</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Variabili e temi</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Completa</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="JS" data-goal-id="goal-js-1" data-completed="false" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa9uaVqw8NpKpEPGVCcyrTzl4-bJT5KImvksDA94pni4_gjJXTmSKiqP_cI307-KIRscgAGDAbbZuoalgq8Uda3m2Yq2IL3pVe6fUf0XQ7eUb5UgUhcj37rRbjEM8HHK3o4PrqwuNM80dh3HzREL0n9LPrqNnxY1ClPvT-ykdvX9N4YG_bGmNi4P5lvnj7qE2QFawXy6N6Q4NBZ2-Q8dwnHTcj7MuaV3nEG2VMZMv-orJMzw" alt="Illustrazione eventi DOM in JavaScript" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 3 · JS</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm" data-design-text-token="label-sm">
+                <span>In corso</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Eventi e DOM</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Completa</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="HTML" data-goal-id="goal-html-2" data-completed="false" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiBuZrXvAqNugbohYXLV9K540V2MrHBeGxi9xi5T5CbLaNlygs0CENdexl-esKOtApSpV5oVILSrhi4i3BkB8cpexMyEkkWxOaTwWqGeoLhqOdzNd3oWlnh_jUodHgEnBRvyV-1rTRrJbKcsVNfdGnxEORTS07VQAw0HZg1q5cxRSAls77lBl_TqYk0SjrK4i5d7u4fhjEtvuBU8UWXqRTr1Q8awBDsqteI7N7HomU2GOcniCXNw" alt="Illustrazione validazione form HTML5" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 1 · HTML</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-code text-label-sm" data-design-text-token="label-sm">
+                <span>Da iniziare</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Validazione form</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Completa</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-module="JS" data-goal-id="goal-js-2" data-completed="false" class="goal-card bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2IjCTAzmwhtWEAQ77ZsmEf-rbdDpE_Mj3RQpiuchC8F6NGtyrk0SULngZ0oUuJf61FMGkGZYOP9Bhyl9pfitn9OTLz5kU5LM0CGFJWKxvoCx2h4hBCb14_8CitZWrICkm2hxpk_mbcyO2OCxdDH-3ZdPDdBnqVdGhraQhhOv8m0J7z7-2_8GRWMuLWN8WzYdwlsI7sbdckL8Kh2CLKDBl6djABZAgDQOTN7fyZgqj8dMsUhtYfwk" alt="Illustrazione salvataggio dati JSON e localStorage" class="w-full h-28 object-cover rounded">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">FASE 3 · JS</span>
+              <span class="status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-code text-label-sm" data-design-text-token="label-sm">
+                <span>Da iniziare</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Salvataggio JSON</h3>
+          </div>
+          <footer class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+            <a href="../dettaglio-attivita/DettaglioAttivita.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Risorse →</a>
+            <button type="button" class="toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Completa</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Direct Callout Card to Quiz Page -->
+      <section aria-label="Accesso alla verifica">
+        <a href="../quiz/QuizVerifica.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-1">
+            <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">PASSO SUCCESSIVO</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pronto per i quiz?</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Metti alla prova HTML, CSS e JavaScript nella pagina dedicata.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary self-start md:self-center shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Inizia il quiz</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared App Shell Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest mt-auto">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Template didattico HTML · CSS · JS — Classe 5ª Informatica</span>
+        <a href="../quiz/QuizVerifica.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Vai alla pagina Quiz →</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'quaderno_web_5a_goals';
+      const cards = Array.from(document.querySelectorAll('.goal-card'));
+      const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+      const progressBadge = document.getElementById('progress-badge');
+      const progressBar = document.getElementById('progress-bar');
+      const progressCaption = document.getElementById('progress-caption');
+      const visibleCount = document.getElementById('visible-count');
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors in sandboxed preview
+        }
+      }
+
+      function renderCardState(card, completed) {
+        card.dataset.completed = completed ? 'true' : 'false';
+        const pill = card.querySelector('.status-pill');
+        const btn = card.querySelector('.toggle-goal-btn');
+        const btnLabel = btn.querySelector('span');
+
+        if (completed) {
+          pill.className = 'status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-code text-label-sm';
+          pill.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span><span>Completato</span>';
+          btn.className = 'toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-surface-container-low text-secondary border border-outline-variant hover:bg-surface-container transition-colors duration-state-change ease-state-change';
+          btnLabel.textContent = 'Riapri';
+        } else {
+          pill.className = 'status-pill shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm';
+          pill.innerHTML = '<span>In corso</span>';
+          btn.className = 'toggle-goal-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change';
+          btnLabel.textContent = 'Completa';
+        }
+      }
+
+      function updateProgress() {
+        const total = cards.length;
+        const done = cards.filter(c => c.dataset.completed === 'true').length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        progressBadge.textContent = done + ' / ' + total;
+        progressBar.style.width = pct + '%';
+        progressCaption.textContent = pct + '% completato';
+      }
+
+      const saved = loadSavedState();
+      if (saved) {
+        cards.forEach(card => {
+          const id = card.dataset.goalId;
+          if (Object.prototype.hasOwnProperty.call(saved, id)) {
+            renderCardState(card, Boolean(saved[id]));
+          }
+        });
+      }
+      updateProgress();
+
+      cards.forEach(card => {
+        const btn = card.querySelector('.toggle-goal-btn');
+        btn.addEventListener('click', () => {
+          const nextState = card.dataset.completed !== 'true';
+          renderCardState(card, nextState);
+          updateProgress();
+          const stateMap = {};
+          cards.forEach(c => {
+            stateMap[c.dataset.goalId] = c.dataset.completed === 'true';
+          });
+          saveState(stateMap);
+        });
+      });
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const target = chip.dataset.filter;
+          filterChips.forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change'
+              : 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+
+          let shown = 0;
+          cards.forEach(card => {
+            const match = target === 'all' || card.dataset.module === target;
+            card.classList.toggle('hidden', !match);
+            if (match) shown++;
+          });
+          visibleCount.textContent = shown === 1 ? 'Mostrato 1 obiettivo' : 'Mostrati ' + shown + ' obiettivi';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

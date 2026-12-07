@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcolatrice a pulsanti — Quaderno Web 5ª</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="app-shell header-inner">
+        <a class="brand" href="#obiettivi" data-target="obiettivi">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Quaderno Web 5ª</span>
+            <span class="brand-sub">Calcolatrice a pulsanti · JS</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Navigazione principale">
+          <a href="#obiettivi" data-target="obiettivi">Attività</a>
+          <a href="#quiz" data-target="quiz">Quiz di verifica</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-shell main">
+      <section class="page-intro" aria-label="Introduzione">
+        <span class="eyebrow">Classe 5ª Informatica · Attività 2</span>
+        <h1>Calcolatrice a pulsanti</h1>
+        <p>Durata: circa 5-6 ore. Prerequisiti: <code>getElementById</code>, <code>.value</code>, <code>.textContent</code>, <code>addEventListener</code>, <code>Number()</code>, <code>if/else</code>, funzioni, oggetti semplici, Console (F12).</p>
+        <p>Costruiremo una calcolatrice non scientifica <strong>simile a quella reale</strong>: solo pulsanti (niente <code>&lt;select&gt;</code>), display che si aggiorna, operazioni concatenate e gestione degli errori. Prima di usare ogni nuovo strumento JavaScript lo spiegheremo in teoria.</p>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary" data-target="obiettivi">Inizia dall'attività</button>
+          <button type="button" class="btn btn-secondary" data-target="quiz">Vai al quiz finale</button>
+        </div>
+      </section>
+
+      <nav class="card-index" aria-label="Indice delle card">
+        <button type="button" class="index-chip is-active" data-target="obiettivi" aria-current="true">Obiettivi</button>
+        <button type="button" class="index-chip" data-target="teoria" aria-current="false">Teoria</button>
+        <button type="button" class="index-chip" data-target="base" aria-current="false">HTML e CSS</button>
+        <button type="button" class="index-chip" data-target="passo1" aria-current="false">Passo 1</button>
+        <button type="button" class="index-chip" data-target="passo2" aria-current="false">Passo 2</button>
+        <button type="button" class="index-chip" data-target="passo3" aria-current="false">Passo 3</button>
+        <button type="button" class="index-chip" data-target="passo4" aria-current="false">Passo 4</button>
+        <button type="button" class="index-chip" data-target="passo5" aria-current="false">Passo 5</button>
+        <button type="button" class="index-chip" data-target="errori" aria-current="false">Errori comuni</button>
+        <button type="button" class="index-chip" data-target="esercizi" aria-current="false">Esercizi</button>
+        <button type="button" class="index-chip" data-target="test" aria-current="false">Collaudo</button>
+        <button type="button" class="index-chip" data-target="quiz" aria-current="false">Quiz</button>
+        <div class="card-progress">
+          <span id="card-progress-caption">Card 1 di 12</span>
+          <div class="progress-track" aria-hidden="true">
+            <div id="card-progress-bar" class="progress-fill" style="width: 8%;"></div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="cards">
+
+        <!-- CARD 1: OBIETTIVI -->
+        <article class="card" id="obiettivi" tabindex="-1">
+          <header class="card-head">
+            <span class="eyebrow">Card 1 · Cosa costruiamo</span>
+            <h2>Obiettivi</h2>
+          </header>
+          <p>In questa attività passerai da "un click, un calcolo" (Attività 1) a un'applicazione con <strong>stato</strong>: la calcolatrice deve ricordare cosa è stato premuto prima, come fa quella del telefono.</p>
+
+          <h3>Il prodotto finale</h3>
+          <p>Una pagina con display e tastierino (cifre, virgola, <code>+ − × ÷</code>, <code>=</code>, <code>C</code>, <code>⌫</code>, <code>±</code>, <code>%</code>) che gestisce operazioni concatenate, errori e numeri decimali. Le operazioni si scelgono con <strong>pulsanti</strong>, non con un menu a tendina.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Riga</th><th>Col 1</th><th>Col 2</th><th>Col 3</th><th>Col 4</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>C</code></td><td><code>⌫</code></td><td><code>%</code></td><td><code>÷</code></td></tr>
+                <tr><td>2</td><td><code>7</code></td><td><code>8</code></td><td><code>9</code></td><td><code>×</code></td></tr>
+                <tr><td>3</td><td><code>4</code></td><td><code>5</code></td><td><code>6</code></td><td><code>−</code></td></tr>
+                <tr><td>4</td><td><code>1</code></td><td><code>2</code></td><td><code>3</code></td><td><code>+</code></td></tr>
+                <tr><td>5</td><td><code>±</code></td><td><code>0</code></td><td><code>,</code></td><td><code>=</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Funzioni che avrà la calcolatrice</h3>
+          <ul>
+            <li>Inserimento cifre e numeri a più cifre (max 12 cifre).</li>
+            <li>Virgola decimale (una sola per numero) mostrata in formato italiano.</li>
+            <li>Quattro operazioni con <strong>esecuzione immediata</strong> (es. <code>2 + 3 × 4 =</code> dà <code>20</code>).</li>
+            <li>Cambio operatore al volo, uguale, cancella tutto (<code>C</code>), backspace (<code>⌫</code>), cambio segno (<code>±</code>), percentuale (<code>%</code>).</li>
+            <li>Gestione divisione per zero (<code>Errore</code>) e ripartenza pulita.</li>
+            <li>Operatore attivo evidenziato e supporto tastiera fisica (estensione).</li>
+          </ul>
+
+          <h3>Come lavoreremo (metodo)</h3>
+          <p>Per ogni passo useremo lo stesso schema: <strong>obiettivo</strong> → <strong>teoria del concetto nuovo</strong> → <strong>codice con pochi blank</strong> → <strong>test</strong> → <strong>perché funziona</strong>. Non useremo scorciatoie pericolose come <code>eval()</code>: la logica la scriviamo noi, così la capiamo davvero.</p>
+
+          <div class="note">
+            <p><strong>Regola d'oro:</strong> prima cambia lo <em>stato</em> (le variabili che ricordano), poi aggiorna il <em>display</em>. Una sola funzione, <code>updateDisplay()</code>, si occupa di mostrare il risultato sullo schermo.</p>
+          </div>
+        </article>
+
+        <!-- CARD 2: TEORIA -->
+        <article class="card" id="teoria" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 2 · Teoria (nuovi strumenti)</span>
+            <h2>Teoria: 4 strumenti nuovi (più 2 concetti chiave)</h2>
+          </header>
+          <p>Qui sotto trovi <strong>solo</strong> gli strumenti nuovi rispetto all'Attività 1. Per ognuno: cosa è, come si scrive, un esempio in un contesto <em>diverso</em> dalla calcolatrice, e perché ci servirà. Leggi questa card prima di scrivere codice.</p>
+
+          <h3>1. Selezionare tanti elementi: <code>querySelectorAll</code> e <code>forEach</code></h3>
+          <p><strong>Problema.</strong> Nella calcolatrice ci sono 20 pulsanti. Con <code>getElementById</code> dovremmo fare 20 variabili e 20 <code>addEventListener</code>: tanto codice ripetuto e facile da sbagliare.</p>
+          <p><strong>Teoria — <code>document.querySelectorAll(selettore)</code>.</strong> È un metodo dell'oggetto <code>document</code> (la pagina). Riceve una stringa con un <strong>selettore CSS</strong> e restituisce una <em>NodeList</em>: una raccolta (una lista) di tutti gli elementi che corrispondono. Se non trova nulla, restituisce una lista vuota (non <code>null</code>).</p>
+          <ul>
+            <li><code>document.querySelectorAll(".key")</code> → tutti gli elementi con classe <code>key</code>.</li>
+            <li><code>document.querySelector("#display")</code> → il <em>primo</em> elemento che corrisponde (uno solo, oppure <code>null</code>). È l'alternativa "CSS" a <code>getElementById</code>.</li>
+          </ul>
+          <p><strong>Teoria — <code>forEach</code>.</strong> La NodeList ha il metodo <code>forEach</code>, che esegue una funzione <strong>una volta per ogni elemento</strong> della lista. La funzione riceve come parametro l'elemento corrente (puoi chiamarlo come vuoi).</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — esempio (contesto: 3 pallini colorati)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;button class="dot" id="d1"&gt;Rosso&lt;/button&gt;
+&lt;button class="dot" id="d2"&gt;Verde&lt;/button&gt;
+&lt;button class="dot" id="d3"&gt;Blu&lt;/button&gt;
+&lt;p id="chosen"&gt;Nessuno&lt;/p&gt;
+
+&lt;script&gt;
+  // 1) Seleziono TUTTI i pulsanti con classe "dot"
+  const dots = document.querySelectorAll(".dot");
+  const chosen = document.getElementById("chosen");
+
+  // 2) forEach: per OGNI pulsante eseguo la stessa istruzione
+  dots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      chosen.textContent = "Hai scelto: " + dot.textContent;
+    });
+  });
+&lt;/script&gt;</code></pre>
+          </div>
+          <p><strong>Come leggerlo:</strong> "per ogni <code>dot</code> dentro <code>dots</code>, aggiungi un ascoltatore di click". Tre pulsanti, una sola regola.</p>
+          <p><strong>Perché serve nel progetto:</strong> la calcolatrice ha 20 tasti con classe <code>key</code>; con <code>querySelectorAll(".key")</code> + <code>forEach</code> li colleghiamo tutti in poche righe.</p>
+
+          <h3>2. Attributi <code>data-*</code> e <code>dataset</code></h3>
+          <p><strong>Problema.</strong> I tasti fanno cose diverse (cifra, operatore, cancella...). Dare un <code>id</code> a ciascuno e scrivere 20 funzioni separate sarebbe scomodo.</p>
+          <p><strong>Teoria — attributi <code>data-*</code>.</strong> HTML permette di creare attributi personalizzati che iniziano con <code>data-</code>. Sono attributi "su misura" per portare informazioni leggibili da JavaScript. Esempio: <code>data-action="digit"</code>, <code>data-value="7"</code>.</p>
+          <p><strong>Teoria — <code>element.dataset</code>.</strong> In JavaScript ogni elemento ha la proprietà <code>dataset</code>, un oggetto che raccoglie tutti i suoi <code>data-*</code>. Il nome perde il prefisso <code>data-</code> e diventa una proprietà: <code>data-action</code> → <code>dataset.action</code>, <code>data-value</code> → <code>dataset.value</code>. Il valore è sempre una <strong>stringa</strong>. Se l'attributo non esiste, ottieni <code>undefined</code>.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — esempio (contesto: pulsanti lingua)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;button class="lang" data-lang="it"&gt;Italiano&lt;/button&gt;
+&lt;button class="lang" data-lang="en"&gt;English&lt;/button&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const buttons = document.querySelectorAll(".lang");
+  const msg = document.getElementById("msg");
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      // Leggo l'informazione "nascosta" nel data-attribute
+      const code = button.dataset.lang; // "it" oppure "en"
+      if (code === "it") {
+        msg.textContent = "Ciao!";
+      } else {
+        msg.textContent = "Hello!";
+      }
+    });
+  });
+&lt;/script&gt;</code></pre>
+          </div>
+          <p><strong>Perché serve nel progetto:</strong> ogni tasto porta <code>data-action</code> (che tipo di tasto è: <code>digit</code>, <code>operator</code>, <code>equals</code>...) e, quando serve, <code>data-value</code> (es. <code>"7"</code>, <code>"+"</code>). Una sola funzione legge questi dati e decide cosa fare. Nota: tasti come <code>C</code> o <code>=</code> non hanno <code>data-value</code> (non gli serve), quindi il loro <code>dataset.value</code> sarà <code>undefined</code>.</p>
+
+          <h3>3. Lo "stato" dell'applicazione</h3>
+          <p><strong>Problema.</strong> Nell'Attività 1 ogni click leggeva i due input e calcolava subito. Qui invece l'utente preme i tasti <em>uno alla volta</em>: dopo aver premuto <code>7</code> e poi <code>+</code> la calcolatrice deve <em>ricordarsi</em> il 7 e il fatto che l'operazione è una somma, in attesa del secondo numero.</p>
+          <p><strong>Teoria — stato.</strong> Lo <strong>stato</strong> è l'insieme delle variabili che descrivono "la situazione attuale" dell'applicazione. È la memoria a breve termine della calcolatrice. Per la nostra calcolatrice lo stato è:</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — lo stato</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>let currentInput = "0";       // cosa c'è sul display (stringa)
+let previousValue = null;     // il primo numero, già convertito (numero) o null
+let operator = null;          // "+", "-", "*", "/" oppure null
+let waitingForSecond = false; // true = il prossimo tasto cifra ricomincia da capo
+let hasError = false;         // true = sul display c'è un errore</code></pre>
+          </div>
+          <p><strong>Tipi usati (importante):</strong> <code>"0"</code> è una <strong>stringa</strong> (testo) → serve per attaccare le cifre in coda. <code>null</code> significa "nessun valore / niente" (lo usiamo per dire "non c'è un operatore in sospeso"). <code>true</code>/<code>false</code> sono <strong>booleani</strong> (sì/no). <code>previousValue</code> quando esiste è un <strong>numero</strong>.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — esempio (contesto: contatore +/-)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;p id="count"&gt;0&lt;/p&gt;
+&lt;button id="plus"&gt;+1&lt;/button&gt;
+&lt;button id="reset"&gt;Azzera&lt;/button&gt;
+
+&lt;script&gt;
+  const countEl = document.getElementById("count");
+  const plusBtn = document.getElementById("plus");
+  const resetBtn = document.getElementById("reset");
+
+  // STATO: la variabile che "ricorda" il valore attuale
+  let count = 0;
+
+  function updateDisplay() {
+    countEl.textContent = String(count); // mostra lo stato
+  }
+
+  plusBtn.addEventListener("click", function () {
+    count = count + 1;  // 1) cambio lo stato
+    updateDisplay();     // 2) aggiorno il display
+  });
+
+  resetBtn.addEventListener("click", function () {
+    count = 0;           // 1) cambio lo stato
+    updateDisplay();     // 2) aggiorno il display
+  });
+&lt;/script&gt;</code></pre>
+          </div>
+          <p><strong>Perché serve nel progetto:</strong> senza stato la calcolatrice "dimenticherebbe" il primo numero quando premi l'operatore. Lo stato è ciò che la rende una calcolatrice vera.</p>
+
+          <h3>4. Il pattern "cambio lo stato → aggiorno il display"</h3>
+          <p><strong>Teoria.</strong> È una regola di organizzazione del codice: le funzioni che rispondono ai tasti <strong>non</strong> toccano direttamente il DOM a caso. Fanno solo due cose: (1) modificano le variabili di stato, (2) chiamano <code>updateDisplay()</code>. La funzione <code>updateDisplay()</code> è l'<em>unica</em> che scrive sullo schermo.</p>
+          <p><strong>Perché è utile:</strong> se il display è sbagliato, sai subito dove guardare (una funzione sola). Se dimentichi di aggiornare, il bug è evidente e lo correggi in un punto.</p>
+          <p><strong>Perché serve nel progetto:</strong> useremo esattamente questo schema in ogni funzione (<code>inputDigit</code>, <code>chooseOperator</code>, <code>equals</code>, ecc.).</p>
+
+          <h3>5. <code>switch / case / break / default</code></h3>
+          <p><strong>Teoria.</strong> <code>switch</code> è una struttura di controllo che confronta un valore con più casi possibili. È un'alternativa più leggibile a tanti <code>if / else if</code> quando controlli <em>la stessa variabile</em> contro valori diversi.</p>
+          <ul>
+            <li><code>switch (espressione)</code> → valuta l'espressione una volta.</li>
+            <li><code>case "digit":</code> → se il valore è <code>"digit"</code>, esegui il codice sotto.</li>
+            <li><code>break;</code> → esci dallo switch. <strong>Se lo dimentichi</strong>, l'esecuzione "cade" nel case successivo (fall-through), un bug classico.</li>
+            <li><code>default:</code> → (opzionale) eseguito se nessun case corrisponde.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — esempio (contesto: semaforo)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>const color = "green";
+let message;
+
+switch (color) {
+  case "red":
+    message = "Stop";
+    break;
+  case "yellow":
+    message = "Attenzione";
+    break;
+  case "green":
+    message = "Vai";
+    break;
+  default:
+    message = "Colore sconosciuto";
+}
+
+console.log(message); // "Vai"</code></pre>
+          </div>
+          <p><strong>Perché serve nel progetto:</strong> lo useremo due volte: in <code>handleKey()</code> per scegliere l'azione in base a <code>data-action</code>, e in <code>calculate()</code> per scegliere l'operazione matematica (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>).</p>
+
+          <h3>6. Funzione anonima nel listener (e perché <em>non</em> mettere le parentesi)</h3>
+          <p><strong>Teoria.</strong> <code>addEventListener</code> vuole come secondo argomento una <strong>funzione</strong> da eseguire <em>più tardi</em>, quando avviene l'evento. Ci sono due modi per passarla:</p>
+          <ul>
+            <li><code>button.addEventListener("click", resetCalculator);</code> → passo il <em>nome</em> della funzione (senza parentesi). Corretto quando la funzione non ha bisogno di argomenti.</li>
+            <li><code>button.addEventListener("click", function () { handleKey(key); });</code> → creo una <strong>funzione anonima</strong> (senza nome) che, quando verrà chiamata, eseguirà <code>handleKey(key)</code>. Serve quando devo passare un argomento.</li>
+          </ul>
+          <p><strong>L'errore tipico:</strong></p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — sbagliato vs giusto</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// SBAGLIATO: le parentesi ESEGUONO subito handleKey(key)
+key.addEventListener("click", handleKey(key));
+
+// GIUSTO: passo una funzione che eseguirà handleKey(key) al momento del click
+key.addEventListener("click", function () {
+  handleKey(key);
+});</code></pre>
+          </div>
+          <p><strong>Perché serve nel progetto:</strong> nel ciclo <code>forEach</code> dobbiamo dire "quando clicchi <em>questo</em> tasto, chiama <code>handleKey</code> passando proprio <em>questo</em> tasto". Per questo ci serve la funzione anonima.</p>
+
+          <div class="note">
+            <p><strong>Riepilogo:</strong> sai selezionare molti elementi (<code>querySelectorAll</code> + <code>forEach</code>), leggere dati dai tasti (<code>dataset</code>), ricordare la situazione (stato), aggiornare lo schermo in un punto solo (<code>updateDisplay</code>), scegliere tra casi (<code>switch</code>) e collegare eventi con argomenti (funzione anonima). Nei prossimi passi useremo tutti questi strumenti.</p>
+          </div>
+        </article>
+
+        <!-- CARD 3: BASE -->
+        <article class="card" id="base" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 3 · Pronti: HTML e CSS</span>
+            <h2>Pronti: HTML e CSS (da copiare così com'è)</h2>
+          </header>
+          <p>In questa card non scriviamo ancora la logica JavaScript: prepariamo la struttura. È importante capire <em>cosa</em> c'è nella pagina e <em>perché</em>, perché il JS funzionerà solo se conosce bene gli elementi su cui agisce.</p>
+
+          <h3>Ragionamento: come abbiamo progettato la calcolatrice</h3>
+          <ol>
+            <li><strong>Interfaccia prima della logica.</strong> Disegniamo display e tasti in HTML/CSS, così vediamo subito il risultato e abbiamo elementi reali da agganciare.</li>
+            <li><strong>Niente <code>&lt;select&gt;</code> per le operazioni.</strong> Una calcolatrice vera usa pulsanti: ogni tasto è un <code>&lt;button&gt;</code> con un <code>data-action</code> che descrive il suo ruolo.</li>
+            <li><strong>Un solo punto di verità (lo stato).</strong> Le variabili JS ricorderanno numero corrente, operando precedente, operatore e situazione (aspetto il secondo numero? c'è un errore?). Le funzioni cambiano lo stato; una sola funzione aggiorna il display.</li>
+            <li><strong>Azioni piccole e chiare.</strong> Una funzione per le cifre, una per la virgola, una per gli operatori, una per l'uguale, ecc. Questo rende il codice facile da testare e da correggere.</li>
+            <li><strong>Casi limite gestiti esplicitamente.</strong> Divisione per zero, doppia virgola, più zeri iniziali, backspace, decimali imprecisi: li trattiamo uno per uno.</li>
+          </ol>
+
+          <h3>Struttura file</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">Cartella</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>calcolatrice/
+├── index.html   (fornito)
+├── style.css    (fornito)
+└── app.js       (lo scrivi tu, passo per passo)</code></pre>
+          </div>
+
+          <h3>HTML completo (copia)</h3>
+          <p>Osserva le scelte: il display è un <code>&lt;div&gt;</code> (non un <code>&lt;input&gt;</code>) perché lo aggiorniamo noi via JS; ogni tasto ha <code>data-action</code> e, quando serve, <code>data-value</code> e <code>data-key</code> (per la tastiera fisica). Nessun <code>id</code> per ogni tasto: useremo la classe <code>.key</code>.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">index.html</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="it"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Calcolatrice&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="calculator"&gt;
+    &lt;div class="screen"&gt;
+      &lt;div id="expression" class="expression" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;div id="display" class="display" role="status" aria-live="polite"&gt;0&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="keys" class="keys"&gt;
+      &lt;button class="key key-function" data-action="clear" data-key="Escape"&gt;C&lt;/button&gt;
+      &lt;button class="key key-function" data-action="backspace" data-key="Backspace" aria-label="Cancella ultima cifra"&gt;⌫&lt;/button&gt;
+      &lt;button class="key key-function" data-action="percent" data-key="%" aria-label="Percentuale"&gt;%&lt;/button&gt;
+      &lt;button class="key key-operator" data-action="operator" data-value="/" data-key="/" aria-label="Diviso"&gt;÷&lt;/button&gt;
+
+      &lt;button class="key" data-action="digit" data-value="7" data-key="7"&gt;7&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="8" data-key="8"&gt;8&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="9" data-key="9"&gt;9&lt;/button&gt;
+      &lt;button class="key key-operator" data-action="operator" data-value="*" data-key="*" aria-label="Per"&gt;×&lt;/button&gt;
+
+      &lt;button class="key" data-action="digit" data-value="4" data-key="4"&gt;4&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="5" data-key="5"&gt;5&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="6" data-key="6"&gt;6&lt;/button&gt;
+      &lt;button class="key key-operator" data-action="operator" data-value="-" data-key="-" aria-label="Meno"&gt;−&lt;/button&gt;
+
+      &lt;button class="key" data-action="digit" data-value="1" data-key="1"&gt;1&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="2" data-key="2"&gt;2&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="3" data-key="3"&gt;3&lt;/button&gt;
+      &lt;button class="key key-operator" data-action="operator" data-value="+" data-key="+" aria-label="Più"&gt;+&lt;/button&gt;
+
+      &lt;button class="key key-function" data-action="sign" aria-label="Cambia segno"&gt;±&lt;/button&gt;
+      &lt;button class="key" data-action="digit" data-value="0" data-key="0"&gt;0&lt;/button&gt;
+      &lt;button class="key" data-action="decimal" data-key="." aria-label="Virgola"&gt;,&lt;/button&gt;
+      &lt;button class="key key-equals" data-action="equals" data-key="Enter" aria-label="Uguale"&gt;=&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+
+          <h3>Teoria applicata: leggere la mappa dei <code>data-*</code></h3>
+          <p>Prima di usare <code>dataset</code> nel JS, guardiamo cosa c'è nell'HTML:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tasto</th><th>data-action</th><th>data-value</th><th>data-key</th><th>Perché</th></tr></thead>
+              <tbody>
+                <tr><td><code>7</code></td><td><code>digit</code></td><td><code>7</code></td><td><code>7</code></td><td>action dice "è una cifra"; value dice "quale cifra"</td></tr>
+                <tr><td><code>+</code></td><td><code>operator</code></td><td><code>+</code></td><td><code>+</code></td><td>action dice "è un operatore"; value dice "quale"</td></tr>
+                <tr><td><code>=</code></td><td><code>equals</code></td><td><em>(assente)</em></td><td><code>Enter</code></td><td>non serve un value: l'azione è unica</td></tr>
+                <tr><td><code>C</code></td><td><code>clear</code></td><td><em>(assente)</em></td><td><code>Escape</code></td><td>stessa cosa: azione unica</td></tr>
+                <tr><td><code>,</code></td><td><code>decimal</code></td><td><em>(assente)</em></td><td><code>.</code></td><td>useremo la virgola visiva ma il valore interno sarà il punto</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Quindi in JS leggeremo <code>key.dataset.action</code> per decidere <em>cosa fare</em> e <code>key.dataset.value</code> per sapere <em>quale cifra/operatore</em>. Se <code>data-value</code> non c'è, <code>dataset.value</code> sarà <code>undefined</code> (e va bene: non ci serve).</p>
+
+          <h3>CSS completo (copia)</h3>
+          <p>Il CSS crea la griglia 4 colonne con <code>display: grid</code> e dà lo stile ai tasti. Nota la classe <code>.active</code> sull'operatore: la useremo dal JS con <code>classList.toggle</code>.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">style.css</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>:root {
+  --bg: #eef1f6; --body: #ffffff; --screen: #101826; --screen-ink: #f2f6ff; --screen-mute: #8fa0bb;
+  --key: #e6eaf2; --key-ink: #1b2430; --fn: #cfd7e6; --op: #2457d6; --op-ink: #ffffff; --accent: #ffb703;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e131c; --body: #1a2230; --key: #2a3547; --key-ink: #e8edf5; --fn: #3a4760; --op: #5b8cff; --op-ink: #0b0f17; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); font-family: system-ui, "Segoe UI", sans-serif; }
+.calculator { width: min(92vw, 360px); background: var(--body); padding: 16px; border-radius: 18px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
+.screen { background: var(--screen); color: var(--screen-ink); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; text-align: right; overflow: hidden; }
+.expression { min-height: 1.4em; color: var(--screen-mute); font-size: 1rem; }
+.display { font-size: 2.4rem; line-height: 1.2; overflow-x: auto; white-space: nowrap; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.key { font: inherit; font-size: 1.3rem; padding: 16px 0; border: 0; border-radius: 12px; background: var(--key); color: var(--key-ink); cursor: pointer; }
+.key:hover { filter: brightness(1.06); }
+.key:active { transform: scale(.96); }
+.key:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.key-function { background: var(--fn); }
+.key-operator, .key-equals { background: var(--op); color: var(--op-ink); }
+.key-operator.active { background: var(--accent); color: #1b2430; }
+@media (prefers-reduced-motion: reduce) { .key:active { transform: none; } }</code></pre>
+          </div>
+
+          <div class="note">
+            <p><strong>Checkpoint:</strong> apri <code>index.html</code> nel browser. Devi vedere la calcolatrice con i tasti. Cliccandoli non succede ancora nulla: è normale, manca <code>app.js</code>.</p>
+          </div>
+        </article>
+
+        <!-- CARD 4: PASSO 1 -->
+        <article class="card" id="passo1" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 4 · Passo 1</span>
+            <h2>Passo 1: display e cifre</h2>
+          </header>
+          <p><strong>Obiettivo:</strong> mostrare sul display le cifre che l'utente preme, costruendo numeri a più cifre.</p>
+
+          <h3>Teoria prima del codice</h3>
+          <p><strong>1) <code>const</code> e <code>let</code>.</strong> Sono due modi per dichiarare variabili (ES6).</p>
+          <ul>
+            <li><code>const</code> (costante): il riferimento non può essere riassegnato. Lo usiamo per gli elementi DOM e i valori fissi (<code>MAX_DIGITS</code>), perché l'elemento "display" sarà sempre quello.</li>
+            <li><code>let</code>: la variabile può cambiare valore. Lo usiamo per lo <em>stato</em> (<code>currentInput</code> cambierà a ogni tasto).</li>
+            <li><code>var</code> è il vecchio modo: <strong>non lo usiamo</strong> (ha regole di visibilità più confuse).</li>
+          </ul>
+          <p><strong>2) <code>document.getElementById("id")</code>.</strong> Già visto nell'Attività 1: restituisce l'oggetto dell'elemento con quell'id, oppure <code>null</code> se non esiste.</p>
+          <p><strong>3) <code>document.querySelectorAll(".key")</code> e <code>forEach</code>.</strong> Visti nella teoria: selezionano tutti i tasti e permettono di ciclare su ciascuno.</p>
+          <p><strong>4) Definire una funzione.</strong> <code>function nome(parametro) { ... }</code> crea una funzione. Il <strong>parametro</strong> è una variabile locale che riceve il valore passato alla chiamata. Esempio: <code>inputDigit("7")</code> → dentro la funzione <code>digit</code> vale <code>"7"</code>.</p>
+          <p><strong>5) <code>if / else if / else</code> e confronti.</strong> <code>if</code> esegue un blocco solo se la condizione è vera. <code>===</code> confronta valore <em>e</em> tipo (confronto stretto, quello da usare). <code>=</code> invece assegna (errore comune!).</p>
+          <p><strong>6) Stringhe: concatenazione e <code>length</code>.</strong> Con le stringhe l'operatore <code>+</code> concatena: <code>"1" + "2"</code> dà <code>"12"</code>. La proprietà <code>.length</code> restituisce il numero di caratteri: <code>"125".length</code> vale <code>3</code>. Questo ci permette di costruire il numero cifra per cifra.</p>
+          <p><strong>7) Metodo <code>replace</code> sulle stringhe.</strong> <code>stringa.replace(".", ",")</code> restituisce una <strong>nuova</strong> stringa in cui la prima occorrenza di <code>"."</code> è sostituita con <code>","</code>. La stringa originale non viene modificata (le stringhe in JS sono immutabili). Lo useremo per mostrare la virgola italiana.</p>
+          <p><strong>8) <code>element.textContent</code>.</strong> Proprietà che legge/scrive il testo dentro un elemento. Scrivendo <code>display.textContent = "12"</code> il display mostra 12.</p>
+
+          <h3>Ragionamento</h3>
+          <p>Quando l'utente preme una cifra dobbiamo decidere: il display è "0"? allora lo sostituisco. Sto iniziando un numero nuovo dopo un operatore? lo sostituisco. Altrimenti aggiungo la cifra in coda (concatenazione). Inoltre limitiamo a 12 cifre per non far uscire il testo dallo schermo. Dopo ogni modifica chiamiamo <code>updateDisplay()</code>.</p>
+
+          <h3>Codice (completa i 4 blank <code>___</code>)</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">app.js — Passo 1</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// ===== 1) Elementi della pagina =====
+const display = document.getElementById("display");
+const keys = document.___(" .key"); // seleziona tutti i tasti (selettore CSS di classe)
+
+// ===== 2) Stato della calcolatrice =====
+let currentInput = "0"; // numero che si sta scrivendo (stringa)
+const MAX_DIGITS = 12;
+
+// ===== 3) Aggiorna il display (unico punto che scrive sullo schermo) =====
+function updateDisplay() {
+  // Mostro la virgola italiana al posto del punto interno
+  display.textContent = currentInput.replace(".", ",");
+}
+
+// ===== 4) Azione: inserimento cifra =====
+function inputDigit(digit) {
+  if (currentInput === "0") {
+    // sostituisco lo zero iniziale con la cifra premuta
+    currentInput = ___;
+  } else if (currentInput.length &lt; MAX_DIGITS) {
+    // concateno la cifra in coda (stringa + stringa)
+    currentInput = currentInput + ___;
+  }
+  // se ho già 12 cifre, ignoro il tasto
+}
+
+// ===== 5) Gestione click sui tasti =====
+function handleKey(key) {
+  const action = key.dataset.___; // leggiamo il tipo di tasto (digit, operator, ...)
+  const value = key.dataset.value;
+
+  if (action === "digit") {
+    inputDigit(value);
+  }
+  updateDisplay();
+}
+
+// Collego tutti i tasti: per ogni tasto ascolto il click
+keys.___(function (key) {
+  key.addEventListener("click", function () {
+    handleKey(key);
+  });
+});
+
+// Mostro lo stato iniziale
+updateDisplay();</code></pre>
+          </div>
+
+          <h3>Cosa deve succedere (test)</h3>
+          <ul>
+            <li>Premi <code>7</code> → display <code>7</code> (lo zero viene sostituito).</li>
+            <li>Premi <code>1</code>, <code>2</code>, <code>3</code> → display <code>123</code>.</li>
+            <li>Premi tanti zeri all'inizio: <code>0</code>, <code>0</code>, <code>7</code> → deve restare <code>7</code> (niente <code>007</code>).</li>
+          </ul>
+
+          <h3>Perché funziona così</h3>
+          <p><code>currentInput</code> è una <strong>stringa</strong> proprio per poter fare <code>currentInput + digit</code> (concatenazione). Se fosse un numero, <code>1 + 2</code> farebbe <code>3</code> (somma) invece di <code>"12"</code>. Il controllo <code>currentInput === "0"</code> evita gli zeri iniziali inutili. <code>updateDisplay()</code> è l'unica funzione che tocca il DOM: questo rende il flusso prevedibile.</p>
+
+          <details>
+            <summary>Riservato al docente — soluzioni Passo 1</summary>
+            <p>Blank nell'ordine: <code>querySelectorAll</code> · <code>digit</code> · <code>digit</code> · <code>action</code> · <code>forEach</code>.</p>
+          </details>
+        </article>
+
+        <!-- CARD 5: PASSO 2 -->
+        <article class="card" id="passo2" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 5 · Passo 2</span>
+            <h2>Passo 2: virgola, C, ⌫, ±</h2>
+          </header>
+          <p><strong>Obiettivo:</strong> completare l'inserimento dei numeri (virgola decimale) e aggiungere i tasti di correzione: azzera, cancella ultima cifra, cambia segno.</p>
+
+          <h3>Teoria prima del codice</h3>
+          <p><strong>1) Metodo <code>includes()</code> (stringhe).</strong> <code>stringa.includes(sottoStringa)</code> restituisce <code>true</code> se la sotto-stringa è contenuta, altrimenti <code>false</code>. Esempio: <code>"3.14".includes(".")</code> → <code>true</code>; <code>"35".includes(".")</code> → <code>false</code>. Ci serve per impedire due virgole nello stesso numero.</p>
+          <p><strong>2) Metodo <code>slice()</code> (stringhe).</strong> Estrae una parte della stringa senza modificarla. <code>stringa.slice(inizio, fine)</code>: <code>fine</code> è escluso; un indice negativo conta dalla fine. Esempio: <code>"125".slice(0, -1)</code> → <code>"12"</code> (toglie l'ultimo carattere). <code>"-7".slice(1)</code> → <code>"7"</code> (dal carattere 1 in poi).</p>
+          <p><strong>3) Metodo <code>startsWith()</code> (stringhe).</strong> <code>stringa.startsWith(prefisso)</code> restituisce <code>true</code> se la stringa inizia con quel prefisso. Esempio: <code>"-7".startsWith("-")</code> → <code>true</code>.</p>
+          <p><strong>4) <code>return</code> per uscire subito.</strong> Dentro una funzione, <code>return;</code> interrompe l'esecuzione immediatamente. Lo usiamo come "guardia": se la condizione non è valida, esco senza fare nulla.</p>
+          <p><strong>5) Operatore ternario.</strong> <code>condizione ? valoreSeVero : valoreSeFalso</code> è un <code>if/else</code> compatto che produce un valore. Utile per assegnazioni semplici.</p>
+
+          <h3>Ragionamento</h3>
+          <ul>
+            <li><strong>Virgola:</strong> internamente usiamo il punto <code>"."</code> (JS usa il punto per i decimali), ma sul display mostreremo la virgola. Se il numero contiene già un punto, non ne aggiungo un altro. Se l'utente preme la virgola dopo un operatore, il numero deve partire da <code>"0."</code>.</li>
+            <li><strong>C:</strong> riporta tutto allo stato iniziale (funzione di reset riutilizzabile).</li>
+            <li><strong>⌫ (backspace):</strong> toglie l'ultimo carattere; se resta vuoto o solo <code>"-"</code>, torna a <code>"0"</code>. Se stiamo aspettando il secondo numero non ha senso cancellare: ignoriamo.</li>
+            <li><strong>±:</strong> cambia segno. Se inizia con <code>"-"</code> lo tolgo, altrimenti lo aggiungo davanti. Sullo <code>"0"</code> non fa nulla.</li>
+          </ul>
+
+          <h3>Codice (completa i 5 blank <code>___</code>)</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">app.js — aggiunte del Passo 2</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// ===== 2) Stato =====
+let currentInput = "0";
+let waitingForSecond = false; // true = il prossimo numero ricomincia da capo
+const MAX_DIGITS = 12;
+
+function inputDigit(digit) {
+  if (waitingForSecond) {
+    currentInput = digit;          // riparto da capo
+    waitingForSecond = false;
+  } else if (currentInput === "0") {
+    currentInput = digit;
+  } else if (currentInput.replace("-", "").replace(".", "").length &lt; MAX_DIGITS) {
+    currentInput = currentInput + digit;
+  }
+}
+
+function inputDecimal() {
+  if (waitingForSecond) {
+    currentInput = ___;             // (1) riparto da "0."
+    waitingForSecond = false;
+  } else if (!currentInput.___(".")) { // (2) aggiungo solo se NON c'è già
+    currentInput = currentInput + ".";
+  }
+}
+
+function resetCalculator() {
+  currentInput = "0";
+  waitingForSecond = ___;           // (3) torno allo stato iniziale
+}
+
+function backspace() {
+  if (waitingForSecond) return;
+  currentInput = currentInput.length &gt; 1 ? currentInput.___(0, -1) : "0"; // (4)
+  if (currentInput === "-") currentInput = "0";
+}
+
+function toggleSign() {
+  if (currentInput === "0") return;
+  currentInput = currentInput.startsWith("-")
+    ? currentInput.slice(1)
+    : "___" + currentInput;         // (5) aggiungo il meno davanti
+}
+
+function handleKey(key) {
+  const action = key.dataset.action;
+  const value = key.dataset.value;
+  switch (action) {
+    case "digit":     inputDigit(value);   break;
+    case "decimal":   inputDecimal();      break;
+    case "clear":     resetCalculator();   break;
+    case "backspace": backspace();         break;
+    case "sign":      toggleSign();        break;
+  }
+  updateDisplay();
+}</code></pre>
+          </div>
+
+          <h3>Cosa deve succedere (test)</h3>
+          <ul>
+            <li><code>3 , , 5</code> → display <code>3,5</code> (la seconda virgola viene ignorata).</li>
+            <li><code>1 2 ⌫</code> → <code>1</code>; poi <code>⌫</code> → <code>0</code>.</li>
+            <li><code>7 ±</code> → <code>-7</code>; di nuovo <code>±</code> → <code>7</code>.</li>
+            <li><code>C</code> riporta a <code>0</code>.</li>
+          </ul>
+
+          <h3>Perché funziona così</h3>
+          <p>La virgola è gestita come carattere <code>"."</code> dentro la stringa di stato (comodo per <code>Number()</code> dopo), ma <code>updateDisplay()</code> la mostra come <code>","</code>. <code>slice(0, -1)</code> è il modo più semplice per "togliere l'ultimo carattere". Il flag <code>waitingForSecond</code> prepara il terreno al passo successivo: quando sarà <code>true</code>, la prossima cifra deve ricominciare un numero nuovo.</p>
+
+          <details>
+            <summary>Riservato al docente — soluzioni Passo 2</summary>
+            <p>Blank nell'ordine: (1) <code>.</code> (la riga diventa <code>currentInput = "0.";</code>) · (2) <code>includes</code> · (3) <code>false</code> · (4) <code>slice</code> · (5) <code>"-"</code>.</p>
+          </details>
+        </article>
+
+        <!-- CARD 6: PASSO 3 -->
+        <article class="card" id="passo3" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 6 · Passo 3</span>
+            <h2>Passo 3: operatori e uguale (il cuore della calcolatrice)</h2>
+          </header>
+          <p><strong>Obiettivo:</strong> far funzionare <code>+ − × ÷</code> e <code>=</code>, con operazioni concatenate come una calcolatrice reale.</p>
+
+          <h3>Teoria prima del codice</h3>
+          <p><strong>1) <code>Number()</code> e <code>String()</code> (conversioni di tipo).</strong> <code>Number("12.5")</code> converte una stringa in numero <code>12.5</code>. Se la stringa non è un numero valido dà <code>NaN</code>. <code>String(10)</code> converte un numero in stringa <code>"10"</code>. Ci servono perché lo stato tiene <code>currentInput</code> come stringa (per concatenare cifre) ma i calcoli vanno fatti sui numeri.</p>
+          <p><strong>2) <code>null</code> come "nessun valore".</strong> <code>null</code> è un valore speciale che significa volutamente "vuoto / non impostato". Lo usiamo per <code>previousValue</code> e <code>operator</code> quando non c'è un'operazione in sospeso. Si controlla con <code>=== null</code> / <code>!== null</code>.</p>
+          <p><strong>3) <code>switch</code> applicato al calcolo.</strong> Useremo <code>switch (op)</code> per scegliere l'operazione. Ogni <code>case</code> confronta <code>op</code> con una stringa (<code>"+"</code>, <code>"-"</code>...). <code>return</code> dentro una funzione esce subito (quindi può sostituire il <code>break</code>).</p>
+          <p><strong>4) Operatori di confronto e logici.</strong> <code>===</code> (uguale stretto), <code>!==</code> (diverso stretto), <code>&amp;&amp;</code> (AND: vero solo se entrambe le condizioni sono vere), <code>!</code> (NOT). Esempio: <code>operator !== null &amp;&amp; !waitingForSecond</code> significa "c'è un operatore E NON stiamo aspettando il secondo numero".</p>
+          <p><strong>5) L'oggetto come mappa (lookup).</strong> Un oggetto JS può essere usato come dizionario chiave→valore: <code>const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };</code>. Si legge con <code>symbols[operator]</code>. Lo usiamo per mostrare il simbolo carino nella riga dell'espressione.</p>
+          <p><strong>6) Funzione <code>format(number)</code> (anticipazione).</strong> Trasforma il risultato numerico in una stringa pulita. Per ora copiala: <code>function format(number) { return String(Number(number.toPrecision(12))); }</code>. In breve: <code>toPrecision(12)</code> arrotonda a 12 cifre significative (risolve <code>0.1 + 0.2</code>), <code>Number(...)</code> e <code>String(...)</code> ripuliscono gli zeri inutili.</p>
+
+          <h3>Ragionamento (il più importante)</h3>
+          <p>Una calcolatrice reale lavora a "operazione in sospeso": quando premi <code>8 +</code> non calcola ancora, <em>ricorda</em> 8 e "+". Quando poi inserisci <code>2</code> e premi <code>=</code> (o un altro operatore) esegue il calcolo.</p>
+          <ul>
+            <li><code>previousValue</code> = il primo numero (8).</li>
+            <li><code>operator</code> = l'operazione da fare ("+").</li>
+            <li><code>waitingForSecond</code> = "ho appena premuto un operatore, il prossimo numero deve ricominciare da capo".</li>
+          </ul>
+          <p><strong>Esecuzione immediata:</strong> se premi <code>2 + 3 ×</code>, quando arriva <code>×</code> c'è già una somma in sospeso con il secondo numero pronto: quindi calcoliamo prima <code>2+3=5</code>, mostriamo 5, e mettiamo in sospeso <code>5 ×</code>. Per questo <code>2 + 3 × 4 =</code> dà <code>20</code> (non 14). È il comportamento delle calcolatrici base.</p>
+
+          <h3>Tabella di traccia (fondamentale)</h3>
+          <p>Segui cosa succede dentro le variabili per <code>8 + 2 =</code> e poi un nuovo <code>5</code>:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tasto</th><th>currentInput</th><th>previousValue</th><th>operator</th><th>waitingForSecond</th></tr></thead>
+              <tbody>
+                <tr><td>(inizio)</td><td><code>"0"</code></td><td><code>null</code></td><td><code>null</code></td><td><code>false</code></td></tr>
+                <tr><td><code>8</code></td><td><code>"8"</code></td><td><code>null</code></td><td><code>null</code></td><td><code>false</code></td></tr>
+                <tr><td><code>+</code></td><td><code>"8"</code></td><td><code>8</code></td><td><code>"+"</code></td><td><code>true</code></td></tr>
+                <tr><td><code>2</code></td><td><code>"2"</code></td><td><code>8</code></td><td><code>"+"</code></td><td><code>false</code></td></tr>
+                <tr><td><code>=</code></td><td><code>"10"</code></td><td><code>null</code></td><td><code>null</code></td><td><code>true</code></td></tr>
+                <tr><td><code>5</code></td><td><code>"5"</code></td><td><code>null</code></td><td><code>null</code></td><td><code>false</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Seconda traccia (concatenazione <code>2 + 3 × 4 =</code>): al tasto <code>×</code> la somma in sospeso (<code>2 + 3</code>) viene eseguita subito e il risultato (<code>5</code>) diventa il nuovo <code>previousValue</code>; poi <code>4 =</code> produce <code>20</code>.</p>
+
+          <h3>Codice (completa i 5 blank <code>___</code>)</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">app.js — Passo 3 (aggiunte/sostituzioni)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// ===== 2) Stato =====
+let currentInput = "0";
+let previousValue = null;
+let operator = null;
+let waitingForSecond = false;
+const MAX_DIGITS = 12;
+const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+function format(number) {
+  return String(Number(number.toPrecision(12)));
+}
+
+function calculate(a, b, op) {
+  switch (op) {
+    case "+": return a + b;
+    case "-": return a - b;
+    case "*": return a * ___;   // (1)
+    case "/": return b === 0 ? ___ : a / b; // (2) null = errore
+    default:  return b;
+  }
+}
+
+function updateDisplay() {
+  display.textContent = currentInput.replace(".", ",");
+}
+
+function chooseOperator(nextOperator) {
+  const inputValue = Number(currentInput);
+
+  if (operator !== null &amp;&amp; !waitingForSecond) {
+    const result = calculate(previousValue, inputValue, ___); // (3)
+    if (result === null) { showError(); return; }
+    previousValue = result;
+    currentInput = format(result);
+  } else if (operator === null) {
+    previousValue = ___; // (4)
+  }
+  // se c'era un operatore ma aspettavo il secondo numero: cambio solo operatore
+
+  operator = nextOperator;
+  waitingForSecond = ___; // (5)
+}
+
+function equals() {
+  if (operator === null || waitingForSecond) return;
+  const result = calculate(previousValue, Number(currentInput), operator);
+  if (result === null) { showError(); return; }
+  currentInput = format(result);
+  previousValue = null;
+  operator = null;
+  waitingForSecond = true;
+}
+
+// In handleKey aggiungi questi due case nello switch:
+//   case "operator":  chooseOperator(value);  break;
+//   case "equals":    equals();               break;</code></pre>
+          </div>
+
+          <div class="note">
+            <p><strong>Nota:</strong> <code>showError()</code> la scriviamo nel Passo 4. Per ora, per testare, crea una versione temporanea: <code>function showError() { currentInput = "Errore"; }</code> (poi la sostituirai).</p>
+          </div>
+
+          <h3>Cosa deve succedere (test)</h3>
+          <ul>
+            <li><code>8 + 2 =</code> → <code>10</code></li>
+            <li><code>5 − 8 =</code> → <code>-3</code></li>
+            <li><code>2 + 3 × 4 =</code> → <code>20</code> (esecuzione immediata)</li>
+            <li><code>5 + × 3 =</code> → <code>15</code> (cambio operatore)</li>
+            <li><code>5 + 3 = + 2 =</code> → <code>10</code> (continua dal risultato)</li>
+          </ul>
+
+          <h3>Perché funziona così</h3>
+          <p>La chiave è <code>waitingForSecond</code>: distingue "ho appena scelto l'operatore, aspetto il secondo numero" da "sto scrivendo il secondo numero". Questo evita due bug: non calcolare troppo presto e permettere di cambiare operatore. <code>previousValue</code> è un numero (non stringa) perché lo usiamo nei calcoli; <code>currentInput</code> resta stringa per gestire l'inserimento.</p>
+
+          <details>
+            <summary>Riservato al docente — soluzioni Passo 3</summary>
+            <p>Blank nell'ordine: (1) <code>b</code> · (2) <code>null</code> · (3) <code>operator</code> · (4) <code>inputValue</code> · (5) <code>true</code>.</p>
+          </details>
+        </article>
+
+        <!-- CARD 7: PASSO 4 -->
+        <article class="card" id="passo4" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 7 · Passo 4</span>
+            <h2>Passo 4: casi limite (errori, decimali, percentuale)</h2>
+          </header>
+          <p><strong>Obiettivo:</strong> rendere la calcolatrice robusta: divisione per zero, numeri decimali imprecisi, tasto <code>%</code> e ripartenza dopo un errore.</p>
+
+          <h3>Teoria prima del codice</h3>
+          <p><strong>1) Perché <code>0.1 + 0.2</code> fa <code>0.30000000000000004</code>?</strong> I numeri con la virgola in JavaScript (e in quasi tutti i linguaggi) sono memorizzati in formato binario a virgola mobile (IEEE 754). Alcuni decimali, come 0.1, non hanno una rappresentazione binaria esatta: sono approssimati. La somma di due approssimazioni dà una piccola imprecisione. Non è un bug "nostro": è come scrivere 1/3 in decimale (0.333...).</p>
+          <p><strong>2) <code>toPrecision(n)</code>.</strong> Metodo dei numeri: restituisce una <strong>stringa</strong> che rappresenta il numero con <code>n</code> cifre significative. Esempio: <code>(0.30000000000000004).toPrecision(12)</code> → <code>"0.300000000000"</code>. Serve per arrotondare l'errore.</p>
+          <p><strong>3) <code>Number()</code> e <code>String()</code> per ripulire.</strong> <code>Number("0.300000000000")</code> diventa il numero <code>0.3</code> (gli zeri inutili spariscono). <code>String(0.3)</code> ridà <code>"0.3"</code>. La catena <code>String(Number(numero.toPrecision(12)))</code> è un trucco pratico per ottenere una rappresentazione pulita.</p>
+          <p><strong>4) Lo stato di errore.</strong> Quando succede qualcosa di non valido (divisione per zero) mettiamo la calcolatrice in uno stato speciale: display "Errore" e <code>hasError = true</code>. Al tasto successivo ripartiamo da zero. Questo evita che l'utente continui a calcolare partendo da "Errore".</p>
+
+          <h3>La funzione <code>format</code> (fornita, da copiare così com'è)</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript — format (fornita)</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>function format(number) {
+  // 1) toPrecision(12): arrotonda a 12 cifre significative (corregge 0.1+0.2)
+  // 2) Number(...): converte la stringa in numero, togliendo zeri inutili
+  // 3) String(...): riconverte in stringa per salvarla in currentInput
+  return String(Number(number.toPrecision(12)));
+}</code></pre>
+          </div>
+
+          <h3>Codice da aggiungere</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">app.js — Passo 4</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// aggiungi allo stato:
+let hasError = false;
+
+// reset completo (usato anche dopo un errore)
+function resetCalculator() {
+  currentInput = "0";
+  previousValue = null;
+  operator = null;
+  waitingForSecond = false;
+  hasError = false;
+}
+
+function showError() {
+  resetCalculator();
+  currentInput = "Errore";
+  hasError = true;
+  waitingForSecond = true; // il prossimo input ripartirà
+}
+
+function percent() {
+  // versione semplice: divide il numero mostrato per 100
+  currentInput = format(Number(currentInput) / 100);
+}
+
+// in handleKey, PRIMA dello switch:
+function handleKey(key) {
+  if (hasError) resetCalculator(); // dopo errore riparto da zero
+
+  const action = key.dataset.action;
+  const value = key.dataset.value;
+
+  switch (action) {
+    case "digit":     inputDigit(value);      break;
+    case "decimal":   inputDecimal();         break;
+    case "operator":  chooseOperator(value);  break;
+    case "equals":    equals();               break;
+    case "clear":     resetCalculator();      break;
+    case "backspace": backspace();            break;
+    case "sign":      toggleSign();           break;
+    case "percent":   percent();              break;
+  }
+  updateDisplay();
+}</code></pre>
+          </div>
+
+          <h3>Cosa deve succedere (test)</h3>
+          <ul>
+            <li><code>5 ÷ 0 =</code> → <code>Errore</code>; poi premi <code>7</code> → riparte con <code>7</code>.</li>
+            <li><code>0 , 1 + 0 , 2 =</code> → <code>0,3</code> (non <code>0,30000000000000004</code>).</li>
+            <li><code>2 0 0 %</code> → <code>2</code>.</li>
+            <li><code>1 ÷ 3 =</code> → <code>0,333333333333</code>.</li>
+          </ul>
+
+          <h3>Perché funziona così</h3>
+          <p><code>calculate</code> restituisce <code>null</code> quando la divisione è impossibile: il chiamante (<code>equals</code> o <code>chooseOperator</code>) controlla il <code>null</code> e chiama <code>showError()</code>. Separare "calcola" da "mostra l'errore" mantiene le responsabilità chiare. Il flag <code>hasError</code> permette di ripartire puliti al tasto successivo.</p>
+        </article>
+
+        <!-- CARD 8: PASSO 5 -->
+        <article class="card" id="passo5" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 8 · Passo 5</span>
+            <h2>Passo 5: rifinitura (operatore attivo, espressione, tastiera)</h2>
+          </header>
+          <p><strong>Obiettivo:</strong> migliorare l'usabilità: evidenziare l'operatore scelto, mostrare l'operazione in corso, supportare la tastiera fisica.</p>
+
+          <h3>Teoria prima del codice</h3>
+          <p><strong>1) <code>classList.toggle(classe, condizione)</code>.</strong> Aggiunge la classe se la condizione è <code>true</code>, la rimuove se è <code>false</code>. Perfetto per stati visivi (acceso/spento).</p>
+          <p><strong>2) La riga dell'espressione.</strong> Il <code>&lt;div id="expression"&gt;</code> sopra il display mostra il contesto (es. <code>8 +</code>). Si aggiorna in <code>updateDisplay()</code> leggendo lo stato.</p>
+          <p><strong>3) Evento <code>keydown</code> e <code>event.key</code>.</strong> <code>keydown</code> si attiva quando un tasto della tastiera viene premuto. <code>event.key</code> è una stringa che indica il tasto (<code>"7"</code>, <code>"+"</code>, <code>"Enter"</code>, <code>"Backspace"</code>, <code>"Escape"</code>, ecc.).</p>
+          <p><strong>4) <code>event.preventDefault()</code>.</strong> Blocca il comportamento predefinito del browser per quell'evento (es. evitare che <code>/</code> apra la ricerca rapida nel browser).</p>
+          <p><strong>5) Selettore con attributo.</strong> <code>document.querySelector('[data-key="7"]')</code> trova l'elemento che ha l'attributo <code>data-key</code> uguale a <code>7</code>.</p>
+
+          <h3>Codice</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">app.js — updateDisplay completo e tastiera</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>const expression = document.getElementById("expression");
+const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+function updateDisplay() {
+  display.textContent = currentInput.replace(".", ",");
+
+  // riga piccola sopra: "8 +" quando c'è un'operazione in sospeso
+  if (operator !== null &amp;&amp; previousValue !== null) {
+    expression.textContent = format(previousValue).replace(".", ",") + " " + symbols[operator];
+  } else {
+    expression.textContent = "";
+  }
+
+  // evidenzia l'operatore attivo
+  keys.forEach(function (key) {
+    const isActive =
+      key.dataset.action === "operator" &&
+      key.dataset.value === operator &&
+      waitingForSecond;
+    key.classList.toggle("active", isActive);
+  });
+}
+
+// Tastiera fisica (estensione)
+document.addEventListener("keydown", function (event) {
+  let pressed = event.key;
+  if (pressed === ",") pressed = ".";
+  if (pressed === "=") pressed = "Enter";
+
+  const key = document.querySelector('[data-key="' + pressed + '"]');
+  if (key === null) return; // tasto non gestito: ignoro
+
+  event.preventDefault();
+  handleKey(key);
+});</code></pre>
+          </div>
+
+          <h3>Cosa deve succedere (test)</h3>
+          <ul>
+            <li>Premi <code>8</code> poi <code>+</code>: il tasto <code>+</code> si evidenzia e sopra il display compare <code>8 +</code>.</li>
+            <li>Dopo <code>=</code> l'operatore non è più evidenziato e la riga sopra si svuota.</li>
+            <li>Da tastiera: <code>1 2 + 3 Enter</code> → <code>15</code>, <code>Backspace</code> cancella, <code>Escape</code> azzera.</li>
+          </ul>
+
+          <h3>Perché funziona così</h3>
+          <p><code>updateDisplay()</code> rilegge sempre lo stato e ridisegna tutto: testo del display, espressione, tasto attivo. Non dobbiamo ricordarci di "spegnere" manualmente il tasto precedente: a ogni aggiornamento ricalcoliamo chi deve essere attivo. È lo stesso pattern "stato → UI" applicato anche allo stile.</p>
+
+          <details>
+            <summary>Riservato al docente — app.js completo finale (riferimento)</summary>
+            <div class="code-block">
+              <div class="code-bar"><span class="code-lang">app.js — soluzione completa</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+              <pre><code>// ===== 1) Elementi della pagina =====
+const display = document.getElementById("display");
+const expression = document.getElementById("expression");
+const keys = document.querySelectorAll(".key");
+
+// ===== 2) Stato della calcolatrice =====
+let currentInput = "0";        // numero che si sta scrivendo (stringa)
+let previousValue = null;      // primo operando (numero) oppure null
+let operator = null;           // "+", "-", "*", "/" oppure null
+let waitingForSecond = false;  // true: il prossimo numero ricomincia da capo
+let hasError = false;          // true dopo un errore (es. divisione per zero)
+
+const MAX_DIGITS = 12;
+const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+// ===== 3) Funzioni di supporto =====
+function format(number) {
+  // Arrotonda a 12 cifre significative: 0.1 + 0.2 diventa 0.3
+  return String(Number(number.toPrecision(12)));
+}
+
+function calculate(a, b, op) {
+  switch (op) {
+    case "+": return a + b;
+    case "-": return a - b;
+    case "*": return a * b;
+    case "/": return b === 0 ? null : a / b; // null = errore
+    default: return b;
+  }
+}
+
+function updateDisplay() {
+  display.textContent = currentInput.replace(".", ",");
+
+  if (operator !== null &amp;&amp; previousValue !== null) {
+    expression.textContent = format(previousValue).replace(".", ",") + " " + symbols[operator];
+  } else {
+    expression.textContent = "";
+  }
+
+  // Evidenzia l'operatore scelto finché si aspetta il secondo numero
+  keys.forEach(function (key) {
+    const isActive =
+      key.dataset.action === "operator" &&
+      key.dataset.value === operator &&
+      waitingForSecond;
+    key.classList.toggle("active", isActive);
+  });
+}
+
+// ===== 4) Azioni dei tasti =====
+function inputDigit(digit) {
+  if (waitingForSecond) {
+    currentInput = digit;
+    waitingForSecond = false;
+  } else if (currentInput === "0") {
+    currentInput = digit;
+  } else if (currentInput.replace("-", "").replace(".", "").length &lt; MAX_DIGITS) {
+    currentInput = currentInput + digit;
+  }
+}
+
+function inputDecimal() {
+  if (waitingForSecond) {
+    currentInput = "0.";
+    waitingForSecond = false;
+  } else if (!currentInput.includes(".")) {
+    currentInput = currentInput + ".";
+  }
+}
+
+function chooseOperator(nextOperator) {
+  const inputValue = Number(currentInput);
+
+  if (operator !== null &amp;&amp; !waitingForSecond) {
+    // C'è già un'operazione in sospeso: la eseguo subito (come una calcolatrice reale)
+    const result = calculate(previousValue, inputValue, operator);
+    if (result === null) {
+      showError();
+      return;
+    }
+    previousValue = result;
+    currentInput = format(result);
+  } else if (operator === null) {
+    previousValue = inputValue;
+  }
+  // Se operator c'è già e waitingForSecond è true, si cambia solo l'operatore
+
+  operator = nextOperator;
+  waitingForSecond = true;
+}
+
+function equals() {
+  if (operator === null || waitingForSecond) return;
+
+  const result = calculate(previousValue, Number(currentInput), operator);
+  if (result === null) {
+    showError();
+    return;
+  }
+  currentInput = format(result);
+  previousValue = null;
+  operator = null;
+  waitingForSecond = true;
+}
+
+function backspace() {
+  if (waitingForSecond) return;
+  currentInput = currentInput.length &gt; 1 ? currentInput.slice(0, -1) : "0";
+  if (currentInput === "-") currentInput = "0";
+}
+
+function toggleSign() {
+  if (currentInput === "0") return;
+  currentInput = currentInput.startsWith("-")
+    ? currentInput.slice(1)
+    : "-" + currentInput;
+}
+
+function percent() {
+  currentInput = format(Number(currentInput) / 100);
+}
+
+function resetCalculator() {
+  currentInput = "0";
+  previousValue = null;
+  operator = null;
+  waitingForSecond = false;
+  hasError = false;
+}
+
+function showError() {
+  resetCalculator();
+  currentInput = "Errore";
+  hasError = true;
+  waitingForSecond = true;
+}
+
+// ===== 5) Gestione dei click =====
+function handleKey(key) {
+  if (hasError) resetCalculator(); // dopo un errore si riparte da zero
+
+  const action = key.dataset.action;
+  const value = key.dataset.value;
+
+  switch (action) {
+    case "digit":     inputDigit(value);      break;
+    case "decimal":   inputDecimal();         break;
+    case "operator":  chooseOperator(value);  break;
+    case "equals":    equals();               break;
+    case "clear":     resetCalculator();      break;
+    case "backspace": backspace();            break;
+    case "sign":      toggleSign();           break;
+    case "percent":   percent();              break;
+  }
+  updateDisplay();
+}
+
+keys.forEach(function (key) {
+  key.addEventListener("click", function () {
+    handleKey(key);
+  });
+});
+
+// ===== 6) Tastiera fisica (estensione) =====
+document.addEventListener("keydown", function (event) {
+  let pressed = event.key;
+  if (pressed === ",") pressed = ".";
+  if (pressed === "=") pressed = "Enter";
+
+  const key = document.querySelector('[data-key="' + pressed + '"]');
+  if (key === null) return;
+
+  event.preventDefault();
+  handleKey(key);
+});
+
+updateDisplay();</code></pre>
+            </div>
+          </details>
+        </article>
+
+        <!-- CARD 9: ERRORI -->
+        <article class="card" id="errori" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 9 · Errori comuni</span>
+            <h2>Errori comuni (sintomo → causa → soluzione)</h2>
+          </header>
+          <p>Quando qualcosa non funziona, non indovinare: osserva il sintomo, formula un'ipotesi, verifica. La Console (F12 → Console) è il primo strumento di debug: leggi il messaggio di errore e la riga indicata.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sintomo</th><th>Causa probabile</th><th>Soluzione</th></tr></thead>
+              <tbody>
+                <tr><td>Premendo <code>8</code> e <code>2</code> appare <code>10</code> invece di <code>82</code></td><td>Si è fatta una somma: <code>currentInput</code> è trattato come numero</td><td>Le cifre si concatenano come stringhe; converti con <code>Number()</code> solo quando calcoli</td></tr>
+                <tr><td><code>5 + 3</code> dà <code>53</code></td><td>Manca <code>Number(currentInput)</code> prima del calcolo</td><td>Converti la stringa in numero prima di passarla a <code>calculate</code></td></tr>
+                <tr><td>Non succede nulla al click sui tasti</td><td><code>querySelectorAll(".key")</code> non trova nulla o script caricato prima del DOM</td><td>Controlla la classe nell'HTML e che <code>&lt;script&gt;</code> sia in fondo al <code>body</code></td></tr>
+                <tr><td>Il click scatta subito all'apertura della pagina</td><td>Hai scritto <code>addEventListener("click", handleKey(key))</code> con parentesi</td><td>Usa una funzione anonima: <code>function () { handleKey(key); }</code></td></tr>
+                <tr><td><code>dataset.value</code> è <code>undefined</code></td><td>Tasti come <code>C</code> o <code>=</code> non hanno <code>data-value</code></td><td>Usa <code>data-action</code> per decidere l'azione; leggi <code>data-value</code> solo quando serve</td></tr>
+                <tr><td>Il secondo numero si attacca al primo</td><td>Manca il flag <code>waitingForSecond</code></td><td>Impostalo a <code>true</code> in <code>chooseOperator</code>/<code>equals</code> e a <code>false</code> quando inserisci la nuova cifra</td></tr>
+                <tr><td>Lo <code>switch</code> esegue anche i casi sotto</td><td>Manca <code>break</code> (o <code>return</code>)</td><td>Aggiungi <code>break</code> alla fine di ogni case</td></tr>
+                <tr><td>Il display non cambia ma le variabili sì</td><td>Manca la chiamata a <code>updateDisplay()</code></td><td>Chiama <code>updateDisplay()</code> alla fine di <code>handleKey()</code></td></tr>
+                <tr><td>Compare <code>0.30000000000000004</code></td><td>Imprecisione dei float binari</td><td>Usa <code>format()</code> con <code>toPrecision(12)</code></td></tr>
+                <tr><td><code>Infinity</code> sul display</td><td>Divisione per zero non gestita</td><td>Controlla <code>b === 0</code> in <code>calculate</code> e mostra "Errore"</td></tr>
+                <tr><td>Posso inserire più di una virgola</td><td>Manca il controllo <code>includes(".")</code></td><td>Prima di aggiungere il punto controlla se è già presente</td></tr>
+                <tr><td><code>TypeError: Cannot read properties of null...</code></td><td><code>getElementById</code>/<code>querySelector</code> ha restituito <code>null</code></td><td>Controlla che l'id/classe esista nell'HTML e che lo script parta dopo il DOM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- CARD 10: ESERCIZI -->
+        <article class="card" id="esercizi" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 10 · Esercizi</span>
+            <h2>Esercizi autonomi</h2>
+          </header>
+          <p>Prova prima da solo. Ogni esercizio indica anche quale concetto allena. Le soluzioni complete sono nel blocco docente.</p>
+          <ol>
+            <li><strong>Base (stato/costanti):</strong> cambia <code>MAX_DIGITS</code> a 8 e verifica che non si possano inserire più di 8 cifre.</li>
+            <li><strong>Base (stringhe, caso limite):</strong> aggiungi il tasto <code>00</code>. Attenzione: con la logica attuale, se il display è <code>0</code>, premere <code>00</code> non deve produrre <code>00</code>.</li>
+            <li><strong>Intermedio (logica):</strong> percentuale in stile calcolatrice reale: <code>200 + 10 %</code> deve dare <code>220</code> (cioè il 10% di 200 aggiunto a 200). Se non c'è un'operazione in sospeso, <code>%</code> divide per 100 come prima.</li>
+            <li><strong>Intermedio (DOM/CSS):</strong> mostra un messaggio di errore personalizzato ("Non si divide per zero") e colora il display di rosso con una classe CSS; rimuovi la classe quando si resetta.</li>
+            <li><strong>Sfida (stato + nuovi tasti):</strong> aggiungi la memoria: <code>MC</code> (azzera memoria), <code>MR</code> (richiama), <code>M+</code> (somma al valore in memoria), <code>M-</code> (sottrae).</li>
+            <li><strong>Sfida (event delegation):</strong> sostituisci il <code>forEach</code> con un solo listener sul contenitore <code>#keys</code> usando <code>event.target.closest(".key")</code>.</li>
+          </ol>
+
+          <details>
+            <summary>Riservato al docente — soluzioni esercizi</summary>
+            <h4>Esercizio 1</h4>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>const MAX_DIGITS = 8;</code></pre></div>
+            <p>La funzione <code>inputDigit</code> usa già <code>MAX_DIGITS</code>: cambiare la costante basta.</p>
+
+            <h4>Esercizio 2</h4>
+            <p>HTML: aggiungi un tasto <code>&lt;button class="key" data-action="digit" data-value="00"&gt;00&lt;/button&gt;</code>. Logica in <code>inputDigit</code>:</p>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>function inputDigit(digit) {
+  if (waitingForSecond) {
+    currentInput = (digit === "00") ? "0" : digit;
+    waitingForSecond = false;
+  } else if (currentInput === "0") {
+    // se il display è 0, "00" non deve produrre "00"
+    currentInput = (digit === "00") ? "0" : digit;
+  } else {
+    const digitsCount = currentInput.replace("-", "").replace(".", "").length;
+    const space = MAX_DIGITS - digitsCount;
+    if (space >= digit.length) {
+      currentInput = currentInput + digit;
+    }
+  }
+}</code></pre></div>
+
+            <h4>Esercizio 3</h4>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>function percent() {
+  const current = Number(currentInput);
+  if (operator !== null && previousValue !== null) {
+    // es. 200 + 10% => 10% di 200 = 20
+    currentInput = format(previousValue * current / 100);
+  } else {
+    currentInput = format(current / 100);
+  }
+}</code></pre></div>
+
+            <h4>Esercizio 4</h4>
+            <p>CSS: <code>.display.error { color: #ff8984; }</code></p>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>function showError() {
+  resetCalculator();
+  currentInput = "Non si divide per zero";
+  hasError = true;
+  waitingForSecond = true;
+  display.classList.add("error");
+}
+
+function resetCalculator() {
+  currentInput = "0";
+  previousValue = null;
+  operator = null;
+  waitingForSecond = false;
+  hasError = false;
+  display.classList.remove("error");
+}</code></pre></div>
+
+            <h4>Esercizio 5</h4>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>let memoryValue = 0;
+
+// aggiungi i tasti in HTML con data-action="mc" / "mr" / "mplus" / "mminus"
+// e nello switch:
+case "mc":     memoryValue = 0; break;
+case "mr":     currentInput = format(memoryValue); waitingForSecond = false; break;
+case "mplus":  memoryValue = memoryValue + Number(currentInput); break;
+case "mminus": memoryValue = memoryValue - Number(currentInput); break;</code></pre></div>
+
+            <h4>Esercizio 6 (event delegation)</h4>
+            <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// Sostituisci il forEach + listener per tasto con:
+const keysContainer = document.getElementById("keys");
+keysContainer.addEventListener("click", function (event) {
+  const key = event.target.closest(".key");
+  if (key === null) return; // click fuori da un tasto
+  handleKey(key);
+});</code></pre></div>
+            <p><strong>Perché <code>closest</code> e non solo <code>target</code>:</strong> se in futuro il bottone contenesse un elemento interno (es. uno <code>&lt;span&gt;</code>), il click potrebbe avere come <code>target</code> lo span; <code>closest(".key")</code> risale fino al bottone <code>.key</code>.</p>
+          </details>
+        </article>
+
+        <!-- CARD 11: TEST -->
+        <article class="card" id="test" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 11 · Collaudo</span>
+            <h2>Collaudo: checklist dei casi di test</h2>
+          </header>
+          <p>Prova ogni sequenza sulla tua calcolatrice. Se un risultato non corrisponde, usa la tabella di traccia (Passo 3) e la Console per capire dove lo stato diverge.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Sequenza tasti</th><th>Display atteso</th><th>OK</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>8 + 2 =</code></td><td><code>10</code></td><td>☐</td></tr>
+                <tr><td>2</td><td><code>0 , 1 + 0 , 2 =</code></td><td><code>0,3</code></td><td>☐</td></tr>
+                <tr><td>3</td><td><code>5 ÷ 0 =</code></td><td><code>Errore</code></td><td>☐</td></tr>
+                <tr><td>4</td><td><code>2 + 3 × 4 =</code></td><td><code>20</code></td><td>☐</td></tr>
+                <tr><td>5</td><td><code>5 + × 3 =</code></td><td><code>15</code></td><td>☐</td></tr>
+                <tr><td>6</td><td><code>7 ±</code></td><td><code>-7</code></td><td>☐</td></tr>
+                <tr><td>7</td><td><code>7 ± ±</code></td><td><code>7</code></td><td>☐</td></tr>
+                <tr><td>8</td><td><code>1 2 ⌫</code></td><td><code>1</code></td><td>☐</td></tr>
+                <tr><td>9</td><td><code>9 ⌫</code></td><td><code>0</code></td><td>☐</td></tr>
+                <tr><td>10</td><td><code>5 + 3 = + 2 =</code></td><td><code>10</code></td><td>☐</td></tr>
+                <tr><td>11</td><td><code>2 0 0 %</code></td><td><code>2</code></td><td>☐</td></tr>
+                <tr><td>12</td><td><code>1 ÷ 3 =</code></td><td><code>0,333333333333</code></td><td>☐</td></tr>
+                <tr><td>13</td><td><code>3 , , 5</code></td><td><code>3,5</code></td><td>☐</td></tr>
+                <tr><td>14</td><td><code>=</code> (da solo)</td><td><code>0</code></td><td>☐</td></tr>
+                <tr><td>15</td><td><code>5 + 3 = 4</code></td><td><code>4</code> (numero nuovo)</td><td>☐</td></tr>
+                <tr><td>16</td><td><code>5 − 8 =</code></td><td><code>-3</code></td><td>☐</td></tr>
+                <tr><td>17</td><td><code>5 ÷ 0 = 7</code></td><td><code>7</code> (riparte dopo errore)</td><td>☐</td></tr>
+                <tr><td>18</td><td><code>5 + =</code></td><td><code>5</code> (ignorato)</td><td>☐</td></tr>
+                <tr><td>19</td><td><code>0 0 0 7</code></td><td><code>7</code></td><td>☐</td></tr>
+                <tr><td>20</td><td><code>4 × 2 + 1 =</code></td><td><code>9</code></td><td>☐</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- CARD 12: QUIZ -->
+        <article class="card" id="quiz" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Card 12 · Verifica</span>
+            <h2>Quiz — Calcolatrice a pulsanti</h2>
+          </header>
+          <p class="quiz-intro">10 domande casuali: 2 per ognuno dei 5 argomenti. Le domande cambiano a ogni avvio e vengono evitate le ripetizioni recenti. Scegli una risposta e leggi la spiegazione.</p>
+
+          <div class="quiz-shell">
+            <div class="quiz-top">
+              <span id="question-counter" class="quiz-counter">Domanda 1 di 10</span>
+              <span id="score-counter" class="quiz-score">Punteggio: 0</span>
+            </div>
+            <div class="progress-track quiz-progress-track" aria-hidden="true">
+              <div id="quiz-progress-bar" class="progress-fill" style="width: 10%;"></div>
+            </div>
+
+            <p id="quiz-loading" class="quiz-loading">Caricamento del quiz...</p>
+
+            <section id="quiz-stage" hidden>
+              <h3 id="question-text" class="question-text"></h3>
+              <pre id="question-code" class="question-code" hidden><code></code></pre>
+              <div id="options-list" class="options-list" aria-label="Opzioni di risposta"></div>
+
+              <div id="feedback-box" class="feedback" aria-live="polite" aria-atomic="true" hidden>
+                <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+                <div>
+                  <p id="feedback-title" class="feedback-title"></p>
+                  <p id="feedback-text" class="feedback-text"></p>
+                </div>
+              </div>
+
+              <div class="quiz-actions">
+                <button id="next-btn" type="button" class="btn btn-primary" disabled>Avanti</button>
+              </div>
+            </section>
+
+            <section id="quiz-summary" hidden aria-live="polite">
+              <span class="eyebrow">Risultato finale</span>
+              <h3 class="summary-heading">Verifica completata</h3>
+              <p id="summary-message" class="summary-message"></p>
+
+              <div class="summary-grid">
+                <div class="stat">
+                  <span>Risposte corrette</span>
+                  <strong id="summary-score">0 / 10</strong>
+                </div>
+                <div class="stat">
+                  <span>Percentuale</span>
+                  <strong id="summary-percent">0%</strong>
+                </div>
+              </div>
+
+              <div id="summary-topics" class="summary-topics"></div>
+
+              <div class="quiz-actions">
+                <button id="new-quiz-btn" type="button" class="btn btn-secondary">Nuovo quiz</button>
+                <button id="back-theory-btn" type="button" class="btn btn-primary" data-target="teoria">Torna alla teoria</button>
+              </div>
+            </section>
+
+            <div id="quiz-error" class="quiz-error" hidden></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-controls">
+        <button id="prev-card" type="button" class="btn btn-secondary">← Indietro</button>
+        <button id="next-card" type="button" class="btn btn-primary">Avanti →</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="app-shell footer-inner">
+        <span>Template didattico HTML · CSS · JS — Classe 5ª Informatica</span>
+        <a href="#quiz" data-target="quiz">Vai al quiz →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

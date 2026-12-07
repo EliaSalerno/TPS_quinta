@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Calcolatrice + Convertitore di valuta</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d9dfe9;--acc:#2457d6;--code:#101826;--codeink:#e6edf7;--warn:#fff4cc}
+@media (prefers-color-scheme:dark){:root{--bg:#141a24;--card:#1c2431;--ink:#e8edf5;--mute:#9aa7ba;--line:#2e3a4d;--acc:#7fa4ff;--code:#0b0f17;--warn:#3a3217}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+main{max-width:800px;margin:0 auto;padding:24px 16px 64px}
+header{padding:32px 0 8px}
+h1{font:700 2.1rem/1.2 Georgia,serif;margin:0 0 8px}
+h2{font:700 1.5rem/1.3 Georgia,serif;margin:0 0 12px}
+h3{font-size:1.1rem;margin:20px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0}
+.meta{color:var(--mute)}
+pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+code{font:0.92em ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.note{background:var(--warn);border-left:4px solid #e0a800;padding:10px 14px;border-radius:4px;margin:12px 0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+details{border:1px dashed var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--acc)}
+a.btn{display:inline-block;background:var(--acc);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){a.btn{color:#101826}}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media print{details{display:block}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Mini Calcolatrice + Convertitore di valuta</h1>
+<p class="meta">Durata: circa 3–4 ore. Prerequisiti: variabili, condizioni, funzioni. Strumenti: VS Code + Live Server (oppure CodePen).</p>
+<p>Il codice è volutamente semplice: niente cicli, niente array, niente <code>innerHTML</code>. Si usano solo 4 strumenti nuovi, la base di ogni progetto con il DOM.</p>
+<p><a class="btn" href="quiz-minicalcolatrice.html">Vai al quiz finale</a></p>
+</header>
+
+<section>
+<h2>Parte 1: Teoria (4 concetti)</h2>
+
+<h3>1. Cos'è il DOM</h3>
+<p>Il browser trasforma la pagina HTML in un "albero di oggetti" che JavaScript può leggere e modificare. L'HTML è come un modulo stampato; il DOM è la versione digitale che si può compilare e cambiare con il codice.</p>
+
+<h3>2. Prendere un elemento: <code>getElementById</code></h3>
+<p>Ogni elemento HTML con un <code>id</code> può essere "agganciato" da JavaScript e salvato in una variabile. Il metodo cerca nel documento l'elemento con quell'identificativo:</p>
+<pre><code>const nameInput = document.getElementById("name");</code></pre>
+<p>Da quel momento <code>nameInput</code> non contiene il testo, ma un <strong>riferimento all'oggetto</strong> di quella casella nella pagina. Possiamo quindi leggerne o modificarne le proprietà.</p>
+<pre><code>// Prendo tre elementi diversi della pagina
+const num1Input = document.getElementById("num1");      // un &lt;input&gt;
+const calcButton = document.getElementById("calcButton"); // un &lt;button&gt;
+const calcResult = document.getElementById("calcResult"); // un &lt;p&gt;
+
+// Se l'id non esiste, il risultato è null
+const missing = document.getElementById("pippo");
+console.log(missing); // null</code></pre>
+<div class="note"><strong>Da ricordare:</strong> l'<code>id</code> deve essere <strong>univoco</strong> e scritto identico (maiuscole/minuscole contano). Se l'id è sbagliato o lo script parte prima dell'HTML, <code>getElementById</code> restituisce <code>null</code>.</div>
+
+<h3>3. Leggere e scrivere: proprietà degli oggetti DOM</h3>
+<p>L'oggetto salvato nella variabile ha delle <strong>proprietà</strong> (dati) che leggiamo o cambiamo con il punto <code>.</code>. In questa attività usiamo:</p>
+<table>
+<tr><th>Proprietà/attributo</th><th>Si usa su</th><th>Cosa contiene / fa</th><th>Esempio</th></tr>
+<tr><td><code>.value</code></td><td><code>input</code>, <code>select</code></td><td>valore corrente inserito/selezionato (sempre stringa)</td><td><code>num1Input.value</code></td></tr>
+<tr><td><code>.textContent</code></td><td><code>p</code>, <code>h1</code>, ecc.</td><td>testo mostrato dentro l'elemento</td><td><code>calcResult.textContent = "Ciao"</code></td></tr>
+<tr><td><code>.style</code></td><td>qualunque elemento</td><td>permette di cambiare lo stile CSS da JS</td><td><code>calcResult.style.color = "red"</code></td></tr>
+</table>
+<pre><code>// Lettura: prendo ciò che l'utente ha scritto/selezionato
+const testo = num1Input.value;            // es. "8" (stringa!)
+const operazione = operationSelect.value;  // es. "+" (value dell'option scelta)
+
+// Scrittura: cambio ciò che si vede nella pagina
+calcResult.textContent = "Risultato: 10";
+calcResult.style.color = "red";</code></pre>
+<div class="note"><strong>Attenzione:</strong> <code>.value</code> restituisce <strong>sempre una stringa</strong>, anche se l'utente scrive <code>5</code>. Con <code>"5" + "3"</code> si ottiene <code>"53"</code>, non <code>8</code>. Per i calcoli si converte con <code>Number()</code>:
+<pre><code>const a = Number(num1Input.value); // "5" (testo) -> 5 (numero)</code></pre></div>
+
+<h3>4. Eventi: <code>addEventListener</code></h3>
+<p>Un evento è qualcosa che succede nella pagina (un click, per esempio). Con <code>addEventListener</code> si dice al browser: <em>"quando succede questo evento su questo elemento, esegui questa funzione"</em>.</p>
+<pre><code>button.addEventListener("click", myFunction);</code></pre>
+<p>Le 3 parti sono: l'oggetto su cui ascoltiamo (<code>button</code>), il nome dell'evento (<code>"click"</code>) e la funzione da eseguire (<code>myFunction</code>).</p>
+<div class="note">Si scrive <code>myFunction</code> <strong>senza parentesi</strong>: si passa la funzione, non la si esegue subito. Con <code>myFunction()</code> partirebbe al caricamento della pagina.</div>
+
+<h3>Esempio completo (da provare in classe)</h3>
+<pre><code>&lt;input type="text" id="name" placeholder="Come ti chiami?"&gt;
+&lt;button id="greetButton"&gt;Saluta&lt;/button&gt;
+&lt;p id="greeting"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const nameInput = document.getElementById("name");
+  const greetButton = document.getElementById("greetButton");
+  const greeting = document.getElementById("greeting");
+
+  function greet() {
+    greeting.textContent = "Ciao " + nameInput.value + "!";
+  }
+
+  greetButton.addEventListener("click", greet);
+&lt;/script&gt;</code></pre>
+<p><strong>Schema da ricordare, sempre in 3 mosse:</strong> 1) prendo gli elementi, 2) scrivo la funzione, 3) collego il click alla funzione.</p>
+</section>
+
+<section>
+<h2>Parte 2: Attività guidata</h2>
+
+<h3>Passo 1: creare i file</h3>
+<p>Cartella <code>mini-calcolatrice/</code> con due file: <code>index.html</code> e <code>app.js</code>. Separiamo struttura (HTML) e logica (JS) per ordine e chiarezza.</p>
+
+<h3>Passo 2: HTML — struttura e scelte dei tag</h3>
+<p>Prima di copiare, osserva <em>perché</em> ogni tag è stato scelto: ogni elemento che il JS dovrà leggere o modificare ha un <code>id</code> univoco.</p>
+<table>
+<tr><th>Tag / attributo</th><th>Perché lo usiamo</th><th>Proprietà DOM usata</th></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>Raggruppa le due aree in blocchi logici</td><td>—</td></tr>
+<tr><td><code>&lt;input type="number" id="num1"&gt;</code></td><td>Campo numerico; <code>type="number"</code> limita l'input e mostra tastiera numerica</td><td><code>.value</code></td></tr>
+<tr><td><code>placeholder="..."</code></td><td>Suggerimento visibile quando il campo è vuoto (non è un valore)</td><td>—</td></tr>
+<tr><td><code>&lt;select&gt;</code> + <code>&lt;option value="+"&gt;</code></td><td>Menu a scelta fissa; <code>value</code> è il dato che il JS leggerà</td><td><code>.value</code> dell'option scelta</td></tr>
+<tr><td><code>&lt;button id="calcButton"&gt;</code></td><td>Pulsante che fa partire il calcolo al click</td><td><code>addEventListener("click", ...)</code></td></tr>
+<tr><td><code>&lt;p id="calcResult"&gt;&lt;/p&gt;</code></td><td>Paragrafo vuoto dove il JS scriverà il risultato</td><td><code>.textContent</code></td></tr>
+<tr><td><code>&lt;script src="app.js"&gt;</code></td><td>Collega il file JavaScript esterno</td><td>—</td></tr>
+</table>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="it"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mini Calcolatrice&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mini Calcolatrice&lt;/h1&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Calcolatrice&lt;/h2&gt;
+    &lt;input type="number" id="num1" placeholder="Primo numero"&gt;
+    &lt;select id="operation"&gt;
+      &lt;option value="+"&gt;+&lt;/option&gt;
+      &lt;option value="-"&gt;-&lt;/option&gt;
+      &lt;option value="*"&gt;×&lt;/option&gt;
+      &lt;option value="/"&gt;÷&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;input type="number" id="num2" placeholder="Secondo numero"&gt;
+    &lt;button id="calcButton"&gt;Calcola&lt;/button&gt;
+    &lt;p id="calcResult"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Convertitore di valuta&lt;/h2&gt;
+    &lt;input type="number" id="amount" placeholder="Importo"&gt;
+    &lt;select id="fromCurrency"&gt;
+      &lt;option value="EUR"&gt;EUR&lt;/option&gt;
+      &lt;option value="USD"&gt;USD&lt;/option&gt;
+      &lt;option value="GBP"&gt;GBP&lt;/option&gt;
+    &lt;/select&gt;
+    →
+    &lt;select id="toCurrency"&gt;
+      &lt;option value="USD"&gt;USD&lt;/option&gt;
+      &lt;option value="EUR"&gt;EUR&lt;/option&gt;
+      &lt;option value="GBP"&gt;GBP&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button id="convertButton"&gt;Converti&lt;/button&gt;
+    &lt;p id="convertResult"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="note">Lo <code>&lt;script&gt;</code> sta <strong>in fondo al body</strong> perché il JS deve partire dopo che gli elementi esistono. L'<code>id</code> è il "gancio" che collega HTML e JS: stesso nome, stesso elemento.</div>
+
+<h3>Passo 3: la calcolatrice (completa i <code>___</code>)</h3>
+<p>Applichiamo lo schema in 3 mosse. I commenti spiegano il perché di ogni riga.</p>
+<pre><code>// 1) PRENDO GLI ELEMENTI (collego le variabili JS ai tag HTML tramite id)
+const num1Input = document.getElementById("num1");       // oggetto &lt;input&gt;
+const num2Input = document.getElementById("___");        // oggetto &lt;input&gt;
+const operationSelect = document.getElementById("operation"); // oggetto &lt;select&gt;
+const calcButton = document.getElementById("calcButton"); // oggetto &lt;button&gt;
+const calcResult = document.getElementById("calcResult"); // oggetto &lt;p&gt; dove scrivere
+
+// 2) SCRIVO LA FUNZIONE (cosa succede quando l'utente calcola)
+function calculate() {
+  // Leggo .value: ciò che l'utente ha scritto/selezionato (stringa)
+  if (num1Input.value === "" || num2Input.value === "") {
+    calcResult.textContent = "Inserisci entrambi i numeri!";
+    return; // esco: non ha senso continuare
+  }
+
+  const a = Number(num1Input.value);   // converto stringa -> numero
+  const b = Number(___.value);
+  const op = operationSelect.value;     // es. "+", "-", "*", "/"
+  let result;
+
+  if (op === "+") {
+    result = a + b;
+  } else if (op === "-") {
+    result = a - b;
+  } else if (op === "*") {
+    result = ___;
+  } else if (op === "/") {
+    if (b === 0) {                      // controllo il caso impossibile
+      calcResult.textContent = "Errore: non si divide per zero!";
+      return;
+    }
+    result = a / b;
+  }
+
+  calcResult.textContent = "Risultato: " + result; // mostro il risultato
+}
+
+// 3) COLLEGO L'EVENTO (al click del bottone parte calculate)
+calcButton.addEventListener("___", calculate);</code></pre>
+<p><strong>Ragionamento:</strong> il JS non "indovina" i valori: li legge dagli oggetti al momento del click. Per questo leggiamo <code>.value</code> <em>dentro</em> la funzione (valori aggiornati), mentre prendiamo gli elementi con <code>getElementById</code> una volta sola all'inizio.</p>
+<p><strong>Test:</strong> 8 + 2 = 10 · 8 ÷ 0 = messaggio di errore · campo vuoto = messaggio di avviso.</p>
+
+<h3>Passo 4: il convertitore (completa i <code>___</code>)</h3>
+<p>Stessa struttura a 3 mosse: cambiano solo gli elementi e la logica. Usiamo <strong>tassi fissi</strong> in un oggetto (niente internet, niente API).</p>
+<pre><code>// 1) PRENDO GLI ELEMENTI
+const amountInput = document.getElementById("amount");
+const fromSelect = document.getElementById("fromCurrency"); // &lt;select&gt; valuta di partenza
+const toSelect = document.getElementById("___");            // &lt;select&gt; valuta di arrivo
+const convertButton = document.getElementById("convertButton");
+const convertResult = document.getElementById("convertResult");
+
+// Dati: quanto vale 1 EUR nelle altre valute (valori di esempio)
+const rates = { EUR: 1, USD: 1.08, GBP: 0.85 };
+
+// 2) FUNZIONE
+function convert() {
+  if (amountInput.value === "") {                  // .value letto dall'input
+    convertResult.textContent = "Inserisci un importo!";
+    return;
+  }
+
+  const amount = Number(amountInput.value);        // stringa -> numero
+  const from = fromSelect.value; // es. "USD" (value dell'option scelta)
+  const to = toSelect.value;     // es. "GBP"
+
+  // Passo 1: converto in euro. Passo 2: dagli euro alla valuta finale
+  const amountInEur = amount / rates[from];
+  const result = amountInEur * rates[___];
+
+  convertResult.textContent =
+    amount + " " + from + " = " + result.toFixed(2) + " " + to;
+}
+
+// 3) EVENTO
+convertButton.addEventListener("click", ___);</code></pre>
+<p><strong>Come funziona <code>rates[from]</code>:</strong> se <code>from</code> vale <code>"USD"</code>, allora <code>rates[from]</code> equivale a <code>rates["USD"]</code>, cioè <code>1.08</code>. Le parentesi quadre permettono di usare una variabile come chiave (con il punto non si potrebbe).</p>
+<p><strong>Ragionamento della soluzione:</strong> prima "normalizziamo" tutto in euro (valuta base), poi convertiamo nella valuta finale. Così bastano 3 tassi invece di una tabella per ogni coppia. <code>toFixed(2)</code> arrotonda a 2 decimali perché una valuta ha centesimi.</p>
+<p><strong>Esempio:</strong> 100 USD → 100 / 1.08 = 92,59 € → 92,59 × 0.85 = 78,70 £.</p>
+<p><strong>Test:</strong> 100 EUR → USD = 108.00 · EUR → EUR deve dare lo stesso importo.</p>
+</section>
+
+<section>
+<h2>Parte 3: Errori comuni</h2>
+<table>
+<tr><th>Sintomo</th><th>Causa probabile</th><th>Soluzione</th></tr>
+<tr><td><code>Cannot read properties of null</code></td><td><code>id</code> scritto in modo diverso nell'HTML e nel JS, oppure script messo prima del contenuto</td><td>Controlla le maiuscole e metti lo <code>&lt;script&gt;</code> in fondo</td></tr>
+<tr><td>5 + 3 = 53</td><td>Manca <code>Number()</code></td><td>Converti con <code>Number(...)</code></td></tr>
+<tr><td>La funzione parte appena apri la pagina</td><td>Hai scritto <code>calculate()</code> nel listener</td><td>Scrivi <code>calculate</code> senza parentesi</td></tr>
+<tr><td>Non succede nulla al click</td><td>Errore di battitura nell'<code>id</code> o nel nome dell'evento</td><td>Apri la Console (F12) e leggi l'errore in rosso</td></tr>
+<tr><td>Risultato <code>NaN</code></td><td>Si sono usati testi invece di numeri</td><td>Controlla che i campi siano compilati e convertiti</td></tr>
+</table>
+<div class="note"><strong>Abitudine fondamentale:</strong> apri sempre la Console (F12) e leggi l'errore. Indica il file e la riga.</div>
+</section>
+
+<section>
+<h2>Parte 4: Esercizi autonomi</h2>
+<ol>
+<li><strong>Base:</strong> aggiungi l'operazione <strong>%</strong> (resto), con <code>&lt;option value="%"&gt;</code> nell'HTML e un ramo <code>else if</code> nel JS.</li>
+<li><strong>Intermedio:</strong> aggiungi la valuta <strong>JPY</strong> (1 EUR = 160 JPY circa) nell'HTML e in <code>rates</code>.</li>
+<li><strong>Intermedio:</strong> colora il risultato in rosso se è negativo, usando <code>calcResult.style.color = "red"</code>.</li>
+<li><strong>Sfida:</strong> aggiungi un pulsante <strong>"Scambia"</strong> che inverta le valute selezionate (suggerimento: serve una variabile temporanea).</li>
+</ol>
+<p><a class="btn" href="quiz-minicalcolatrice.html">Fai il quiz per verificare cosa hai imparato</a></p>
+</section>
+<section>
+<p class="meta">Nota sui tassi: quelli nel codice sono valori d'esempio. Un'app reale li scaricherebbe da un servizio online (possibile estensione futura).</p>
+</section>
+</main>
+</body>
+</html>

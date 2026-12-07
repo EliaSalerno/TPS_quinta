@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: DOM, eventi e calcolatrice</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d9dfe9;--acc:#2457d6;--ok:#14803c;--okbg:#e3f6ea;--ko:#b3261e;--kobg:#fde7e5;--code:#101826;--codeink:#e6edf7}
+@media (prefers-color-scheme:dark){:root{--bg:#141a24;--card:#1c2431;--ink:#e8edf5;--mute:#9aa7ba;--line:#2e3a4d;--acc:#7fa4ff;--ok:#6fd49a;--okbg:#17321f;--ko:#ff9a92;--kobg:#3b1c1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 1.9rem/1.2 Georgia,serif;margin:24px 0 6px}
+.meta{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:0 0 18px;overflow:hidden}
+.bar div{height:100%;background:var(--acc);width:0;transition:width .3s}
+h2{font-size:1.2rem;margin:0 0 12px}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--bg)}
+.go{margin-top:14px;font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+@media (prefers-color-scheme:dark){.go{color:#101826}}
+.score{font:700 3rem/1 Georgia,serif;margin:0 0 8px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Quiz: DOM, eventi e calcolatrice</h1>
+<p class="meta">10 domande. Rispondi, leggi la spiegazione e vai avanti.</p>
+<div class="bar" aria-hidden="true"><div id="progress"></div></div>
+<div class="card" id="box"></div>
+</main>
+
+<script>
+// Domande: code è opzionale (mostrato come blocco di codice)
+const questions = [
+  {q:"Cosa restituisce .value di un input, anche se l'utente scrive 5?",
+   o:["Il numero 5","La stringa \"5\"","Un booleano","undefined"],a:1,
+   e:".value restituisce sempre una stringa. Per fare calcoli serve Number()."},
+  {q:"Cos'è il DOM?",
+   o:["Un linguaggio di programmazione","Un file CSS","L'albero di oggetti che il browser crea dall'HTML e che JavaScript può modificare","Un tipo di variabile"],a:2,
+   e:"Il DOM è la versione \"viva\" della pagina, che JavaScript può leggere e cambiare."},
+  {q:"Quale istruzione prende l'elemento con id=\"result\"?",
+   o:["document.getElementById(\"result\")","document.getElementById(result)","document.getId(\"result\")","document.result"],a:0,
+   e:"L'id va passato come stringa, quindi tra virgolette."},
+  {q:"Perché lo <script> si mette in fondo al body?",
+   o:["Per rendere il sito più bello","Perché gli elementi devono esistere prima che il JS li cerchi","Perché JavaScript funziona solo in fondo","Per usare meno memoria"],a:1,
+   e:"Se lo script parte prima, getElementById restituisce null e compare l'errore \"Cannot read properties of null\"."},
+  {q:"Cosa stampa questo codice se i due campi contengono 5 e 3?",
+   code:"const a = num1Input.value;\nconst b = num2Input.value;\nresult.textContent = a + b;",
+   o:["8","53","NaN","Errore"],a:1,
+   e:"Sono due stringhe: il + le unisce. Con Number(num1Input.value) il risultato sarebbe 8."},
+  {q:"Cosa c'è di sbagliato in questa riga?",
+   code:"calcButton.addEventListener(\"click\", calculate());",
+   o:["Niente, è corretta","La funzione parte subito all'apertura della pagina, non al click","Manca il punto e virgola","\"click\" va scritto senza virgolette"],a:1,
+   e:"Con le parentesi la funzione viene eseguita subito. Per passarla al listener si scrive calculate, senza parentesi."},
+  {q:"Come si scrive un testo dentro il paragrafo <p id=\"msg\"></p> (già salvato in msg)?",
+   o:["msg.value = \"Ciao\"","msg.textContent = \"Ciao\"","msg.write(\"Ciao\")","msg = \"Ciao\""],a:1,
+   e:".textContent scrive il testo di un elemento. .value serve per i campi di input."},
+  {q:"Se rates = { EUR: 1, USD: 1.08, GBP: 0.85 } e from = \"GBP\", quanto vale rates[from]?",
+   o:["1","1.08","0.85","\"GBP\""],a:2,
+   e:"Le parentesi quadre usano il contenuto della variabile come chiave: rates[\"GBP\"] vale 0.85."},
+  {q:"Quanto fa 100 USD in EUR con questi tassi? (1 EUR = 1.08 USD)",
+   code:"const amountInEur = amount / rates[from];",
+   o:["100 × 1.08 = 108 EUR","100 / 1.08 ≈ 92,59 EUR","100 − 1.08 = 98,92 EUR","100 EUR"],a:1,
+   e:"I tassi dicono quanto vale 1 EUR nelle altre valute, quindi per tornare in euro si divide."},
+  {q:"Qual è l'abitudine giusta quando \"non succede nulla\" al click?",
+   o:["Riscrivere tutto da capo","Ricaricare la pagina più volte","Aprire la Console (F12) e leggere l'errore","Cambiare browser"],a:2,
+   e:"La Console indica il file e la riga dell'errore: è il primo strumento di debug."}
+];
+
+const box = document.getElementById("box");
+const bar = document.getElementById("progress");
+let current = 0, score = 0;
+
+function showQuestion() {
+  const item = questions[current];
+  box.textContent = "";
+  bar.style.width = (current / questions.length * 100) + "%";
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = "Domanda " + (current + 1) + " di " + questions.length;
+  const h = document.createElement("h2");
+  h.textContent = item.q;
+  box.append(meta, h);
+
+  if (item.code) {
+    const pre = document.createElement("pre");
+    pre.textContent = item.code;
+    box.append(pre);
+  }
+
+  const opts = document.createElement("div");
+  opts.className = "opts";
+  const fb = document.createElement("div");
+  fb.setAttribute("aria-live", "polite");
+
+  item.o.forEach(function (text, i) {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = text;
+    b.addEventListener("click", function () { answer(i, opts, fb); });
+    opts.append(b);
+  });
+  box.append(opts, fb);
+}
+
+function answer(choice, opts, fb) {
+  const item = questions[current];
+  const buttons = opts.querySelectorAll("button");
+  buttons.forEach(function (b, i) {
+    b.disabled = true;
+    if (i === item.a) b.classList.add("ok");
+  });
+  if (choice === item.a) {
+    score++;
+  } else {
+    buttons[choice].classList.add("ko");
+  }
+  fb.className = "fb";
+  fb.textContent = (choice === item.a ? "Corretto. " : "Non esatto. ") + item.e;
+
+  const next = document.createElement("button");
+  next.className = "go";
+  next.textContent = current < questions.length - 1 ? "Domanda successiva" : "Vedi il risultato";
+  next.addEventListener("click", function () {
+    current++;
+    if (current < questions.length) showQuestion(); else showResult();
+  });
+  box.append(next);
+  next.focus();
+}
+
+function showResult() {
+  bar.style.width = "100%";
+  box.textContent = "";
+  const s = document.createElement("p");
+  s.className = "score";
+  s.textContent = score + " / " + questions.length;
+  const msg = document.createElement("p");
+  if (score >= 9) msg.textContent = "Ottimo! Hai chiaro DOM, eventi e conversioni. Puoi passare agli esercizi di sfida.";
+  else if (score >= 6) msg.textContent = "Buono. Rileggi la teoria sulle domande sbagliate e riprova.";
+  else msg.textContent = "Da rivedere: rileggi la teoria e rifai l'attività guidata, poi riprova il quiz.";
+  const again = document.createElement("button");
+  again.className = "go";
+  again.textContent = "Riprova il quiz";
+  again.addEventListener("click", function () { current = 0; score = 0; showQuestion(); });
+  const link = document.createElement("p");
+  const a = document.createElement("a");
+  a.href = "attivita-minicalcolatrice.html";
+  a.textContent = "Torna alla teoria";
+  link.append(a);
+  box.append(s, msg, again, link);
+}
+
+showQuestion();
+</script>
+</body>
+</html>

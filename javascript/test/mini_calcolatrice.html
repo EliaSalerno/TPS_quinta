@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini calcolatrice</title>
+<style>
+:root {
+  --bg: #e9ecef; --body: #1f3a5f; --display: #cfe3c4; --ink: #1d2a1a;
+  --key: #f4f5f7; --key-ink: #1f2933; --op: #f2a65a; --op-ink: #2b1a05;
+  --clear: #d95d5d; --clear-ink: #fff; --eq: #3d9970; --eq-ink: #fff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181d; --body: #0f2036; --display: #a9c79a; --ink: #14210f;
+    --key: #2a3340; --key-ink: #eef1f4; --op: #d9893a; --op-ink: #1d1203;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181d; --body: #0f2036; --display: #a9c79a; --ink: #14210f;
+  --key: #2a3340; --key-ink: #eef1f4; --op: #d9893a; --op-ink: #1d1203;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  display: grid; place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+.calc {
+  width: min(92vw, 320px);
+  background: var(--body);
+  padding: 18px; border-radius: 22px;
+}
+.display {
+  background: var(--display); color: var(--ink);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 16px;
+  text-align: right; min-height: 84px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.expr { font-size: 0.9rem; opacity: .65; min-height: 1.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.value { font-family: "Courier New", monospace; font-size: 2.2rem; font-weight: 700; white-space: nowrap; overflow-x: auto; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+button {
+  font: inherit; font-size: 1.25rem; font-weight: 600;
+  height: 56px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--key); color: var(--key-ink);
+  box-shadow: 0 3px 0 rgba(0,0,0,.35);
+  transition: transform .06s, box-shadow .06s;
+}
+button:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,.35); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.op { background: var(--op); color: var(--op-ink); }
+.clear { background: var(--clear); color: var(--clear-ink); }
+.eq { background: var(--eq); color: var(--eq-ink); grid-row: span 2; height: auto; }
+.zero { grid-column: span 2; }
+</style>
+</head>
+<body>
+<main class="calc" aria-label="Calcolatrice">
+  <div class="display" aria-live="polite">
+    <div class="expr" id="expr"></div>
+    <div class="value" id="value">0</div>
+  </div>
+  <div class="keys" id="keys">
+    <button class="clear" data-a="clear">C</button>
+    <button class="clear" data-a="back" aria-label="Cancella">⌫</button>
+    <button class="op" data-a="percent">%</button>
+    <button class="op" data-a="op" data-v="÷">÷</button>
+
+    <button data-a="num" data-v="7">7</button>
+    <button data-a="num" data-v="8">8</button>
+    <button data-a="num" data-v="9">9</button>
+    <button class="op" data-a="op" data-v="×">×</button>
+
+    <button data-a="num" data-v="4">4</button>
+    <button data-a="num" data-v="5">5</button>
+    <button data-a="num" data-v="6">6</button>
+    <button class="op" data-a="op" data-v="−">−</button>
+
+    <button data-a="num" data-v="1">1</button>
+    <button data-a="num" data-v="2">2</button>
+    <button data-a="num" data-v="3">3</button>
+    <button class="op" data-a="op" data-v="+">+</button>
+
+    <button class="zero" data-a="num" data-v="0">0</button>
+    <button data-a="dot">,</button>
+    <button class="eq" data-a="eq">=</button>
+  </div>
+</main>
+<script>
+let current = "0", previous = null, operator = null, justEvaluated = false;
+const valueEl = document.getElementById("value");
+const exprEl = document.getElementById("expr");
+
+function fmt(s) {
+  return String(s).replace(".", ",");
+}
+function render() {
+  valueEl.textContent = fmt(current);
+  exprEl.textContent = operator ? fmt(previous) + " " + operator : "";
+}
+function compute(a, b, op) {
+  a = parseFloat(a); b = parseFloat(b);
+  let r;
+  if (op === "+") r = a + b;
+  else if (op === "−") r = a - b;
+  else if (op === "×") r = a * b;
+  else if (op === "÷") { if (b === 0) return "Errore"; r = a / b; }
+  return String(parseFloat(r.toPrecision(12)));
+}
+function num(d) {
+  if (current === "Errore" || justEvaluated) { current = "0"; justEvaluated = false; }
+  if (current.replace(/[-.]/g, "").length >= 12) return;
+  current = current === "0" ? d : current + d;
+}
+function dot() {
+  if (current === "Errore" || justEvaluated) { current = "0"; justEvaluated = false; }
+  if (!current.includes(".")) current += ".";
+}
+function op(o) {
+  if (current === "Errore") return;
+  if (operator && !justEvaluated) {
+    current = compute(previous, current, operator);
+    if (current === "Errore") { operator = null; previous = null; return; }
+  }
+  previous = current; operator = o; justEvaluated = true;
+}
+function equals() {
+  if (!operator || current === "Errore") return;
+  const res = compute(previous, current, operator);
+  exprEl.textContent = fmt(previous) + " " + operator + " " + fmt(current) + " =";
+  current = res; operator = null; previous = null; justEvaluated = true;
+  valueEl.textContent = fmt(current);
+}
+function clearAll() { current = "0"; previous = null; operator = null; justEvaluated = false; }
+function back() {
+  if (justEvaluated || current === "Errore") { current = "0"; return; }
+  current = current.length > 1 ? current.slice(0, -1) : "0";
+  if (current === "-") current = "0";
+}
+function percent() {
+  if (current === "Errore") return;
+  current = String(parseFloat((parseFloat(current) / 100).toPrecision(12)));
+}
+function act(a, v) {
+  if (a === "num") num(v);
+  else if (a === "dot") dot();
+  else if (a === "op") { op(v); }
+  else if (a === "eq") { equals(); return; }
+  else if (a === "clear") clearAll();
+  else if (a === "back") back();
+  else if (a === "percent") percent();
+  // un operatore impostato: la prossima cifra inizia un nuovo numero
+  if (a === "op") { justEvaluated = true; }
+  else if (a === "num" || a === "dot") { justEvaluated = false; }
+  render();
+}
+document.getElementById("keys").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (b) act(b.dataset.a, b.dataset.v);
+});
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (/^[0-9]$/.test(k)) act("num", k);
+  else if (k === "." || k === ",") act("dot");
+  else if (k === "+") act("op", "+");
+  else if (k === "-") act("op", "−");
+  else if (k === "*") act("op", "×");
+  else if (k === "/") { e.preventDefault(); act("op", "÷"); }
+  else if (k === "Enter" || k === "=") { e.preventDefault(); act("eq"); }
+  else if (k === "Backspace") act("back");
+  else if (k === "Escape" || k === "Delete") act("clear");
+  else if (k === "%") act("percent");
+});
+render();
+</script>
+</body>
+</html>

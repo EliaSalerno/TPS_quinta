@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Calcolatrice + Convertitore di valuta — Quaderno Web 5ª</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="app-shell header-inner">
+        <a class="brand" href="#teoria" data-target="teoria">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Quaderno Web 5ª</span>
+            <span class="brand-sub">Mini Calcolatrice · DOM</span>
+          </span>
+        </a>
+        <nav class="top-nav" aria-label="Navigazione principale">
+          <a href="#teoria" data-target="teoria">Attività</a>
+          <a href="#quiz" data-target="quiz">Quiz di verifica</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="app-shell main">
+      <section class="page-intro" aria-label="Introduzione">
+        <span class="eyebrow">Classe 5ª Informatica · Miniprogetto</span>
+        <h1>Mini Calcolatrice + Convertitore di valuta</h1>
+        <p>Durata: circa 3–4 ore. Prerequisiti: variabili, condizioni, funzioni. Strumenti: VS Code + Live Server (oppure CodePen).</p>
+        <p>Il codice è volutamente semplice: niente cicli, niente array, niente <code>innerHTML</code>. Si usano solo 4 strumenti nuovi, la base di ogni progetto con il DOM.</p>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary" data-target="teoria">Inizia dalla teoria</button>
+          <button type="button" class="btn btn-secondary" data-target="quiz">Vai al quiz finale</button>
+        </div>
+      </section>
+
+      <nav class="card-index" aria-label="Indice delle card">
+        <button type="button" class="index-chip is-active" data-target="teoria" aria-current="true">Teoria</button>
+        <button type="button" class="index-chip" data-target="html" aria-current="false">HTML di partenza</button>
+        <button type="button" class="index-chip" data-target="calcolatrice" aria-current="false">Calcolatrice</button>
+        <button type="button" class="index-chip" data-target="convertitore" aria-current="false">Convertitore</button>
+        <button type="button" class="index-chip" data-target="errori" aria-current="false">Errori comuni</button>
+        <button type="button" class="index-chip" data-target="esercizi" aria-current="false">Esercizi</button>
+        <button type="button" class="index-chip" data-target="quiz" aria-current="false">Quiz</button>
+        <div class="card-progress">
+          <span id="card-progress-caption">Card 1 di 7</span>
+          <div class="progress-track" aria-hidden="true">
+            <div id="card-progress-bar" class="progress-fill" style="width: 14%;"></div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="cards">
+        <!-- CARD 1: TEORIA -->
+        <article class="card" id="teoria" tabindex="-1">
+          <header class="card-head">
+            <span class="eyebrow">Parte 1 · Teoria (4 concetti)</span>
+            <h2>Teoria</h2>
+          </header>
+
+          <h3>1. Cos'è il DOM</h3>
+          <p>Il browser trasforma la pagina HTML in un "albero di oggetti" che JavaScript può leggere e modificare. L'HTML è come un modulo stampato; il DOM è la versione digitale che si può compilare e cambiare con il codice.</p>
+
+          <h3>2. Prendere un elemento: <code>getElementById</code></h3>
+          <p>Ogni elemento HTML con un <code>id</code> può essere "agganciato" da JavaScript e salvato in una variabile. Il metodo cerca nel documento l'elemento con quell'identificativo:</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>const nameInput = document.getElementById("name");</code></pre>
+          </div>
+          <p>Da quel momento <code>nameInput</code> non contiene "il testo" dell'input, ma un <strong>riferimento all'oggetto</strong> di quella casella nella pagina. Possiamo quindi leggerne o modificarne le proprietà.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">Esempi</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// Prendo tre elementi diversi della pagina
+const num1Input = document.getElementById("num1");     // un &lt;input&gt;
+const calcButton = document.getElementById("calcButton"); // un &lt;button&gt;
+const calcResult = document.getElementById("calcResult"); // un &lt;p&gt;
+
+// Se l'id non esiste, il risultato è null (nessun elemento trovato)
+const missing = document.getElementById("pippo");
+console.log(missing); // null</code></pre>
+          </div>
+          <div class="note">
+            <p><strong>Da ricordare:</strong> l'<code>id</code> deve essere <strong>univoco</strong> nella pagina e va scritto uguale identico (maiuscole/minuscole contano). Se sbagli l'id o lo script parte prima che l'HTML sia stato caricato, <code>getElementById</code> restituisce <code>null</code> e il codice darà errore.</p>
+          </div>
+
+          <h3>3. Leggere e scrivere: proprietà degli oggetti DOM</h3>
+          <p>L'oggetto salvato nella variabile ha delle <strong>proprietà</strong> (dati) che possiamo leggere o cambiare con il punto <code>.</code>. Le più usate in questa attività sono:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Proprietà/attributo</th><th>Si usa su</th><th>Cosa contiene / fa</th><th>Esempio</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>.value</code></td><td><code>input</code>, <code>select</code></td><td>il valore corrente inserito o selezionato (sempre stringa)</td><td><code>num1Input.value</code></td></tr>
+                <tr><td><code>.textContent</code></td><td><code>p</code>, <code>h1</code>, ecc.</td><td>il testo mostrato dentro l'elemento</td><td><code>calcResult.textContent = "Ciao"</code></td></tr>
+                <tr><td><code>.style</code></td><td>qualunque elemento</td><td>permette di cambiare lo stile CSS da JS</td><td><code>calcResult.style.color = "red"</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// Lettura: prendo ciò che l'utente ha scritto/selezionato
+const testo = num1Input.value;          // es. "8" (stringa!)
+const operazione = operationSelect.value; // es. "+" (value dell'option scelta)
+
+// Scrittura: cambio ciò che si vede nella pagina
+calcResult.textContent = "Risultato: 10";
+calcResult.style.color = "red";</code></pre>
+          </div>
+          <div class="note">
+            <p><strong>Attenzione:</strong> <code>.value</code> restituisce <strong>sempre una stringa</strong>, anche se l'utente scrive <code>5</code>. Con <code>"5" + "3"</code> si ottiene <code>"53"</code>, non <code>8</code>. Per i calcoli si converte con <code>Number()</code>:</p>
+            <div class="code-block">
+              <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+              <pre><code>const a = Number(num1Input.value); // "5" (testo) -> 5 (numero)</code></pre>
+            </div>
+          </div>
+
+          <h3>4. Eventi: <code>addEventListener</code></h3>
+          <p>Un evento è qualcosa che succede nella pagina (un click, per esempio). Con <code>addEventListener</code> si dice al browser: <em>"quando succede questo evento su questo elemento, esegui questa funzione"</em>.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>button.addEventListener("click", myFunction);</code></pre>
+          </div>
+          <p>Qui ci sono 3 parti: l'oggetto su cui ascoltiamo (<code>button</code>), il nome dell'evento (<code>"click"</code>) e la funzione da eseguire quando l'evento accade (<code>myFunction</code>).</p>
+          <div class="note">
+            <p>Si scrive <code>myFunction</code> <strong>senza parentesi</strong>: si passa la funzione, non la si esegue subito. Con <code>myFunction()</code> partirebbe all'istante, al caricamento della pagina.</p>
+          </div>
+
+          <h3>Esempio completo (da provare in classe)</h3>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">HTML + JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;input type="text" id="name" placeholder="Come ti chiami?"&gt;
+&lt;button id="greetButton"&gt;Saluta&lt;/button&gt;
+&lt;p id="greeting"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const nameInput = document.getElementById("name");
+  const greetButton = document.getElementById("greetButton");
+  const greeting = document.getElementById("greeting");
+
+  function greet() {
+    greeting.textContent = "Ciao " + nameInput.value + "!";
+  }
+
+  greetButton.addEventListener("click", greet);
+&lt;/script&gt;</code></pre>
+          </div>
+          <p><strong>Schema da ricordare, sempre in 3 mosse:</strong> 1) prendo gli elementi, 2) scrivo la funzione, 3) collego il click alla funzione.</p>
+        </article>
+
+        <!-- CARD 2: HTML DI PARTENZA -->
+        <article class="card" id="html" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 2 · Attività guidata</span>
+            <h2>HTML di partenza</h2>
+          </header>
+
+          <h3>Passo 1: creare i file</h3>
+          <p>Cartella <code>mini-calcolatrice/</code> con due file: <code>index.html</code> e <code>app.js</code>. Separiamo la struttura (HTML) dalla logica (JS) per tenere il progetto ordinato.</p>
+
+          <h3>Passo 2: HTML — struttura e scelte dei tag</h3>
+          <p>Prima di copiare, osserva <em>perché</em> ogni tag è stato scelto: ogni elemento che il JS dovrà leggere o modificare ha un <code>id</code> univoco.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Tag / attributo</th><th>Perché lo usiamo</th><th>Proprietà DOM che useremo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>&lt;section&gt;</code></td><td>Raggruppa le due aree (calcolatrice e convertitore) in blocchi logici</td><td>— (solo struttura)</td></tr>
+                <tr><td><code>&lt;input type="number" id="num1"&gt;</code></td><td>Campo per inserire un numero; <code>type="number"</code> mostra la tastiera numerica e limita l'input</td><td><code>.value</code> (legge il numero scritto)</td></tr>
+                <tr><td><code>placeholder="..."</code></td><td>Testo di suggerimento quando il campo è vuoto (non è un valore)</td><td>—</td></tr>
+                <tr><td><code>&lt;select id="operation"&gt;</code> + <code>&lt;option value="+"&gt;</code></td><td>Menu a tendina: l'utente sceglie tra opzioni fisse; <code>value</code> è il dato che leggerà il JS</td><td><code>.value</code> (restituisce il <code>value</code> dell'option scelta)</td></tr>
+                <tr><td><code>&lt;button id="calcButton"&gt;</code></td><td>Pulsante cliccabile che farà partire il calcolo</td><td>usato con <code>addEventListener("click", ...)</code></td></tr>
+                <tr><td><code>&lt;p id="calcResult"&gt;&lt;/p&gt;</code></td><td>Paragrafo vuoto: è l'area dove il JS scriverà il risultato</td><td><code>.textContent</code> (scrive il messaggio)</td></tr>
+                <tr><td><code>&lt;script src="app.js"&gt;</code></td><td>Collega il file JavaScript esterno</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">HTML</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="it"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Mini Calcolatrice&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mini Calcolatrice&lt;/h1&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Calcolatrice&lt;/h2&gt;
+    &lt;input type="number" id="num1" placeholder="Primo numero"&gt;
+    &lt;select id="operation"&gt;
+      &lt;option value="+"&gt;+&lt;/option&gt;
+      &lt;option value="-"&gt;-&lt;/option&gt;
+      &lt;option value="*"&gt;×&lt;/option&gt;
+      &lt;option value="/"&gt;÷&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;input type="number" id="num2" placeholder="Secondo numero"&gt;
+    &lt;button id="calcButton"&gt;Calcola&lt;/button&gt;
+    &lt;p id="calcResult"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Convertitore di valuta&lt;/h2&gt;
+    &lt;input type="number" id="amount" placeholder="Importo"&gt;
+    &lt;select id="fromCurrency"&gt;
+      &lt;option value="EUR"&gt;EUR&lt;/option&gt;
+      &lt;option value="USD"&gt;USD&lt;/option&gt;
+      &lt;option value="GBP"&gt;GBP&lt;/option&gt;
+    &lt;/select&gt;
+    →
+    &lt;select id="toCurrency"&gt;
+      &lt;option value="USD"&gt;USD&lt;/option&gt;
+      &lt;option value="EUR"&gt;EUR&lt;/option&gt;
+      &lt;option value="GBP"&gt;GBP&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button id="convertButton"&gt;Converti&lt;/button&gt;
+    &lt;p id="convertResult"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+          <div class="note">
+            <p>Il <code>&lt;script&gt;</code> sta <strong>in fondo al body</strong> perché il JavaScript deve partire dopo che gli elementi esistono. Se fosse in alto, <code>getElementById</code> restituirebbe <code>null</code>. L'attributo <code>id</code> è il "gancio" che collega HTML e JS: stesso nome, stesso elemento.</p>
+          </div>
+        </article>
+
+        <!-- CARD 3: CALCOLATRICE -->
+        <article class="card" id="calcolatrice" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 2 · Passo 3</span>
+            <h2>La calcolatrice</h2>
+          </header>
+
+          <h3>Passo 3: la calcolatrice (completa i <code>___</code>)</h3>
+          <p>Qui applichiamo lo schema in 3 mosse. Leggi i commenti: spiegano <em>perché</em> ogni riga esiste.</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// 1) PRENDO GLI ELEMENTI (collego le variabili JS ai tag HTML tramite id)
+const num1Input = document.getElementById("num1");       // oggetto &lt;input&gt; primo numero
+const num2Input = document.getElementById("___");        // oggetto &lt;input&gt; secondo numero
+const operationSelect = document.getElementById("operation"); // oggetto &lt;select&gt;
+const calcButton = document.getElementById("calcButton"); // oggetto &lt;button&gt;
+const calcResult = document.getElementById("calcResult"); // oggetto &lt;p&gt; dove scrivere
+
+// 2) SCRIVO LA FUNZIONE (cosa succede quando l'utente calcola)
+function calculate() {
+  // Leggo .value: è ciò che l'utente ha scritto/selezionato (stringa)
+  if (num1Input.value === "" || num2Input.value === "") {
+    calcResult.textContent = "Inserisci entrambi i numeri!"; // scrivo nel &lt;p&gt;
+    return; // esco: non ha senso continuare
+  }
+
+  const a = Number(num1Input.value);   // converto stringa -> numero
+  const b = Number(___.value);
+  const op = operationSelect.value;     // es. "+", "-", "*", "/"
+  let result;
+
+  if (op === "+") {
+    result = a + b;
+  } else if (op === "-") {
+    result = a - b;
+  } else if (op === "*") {
+    result = ___;
+  } else if (op === "/") {
+    if (b === 0) {                      // controllo il caso impossibile
+      calcResult.textContent = "Errore: non si divide per zero!";
+      return;
+    }
+    result = a / b;
+  }
+
+  calcResult.textContent = "Risultato: " + result; // mostro il risultato
+}
+
+// 3) COLLEGO L'EVENTO (quando si clicca il bottone, parte calculate)
+calcButton.addEventListener("___", calculate);</code></pre>
+          </div>
+          <p><strong>Ragionamento:</strong> il JS non "indovina" i valori: li legge dagli oggetti al momento del click. Per questo leggiamo <code>.value</code> <em>dentro</em> la funzione (valori aggiornati), mentre prendiamo gli elementi con <code>getElementById</code> una volta sola all'inizio.</p>
+          <p><strong>Test:</strong> 8 + 2 = 10 · 8 ÷ 0 = messaggio di errore · campo vuoto = messaggio di avviso.</p>
+        </article>
+
+        <!-- CARD 4: CONVERTITORE -->
+        <article class="card" id="convertitore" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 2 · Passo 4</span>
+            <h2>Il convertitore</h2>
+          </header>
+
+          <h3>Passo 4: il convertitore (completa i <code>___</code>)</h3>
+          <p>Stessa identica struttura a 3 mosse: cambiano solo gli elementi e la logica. Usiamo <strong>tassi fissi</strong> in un oggetto (niente internet, niente API).</p>
+          <div class="code-block">
+            <div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
+            <pre><code>// 1) PRENDO GLI ELEMENTI
+const amountInput = document.getElementById("amount");
+const fromSelect = document.getElementById("fromCurrency"); // &lt;select&gt; valuta di partenza
+const toSelect = document.getElementById("___");            // &lt;select&gt; valuta di arrivo
+const convertButton = document.getElementById("convertButton");
+const convertResult = document.getElementById("convertResult");
+
+// Dati: quanto vale 1 EUR nelle altre valute (valori di esempio)
+const rates = {
+  EUR: 1,
+  USD: 1.08,
+  GBP: 0.85
+};
+
+// 2) FUNZIONE
+function convert() {
+  if (amountInput.value === "") {                  // .value letto dall'input
+    convertResult.textContent = "Inserisci un importo!";
+    return;
+  }
+
+  const amount = Number(amountInput.value);        // stringa -> numero
+  const from = fromSelect.value; // es. "USD" (value dell'option scelta)
+  const to = toSelect.value;     // es. "GBP"
+
+  // Passo 1: converto in euro. Passo 2: dagli euro alla valuta finale
+  const amountInEur = amount / rates[from];
+  const result = amountInEur * rates[___];
+
+  convertResult.textContent =
+    amount + " " + from + " = " + result.toFixed(2) + " " + to;
+}
+
+// 3) EVENTO
+convertButton.addEventListener("click", ___);</code></pre>
+          </div>
+          <p><strong>Come funziona <code>rates[from]</code>:</strong> se <code>from</code> vale <code>"USD"</code>, allora <code>rates[from]</code> equivale a <code>rates["USD"]</code>, cioè <code>1.08</code>. Le parentesi quadre permettono di usare una variabile come chiave (con il punto non si potrebbe).</p>
+          <p><strong>Ragionamento della soluzione:</strong> prima "normalizziamo" tutto in euro (valuta base), poi convertiamo nella valuta finale. Così bastano 3 tassi invece di una tabella per ogni coppia. <code>toFixed(2)</code> arrotonda a 2 decimali perché una valuta ha centesimi.</p>
+          <p><strong>Esempio:</strong> 100 USD → EUR: 100 / 1.08 = 92,59 € → GBP: 92,59 × 0.85 = 78,70 £.</p>
+          <p><strong>Test:</strong> 100 EUR → USD = 108.00 · EUR → EUR deve dare lo stesso importo.</p>
+        </article>
+
+        <!-- CARD 5: ERRORI COMUNI -->
+        <article class="card" id="errori" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 3</span>
+            <h2>Errori comuni</h2>
+          </header>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Sintomo</th><th>Causa probabile</th><th>Soluzione</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Cannot read properties of null</code></td><td><code>id</code> scritto in modo diverso nell'HTML e nel JS, oppure script messo prima del contenuto</td><td>Controlla le maiuscole e metti lo <code>&lt;script&gt;</code> in fondo</td></tr>
+                <tr><td>5 + 3 = 53</td><td>Manca <code>Number()</code></td><td>Converti con <code>Number(...)</code></td></tr>
+                <tr><td>La funzione parte appena apri la pagina</td><td>Hai scritto <code>calculate()</code> nel listener</td><td>Scrivi <code>calculate</code> senza parentesi</td></tr>
+                <tr><td>Non succede nulla al click</td><td>Errore di battitura nell'<code>id</code> o nel nome dell'evento</td><td>Apri la Console (F12) e leggi l'errore in rosso</td></tr>
+                <tr><td>Risultato <code>NaN</code></td><td>Si sono usati testi invece di numeri</td><td>Controlla che i campi siano compilati e convertiti</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <p><strong>Abitudine fondamentale:</strong> apri sempre la Console (F12) e leggi l'errore. Indica il file e la riga.</p>
+          </div>
+        </article>
+
+        <!-- CARD 6: ESERCIZI -->
+        <article class="card" id="esercizi" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 4</span>
+            <h2>Esercizi autonomi</h2>
+          </header>
+
+          <ol>
+            <li><strong>Base:</strong> aggiungi l'operazione <strong>%</strong> (resto), con <code>&lt;option value="%"&gt;</code> nell'HTML e un ramo <code>else if</code> nel JS.</li>
+            <li><strong>Intermedio:</strong> aggiungi la valuta <strong>JPY</strong> (1 EUR = 160 JPY circa) nell'HTML e in <code>rates</code>.</li>
+            <li><strong>Intermedio:</strong> colora il risultato in rosso se è negativo, usando <code>calcResult.style.color = "red"</code>.</li>
+            <li><strong>Sfida:</strong> aggiungi un pulsante <strong>"Scambia"</strong> che inverta le valute selezionate (suggerimento: serve una variabile temporanea).</li>
+          </ol>
+
+          <p class="note"><strong>Nota sui tassi:</strong> quelli nel codice sono valori d'esempio. Un'app reale li scaricherebbe da un servizio online (possibile estensione futura).</p>
+        </article>
+
+        <!-- CARD 7: QUIZ -->
+        <article class="card" id="quiz" tabindex="-1" hidden>
+          <header class="card-head">
+            <span class="eyebrow">Parte 5 · Verifica</span>
+            <h2>Quiz</h2>
+          </header>
+
+          <div id="quiz-root">
+            <p id="quiz-loading">Caricamento del quiz…</p>
+
+            <section id="quiz-stage" aria-live="polite" hidden>
+              <div class="quiz-meta">
+                <span id="question-counter" class="eyebrow">Domanda 1 di 10</span>
+                <span id="score-counter" class="score-pill">Punteggio: 0</span>
+              </div>
+              <div class="progress-track quiz-progress" aria-hidden="true">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+              </div>
+
+              <h3 id="question-text" class="quiz-question-text"></h3>
+              <pre id="question-code" class="quiz-code" hidden><code></code></pre>
+
+              <div id="options-list" class="options-list"></div>
+
+              <div id="feedback-box" class="feedback" aria-live="polite" hidden>
+                <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+                <div>
+                  <p id="feedback-title" class="feedback-title"></p>
+                  <p id="feedback-text" class="feedback-text"></p>
+                </div>
+              </div>
+
+              <div class="quiz-actions">
+                <button id="next-btn" type="button" class="btn btn-primary" disabled>Avanti</button>
+              </div>
+            </section>
+
+            <section id="quiz-summary" hidden aria-live="polite">
+              <span class="eyebrow">Risultato finale</span>
+              <h3 class="summary-heading">Verifica completata</h3>
+              <p id="summary-message" class="summary-message"></p>
+
+              <div class="summary-grid">
+                <div class="stat">
+                  <span>Risposte corrette</span>
+                  <strong id="summary-score">0 / 10</strong>
+                </div>
+                <div class="stat">
+                  <span>Percentuale</span>
+                  <strong id="summary-percent">0%</strong>
+                </div>
+              </div>
+
+              <div id="summary-topics" class="summary-topics"></div>
+
+              <div class="quiz-actions">
+                <button id="new-quiz-btn" type="button" class="btn btn-secondary">Nuovo quiz</button>
+                <button id="back-theory-btn" type="button" class="btn btn-primary" data-target="teoria">Torna alla teoria</button>
+              </div>
+            </section>
+
+            <div id="quiz-error" class="quiz-error" hidden></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-controls">
+        <button id="prev-card" type="button" class="btn btn-secondary">← Indietro</button>
+        <button id="next-card" type="button" class="btn btn-primary">Avanti →</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="app-shell footer-inner">
+        <span>Template didattico HTML · CSS · JS — Classe 5ª Informatica</span>
+        <a href="#quiz" data-target="quiz">Vai al quiz →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

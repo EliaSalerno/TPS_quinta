@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Riservato docente — Mini Calcolatrice</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1b2430;--mute:#5b6675;--line:#d9dfe9;--acc:#2457d6;--code:#101826;--codeink:#e6edf7}
+@media (prefers-color-scheme:dark){:root{--bg:#141a24;--card:#1c2431;--ink:#e8edf5;--mute:#9aa7ba;--line:#2e3a4d;--acc:#7fa4ff;--code:#0b0f17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+main{max-width:800px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 2rem/1.2 Georgia,serif;margin:0 0 8px}
+h2{font:700 1.3rem/1.3 Georgia,serif;margin:0 0 12px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0}
+.meta{color:var(--mute)}
+pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+code{font:0.92em ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="meta">Uso interno docente — non linkata dal sito studenti</p>
+  <h1>Mini Calcolatrice + Convertitore di valuta — Soluzioni</h1>
+</header>
+
+<section>
+  <h2>Domande di verifica con risposte</h2>
+  <ol>
+    <li>Cosa restituisce <code>.value</code> di un input? Sempre una stringa.</li>
+    <li>Perché lo <code>&lt;script&gt;</code> va in fondo al body? Perché gli elementi devono esistere prima che il JS li cerchi.</li>
+    <li>Differenza tra <code>.value</code> e <code>.textContent</code>? <code>.value</code> legge i campi di input/select; <code>.textContent</code> scrive/legge il testo di un elemento.</li>
+    <li>Perché <code>addEventListener("click", calculate)</code> e non <code>calculate()</code>? Con le parentesi la funzione parte subito; senza, parte solo al click.</li>
+    <li>Cosa significa <code>rates[from]</code> se <code>from = "GBP"</code>? Il valore <code>0.85</code>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Soluzioni delle parti da completare</h2>
+  <p>Parole mancanti nell'ordine: <code>"num2"</code>, <code>num2Input</code>, <code>a * b</code>, <code>"click"</code> · <code>"toCurrency"</code>, <code>to</code>, <code>convert</code>.</p>
+</section>
+
+<section>
+  <h2>Soluzioni degli esercizi</h2>
+  <h3>Esercizio 1 — resto (%)</h3>
+  <pre><code>} else if (op === "%") {
+  result = a % b;
+}</code></pre>
+
+  <h3>Esercizio 2 — JPY</h3>
+  <p>HTML: aggiungere <code>&lt;option value="JPY"&gt;JPY&lt;/option&gt;</code> nei due select. JS: aggiungere <code>JPY: 160</code> in <code>rates</code>.</p>
+
+  <h3>Esercizio 3 — colore negativo</h3>
+  <pre><code>calcResult.textContent = "Risultato: " + result;
+if (result &lt; 0) {
+  calcResult.style.color = "red";
+} else {
+  calcResult.style.color = "black";
+}</code></pre>
+
+  <h3>Esercizio 4 — Scambia valute</h3>
+  <p>HTML: <code>&lt;button id="swapButton"&gt;⇄&lt;/button&gt;</code></p>
+  <pre><code>const swapButton = document.getElementById("swapButton");
+
+function swap() {
+  const temp = fromSelect.value;
+  fromSelect.value = toSelect.value;
+  toSelect.value = temp;
+}
+
+swapButton.addEventListener("click", swap);</code></pre>
+</section>
+</main>
+</body>
+</html>

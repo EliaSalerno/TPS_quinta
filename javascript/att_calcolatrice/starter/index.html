@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcolatrice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <div class="screen">
+      <div id="expression" class="expression" aria-hidden="true"></div>
+      <div id="display" class="display" role="status" aria-live="polite">0</div>
+    </div>
+
+    <div id="keys" class="keys">
+      <button class="key key-function" data-action="clear" data-key="Escape">C</button>
+      <button class="key key-function" data-action="backspace" data-key="Backspace" aria-label="Cancella ultima cifra">⌫</button>
+      <button class="key key-function" data-action="percent" data-key="%" aria-label="Percentuale">%</button>
+      <button class="key key-operator" data-action="operator" data-value="/" data-key="/" aria-label="Diviso">÷</button>
+
+      <button class="key" data-action="digit" data-value="7" data-key="7">7</button>
+      <button class="key" data-action="digit" data-value="8" data-key="8">8</button>
+      <button class="key" data-action="digit" data-value="9" data-key="9">9</button>
+      <button class="key key-operator" data-action="operator" data-value="*" data-key="*" aria-label="Per">×</button>
+
+      <button class="key" data-action="digit" data-value="4" data-key="4">4</button>
+      <button class="key" data-action="digit" data-value="5" data-key="5">5</button>
+      <button class="key" data-action="digit" data-value="6" data-key="6">6</button>
+      <button class="key key-operator" data-action="operator" data-value="-" data-key="-" aria-label="Meno">−</button>
+
+      <button class="key" data-action="digit" data-value="1" data-key="1">1</button>
+      <button class="key" data-action="digit" data-value="2" data-key="2">2</button>
+      <button class="key" data-action="digit" data-value="3" data-key="3">3</button>
+      <button class="key key-operator" data-action="operator" data-value="+" data-key="+" aria-label="Più">+</button>
+
+      <button class="key key-function" data-action="sign" aria-label="Cambia segno">±</button>
+      <button class="key" data-action="digit" data-value="0" data-key="0">0</button>
+      <button class="key" data-action="decimal" data-key="." aria-label="Virgola">,</button>
+      <button class="key key-equals" data-action="equals" data-key="Enter" aria-label="Uguale">=</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

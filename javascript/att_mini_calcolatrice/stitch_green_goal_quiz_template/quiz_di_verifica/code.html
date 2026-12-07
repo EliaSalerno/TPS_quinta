@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz di Verifica — Quaderno Web 5ª</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8F2326',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A83636',
+        'on-primary-container': '#FFEDEB',
+        'secondary': '#93B7F0',
+        'on-secondary': '#0A2244',
+        'secondary-container': '#1D3154',
+        'on-secondary-container': '#D6E4FF',
+        'tertiary': '#E09F67',
+        'on-tertiary': '#3A1E05',
+        'tertiary-container': '#4D2C10',
+        'on-tertiary-container': '#FFE3C9',
+        'success': '#6CD4AD',
+        'on-success': '#093626',
+        'success-container': '#13382C',
+        'on-success-container': '#B2ECD6',
+        'error': '#FF8984',
+        'on-error': '#5C090D',
+        'error-container': '#4D1619',
+        'on-error-container': '#FFDAD7',
+        'background': '#0B121E',
+        'on-background': '#E6EDF7',
+        'surface': '#0B121E',
+        'surface-dim': '#080E17',
+        'surface-bright': '#1E2B42',
+        'surface-container-lowest': '#111B2E',
+        'surface-container-low': '#142035',
+        'surface-container': '#19263E',
+        'surface-container-high': '#202F4B',
+        'surface-container-highest': '#283959',
+        'on-surface': '#E6EDF7',
+        'on-surface-variant': '#A9B8CE',
+        'outline': '#7D8FA8',
+        'outline-variant': '#2C3B57',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'code': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Outfit:wght@500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-gradient-to-br from-surface via-surface-container-low to-surface-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="border-b border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="../obiettivi/ObiettiviMiniprogetto.html" class="inline-flex items-center gap-3 text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Quaderno Web 5ª</span>
+            <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">HTML · CSS · JavaScript</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigazione principale" class="flex items-center gap-2">
+          <a href="../obiettivi/ObiettiviMiniprogetto.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">checklist</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Obiettivi</span>
+          </a>
+          <a href="QuizVerifica.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary-container text-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quiz di verifica</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Quiz Workspace -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 md:px-6 py-8 md:py-12 flex flex-col gap-8">
+
+      <!-- Page Intro & Topic Selector -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <a href="../obiettivi/ObiettiviMiniprogetto.html" class="inline-flex items-center gap-1.5 font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span>Torna agli obiettivi</span>
+          </a>
+          <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verifica a step singolo</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Quiz di verifica</h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+          Scegli se affrontare tutte le domande o concentrarti su un singolo modulo. Ogni risposta mostra subito la spiegazione.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Argomento quiz">
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-topic="all" aria-pressed="true" type="button" class="topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">Tutti (6)</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-topic="HTML" aria-pressed="false" type="button" class="topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">HTML</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-topic="CSS" aria-pressed="false" type="button" class="topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">CSS</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-topic="JS" aria-pressed="false" type="button" class="topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="font-code text-label-sm" data-design-text-token="label-sm">JavaScript</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Question Card -->
+      <section id="quiz-stage" aria-live="polite">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8 flex flex-col gap-6 shadow-sm">
+          <!-- Question Meta & Progress Bar -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="question-counter" class="font-code text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">DOMANDA 1 DI 6 · HTML</span>
+              <span id="score-counter" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-code text-label-sm tabular-nums" data-design-text-token="label-sm">Punteggio: 0</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full rounded-full bg-primary transition-colors duration-surface-enter ease-surface-enter" style="width: 16%;"></div>
+            </div>
+          </div>
+
+          <!-- Question Text & Optional Code Snippet -->
+          <div class="flex flex-col gap-4">
+            <h2 id="question-text" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+              Quale attributo collega in modo esplicito una &lt;label&gt; al suo campo &lt;input&gt; per migliorare accessibilità e usabilità?
+            </h2>
+            <pre id="question-code" class="hidden bg-surface-container-low border border-outline-variant rounded p-4 overflow-x-auto"><code class="font-code text-code-sm text-on-surface"></code></pre>
+          </div>
+
+          <!-- Answer Options -->
+          <div id="options-list" class="flex flex-col gap-3">
+            <!-- Populated by JS, with initial static fallback rendered cleanly -->
+            <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-btn w-full text-left bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex items-center justify-between gap-4 hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">L&#39;attributo for sulla label uguale all&#39;attributo id dell&#39;input</span>
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">A</span>
+            </button>
+          </div>
+
+          <!-- Immediate Feedback Box -->
+          <div id="feedback-box" class="hidden rounded-md p-4 border">
+            <div class="flex items-start gap-3">
+              <span id="feedback-icon" class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-1">
+                <span id="feedback-title" class="font-label text-label-lg" data-design-text-token="label-lg">Risposta corretta</span>
+                <p id="feedback-text" class="font-body text-body-md" data-design-text-token="body-md"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Controls -->
+          <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant">
+            <button id="restart-inline-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ricomincia</span>
+            </button>
+
+            <!-- COMPONENT: button-primary-disabled -->
+            <button id="next-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Prossima domanda</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Final Result Summary (hidden until quiz finishes) -->
+      <section id="quiz-summary" class="hidden" aria-live="polite">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8 flex flex-col gap-6 shadow-sm">
+          <header class="flex flex-col gap-2">
+            <span class="font-code text-label-sm text-secondary" data-design-text-token="label-sm">RISULTATO FINALE</span>
+            <h2 id="summary-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Verifica completata</h2>
+            <p id="summary-subtext" class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg"></p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">RISPOSTE CORRETTE</span>
+              <span id="summary-score" class="font-headline text-headline-lg-mobile md:text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">0 / 6</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span class="font-code text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PERCENTUALE</span>
+              <span id="summary-percent" class="font-headline text-headline-lg-mobile md:text-headline-lg text-secondary tabular-nums" data-design-text-token="headline-lg">0%</span>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-outline-variant">
+            <a href="../obiettivi/ObiettiviMiniprogetto.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-lowest text-secondary border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Torna agli obiettivi</span>
+            </a>
+
+            <button id="summary-restart-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ripeti quiz</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared App Shell Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest mt-auto">
+      <div class="max-w-6xl mx-auto px-4 md:px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Template didattico HTML · CSS · JS — Classe 5ª Informatica</span>
+        <a href="../obiettivi/ObiettiviMiniprogetto.html" class="font-code text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">← Torna agli obiettivi</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          module: 'HTML',
+          text: 'Quale attributo collega in modo esplicito una <label> al suo campo <input> per migliorare accessibilità e usabilità?',
+          code: '',
+          options: [
+            "L'attributo for sulla label uguale all'attributo id dell'input",
+            "L'attributo name sulla label uguale al type dell'input",
+            "L'attributo class condiviso tra label e input",
+            "L'attributo placeholder inserito dentro la label"
+          ],
+          correct: 0,
+          explanation: "L'attributo for sulla <label> deve corrispondere esattamente all'id dell'<input>: così il clic sull'etichetta attiva il campo e gli screen reader leggono il collegamento."
+        },
+        {
+          module: 'HTML',
+          text: 'Quale elemento semantico identifica il contenuto principale e unico della pagina, escludendo header e footer ripetuti?',
+          code: '',
+          options: [
+            '<div id="wrapper">',
+            '<main>',
+            '<section>',
+            '<article>'
+          ],
+          correct: 1,
+          explanation: '<main> racchiude il contenuto centrale della pagina e permette ai dispositivi assistivi di saltare direttamente al blocco principale.'
+        },
+        {
+          module: 'CSS',
+          text: 'Cosa fa questa dichiarazione CSS Grid sulle colonne di una griglia di card?',
+          code: 'grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));',
+          options: [
+            'Crea sempre 3 colonne fisse da 260px ciascuna',
+            'Adatta automaticamente il numero di colonne mantenendo una larghezza minima di 260px',
+            'Nasconde le card che superano i 260px su mobile',
+            'Imposta tutte le righe a un altezza fissa di 260px'
+          ],
+          correct: 1,
+          explanation: 'repeat(auto-fit, minmax(260px, 1fr)) dispone tante colonne quante ne entrano nello spazio disponibile senza scendere sotto i 260px.'
+        },
+        {
+          module: 'CSS',
+          text: 'Qual è il vantaggio principale di usare custom properties (--colore-primario) dentro :root rispetto a valori esadecimali ripetuti?',
+          code: '',
+          options: [
+            'Riduce il peso del file HTML',
+            'Permette di aggiornare il tema in un solo punto ed ereditarlo ovunque',
+            'Abilita automaticamente le animazioni 3D',
+            'Sostituisce la necessità del selettore di classe'
+          ],
+          correct: 1,
+          explanation: 'Le variabili CSS definite in :root centralizzano i token visivi e possono essere aggiornate dinamicamente anche via JavaScript.'
+        },
+        {
+          module: 'JS',
+          text: 'Quale metodo restituisce tutti gli elementi del DOM che corrispondono a un selettore CSS, sotto forma di NodeList?',
+          code: '',
+          options: [
+            'document.getElementById()',
+            'document.querySelector()',
+            'document.querySelectorAll()',
+            'document.createElement()'
+          ],
+          correct: 2,
+          explanation: 'querySelectorAll() restituisce una NodeList statica con tutti gli elementi corrispondenti; querySelector() si ferma al primo.'
+        },
+        {
+          module: 'JS',
+          text: 'Perché conviene racchiudere localStorage.getItem() in un blocco try/catch quando si sviluppa un miniprogetto?',
+          code: 'try {\n  const data = JSON.parse(localStorage.getItem("stato"));\n} catch (err) {\n  // fallback sicuro\n}',
+          options: [
+            'Perché localStorage funziona solo con file PHP',
+            'Per evitare blocchi se lo storage è disabilitato o se il JSON salvato non è valido',
+            'Perché JSON.parse richiede una chiamata asincrona',
+            'Per svuotare automaticamente la cache del browser'
+          ],
+          correct: 1,
+          explanation: 'In contesti con restrizioni di sicurezza o dati corrotti, localStorage o JSON.parse possono lanciare eccezioni che try/catch gestisce senza interrompere lo script.'
+        }
+      ];
+
+      let activeTopic = 'all';
+      let currentPool = [...QUESTIONS];
+      let currentIndex = 0;
+      let score = 0;
+      let answered = false;
+
+      const topicChips = Array.from(document.querySelectorAll('.topic-chip'));
+      const quizStage = document.getElementById('quiz-stage');
+      const quizSummary = document.getElementById('quiz-summary');
+      const questionCounter = document.getElementById('question-counter');
+      const scoreCounter = document.getElementById('score-counter');
+      const quizProgressBar = document.getElementById('quiz-progress-bar');
+      const questionText = document.getElementById('question-text');
+      const questionCode = document.getElementById('question-code');
+      const optionsList = document.getElementById('options-list');
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackText = document.getElementById('feedback-text');
+      const nextBtn = document.getElementById('next-btn');
+      const restartInlineBtn = document.getElementById('restart-inline-btn');
+      const summaryRestartBtn = document.getElementById('summary-restart-btn');
+      const summaryScore = document.getElementById('summary-score');
+      const summaryPercent = document.getElementById('summary-percent');
+      const summarySubtext = document.getElementById('summary-subtext');
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      function startQuiz(topic) {
+        activeTopic = topic;
+        currentPool = topic === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.module === topic);
+        currentIndex = 0;
+        score = 0;
+        quizSummary.classList.add('hidden');
+        quizStage.classList.remove('hidden');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        answered = false;
+        const q = currentPool[currentIndex];
+        const total = currentPool.length;
+        const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+        questionCounter.textContent = 'DOMANDA ' + (currentIndex + 1) + ' DI ' + total + ' · ' + q.module;
+        scoreCounter.textContent = 'Punteggio: ' + score;
+        quizProgressBar.style.width = pct + '%';
+        questionText.textContent = q.text;
+
+        if (q.code) {
+          questionCode.classList.remove('hidden');
+          questionCode.querySelector('code').textContent = q.code;
+        } else {
+          questionCode.classList.add('hidden');
+          questionCode.querySelector('code').textContent = '';
+        }
+
+        feedbackBox.classList.add('hidden');
+        nextBtn.disabled = true;
+        nextBtn.querySelector('span').textContent = currentIndex === total - 1 ? 'Vedi risultato' : 'Prossima domanda';
+
+        optionsList.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.componentId = 'card-interactive-2';
+          btn.dataset.componentType = 'card';
+          btn.dataset.componentVariant = 'interactive';
+          btn.className = 'option-btn w-full text-left bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex items-center justify-between gap-4 hover:bg-surface-container-low hover:border-primary transition-colors duration-state-change ease-state-change';
+          btn.innerHTML =
+            '<span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg"></span>' +
+            '<span class="font-code text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">' + LETTERS[idx] + '</span>';
+          btn.querySelector('span').textContent = optText;
+          btn.addEventListener('click', () => handleAnswer(idx));
+          optionsList.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(selectedIdx) {
+        if (answered) return;
+        answered = true;
+        const q = currentPool[currentIndex];
+        const isCorrect = selectedIdx === q.correct;
+        if (isCorrect) score++;
+
+        scoreCounter.textContent = 'Punteggio: ' + score;
+
+        const buttons = Array.from(optionsList.querySelectorAll('.option-btn'));
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.correct) {
+            btn.className = 'option-btn w-full text-left bg-success-container border border-success rounded-md p-4 flex items-center justify-between gap-4';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className = 'option-btn w-full text-left bg-error-container border border-error rounded-md p-4 flex items-center justify-between gap-4';
+          } else {
+            btn.className = 'option-btn w-full text-left bg-surface-container-low border border-outline-variant rounded-md p-4 flex items-center justify-between gap-4 opacity-60';
+          }
+        });
+
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'rounded-md p-4 border border-success bg-success-container text-on-success-container';
+          feedbackIcon.textContent = 'check_circle';
+          feedbackTitle.textContent = 'Risposta corretta';
+        } else {
+          feedbackBox.className = 'rounded-md p-4 border border-error bg-error-container text-on-error-container';
+          feedbackIcon.textContent = 'error';
+          feedbackTitle.textContent = 'Risposta da rivedere';
+        }
+        feedbackText.textContent = q.explanation;
+        nextBtn.disabled = false;
+      }
+
+      function showSummary() {
+        quizStage.classList.add('hidden');
+        quizSummary.classList.remove('hidden');
+        const total = currentPool.length;
+        const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+        summaryScore.textContent = score + ' / ' + total;
+        summaryPercent.textContent = pct + '%';
+        summarySubtext.textContent = pct >= 60
+          ? 'Ottimo lavoro: hai consolidato i concetti principali del modulo selezionato.'
+          : 'Buon tentativo: rivedi le card degli obiettivi corrispondenti e riprova la verifica.';
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < currentPool.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showSummary();
+        }
+      });
+
+      restartInlineBtn.addEventListener('click', () => startQuiz(activeTopic));
+      summaryRestartBtn.addEventListener('click', () => startQuiz(activeTopic));
+
+      topicChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const topic = chip.dataset.topic;
+          topicChips.forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change'
+              : 'topic-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+          });
+          startQuiz(topic);
+        });
+      });
+
+      startQuiz('all');
+    })();
+  </script>
+
+
+</body></html>
