@@ -591,10 +591,10 @@ function handleKey(key) {
           <h3>Perché funziona così</h3>
           <p>La virgola è gestita come carattere <code>"."</code> dentro la stringa di stato (comodo per <code>Number()</code> dopo), ma <code>updateDisplay()</code> la mostra come <code>","</code>. <code>slice(0, -1)</code> è il modo più semplice per "togliere l'ultimo carattere". Il flag <code>waitingForSecond</code> prepara il terreno al passo successivo: quando sarà <code>true</code>, la prossima cifra deve ricominciare un numero nuovo.</p>
 
-          <details>
+          <!-- <details style="display: none">
             <summary>Riservato al docente — soluzioni Passo 2</summary>
             <p>Blank nell'ordine: (1) <code>.</code> (la riga diventa <code>currentInput = "0.";</code>) · (2) <code>includes</code> · (3) <code>false</code> · (4) <code>slice</code> · (5) <code>"-"</code>.</p>
-          </details>
+          </details> -->
         </article>
 
         <!-- CARD 6: PASSO 3 -->
@@ -1102,7 +1102,7 @@ updateDisplay();</code></pre>
             <li><strong>Sfida (event delegation):</strong> sostituisci il <code>forEach</code> con un solo listener sul contenitore <code>#keys</code> usando <code>event.target.closest(".key")</code>.</li>
           </ol>
 
-          <details>
+          <details style="display: none;">
             <summary>Riservato al docente — soluzioni esercizi</summary>
             <h4>Esercizio 1</h4>
             <div class="code-block"><div class="code-bar"><span class="code-lang">JavaScript</span><button type="button" class="copy-btn" aria-label="Copia il codice">Copia</button></div>
