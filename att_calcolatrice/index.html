@@ -23,8 +23,9 @@
           </span>
         </a>
         <nav class="top-nav" aria-label="Navigazione principale">
+          <a href="../index.html">Home</a>
           <a href="#obiettivi" data-target="obiettivi">Attività</a>
-          <a href="#quiz" data-target="quiz">Quiz di verifica</a>
+          <a href="../index.html#quiz">Quiz</a>
         </nav>
       </div>
     </header>
@@ -37,7 +38,7 @@
         <p>Costruiremo una calcolatrice non scientifica <strong>simile a quella reale</strong>: solo pulsanti (niente <code>&lt;select&gt;</code>), display che si aggiorna, operazioni concatenate e gestione degli errori. Prima di usare ogni nuovo strumento JavaScript lo spiegheremo in teoria.</p>
         <div class="intro-actions">
           <button type="button" class="btn btn-primary" data-target="obiettivi">Inizia dall'attività</button>
-          <button type="button" class="btn btn-secondary" data-target="quiz">Vai al quiz finale</button>
+          <a class="btn btn-secondary" href="../index.html#quiz">Vai ai quiz</a>
         </div>
       </section>
 
@@ -53,11 +54,10 @@
         <button type="button" class="index-chip" data-target="errori" aria-current="false">Errori comuni</button>
         <button type="button" class="index-chip" data-target="esercizi" aria-current="false">Esercizi</button>
         <button type="button" class="index-chip" data-target="test" aria-current="false">Collaudo</button>
-        <button type="button" class="index-chip" data-target="quiz" aria-current="false">Quiz</button>
         <div class="card-progress">
-          <span id="card-progress-caption">Card 1 di 12</span>
+          <span id="card-progress-caption">Card 1 di 11</span>
           <div class="progress-track" aria-hidden="true">
-            <div id="card-progress-bar" class="progress-fill" style="width: 8%;"></div>
+            <div id="card-progress-bar" class="progress-fill" style="width: 9%;"></div>
           </div>
         </div>
       </nav>
@@ -1219,71 +1219,6 @@ keysContainer.addEventListener("click", function (event) {
             </table>
           </div>
         </article>
-
-        <!-- CARD 12: QUIZ -->
-        <article class="card" id="quiz" tabindex="-1" hidden>
-          <header class="card-head">
-            <span class="eyebrow">Card 12 · Verifica</span>
-            <h2>Quiz — Calcolatrice a pulsanti</h2>
-          </header>
-          <p class="quiz-intro">10 domande casuali: 2 per ognuno dei 5 argomenti. Le domande cambiano a ogni avvio e vengono evitate le ripetizioni recenti. Scegli una risposta e leggi la spiegazione.</p>
-
-          <div class="quiz-shell">
-            <div class="quiz-top">
-              <span id="question-counter" class="quiz-counter">Domanda 1 di 10</span>
-              <span id="score-counter" class="quiz-score">Punteggio: 0</span>
-            </div>
-            <div class="progress-track quiz-progress-track" aria-hidden="true">
-              <div id="quiz-progress-bar" class="progress-fill" style="width: 10%;"></div>
-            </div>
-
-            <p id="quiz-loading" class="quiz-loading">Caricamento del quiz...</p>
-
-            <section id="quiz-stage" hidden>
-              <h3 id="question-text" class="question-text"></h3>
-              <pre id="question-code" class="question-code" hidden><code></code></pre>
-              <div id="options-list" class="options-list" aria-label="Opzioni di risposta"></div>
-
-              <div id="feedback-box" class="feedback" aria-live="polite" aria-atomic="true" hidden>
-                <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
-                <div>
-                  <p id="feedback-title" class="feedback-title"></p>
-                  <p id="feedback-text" class="feedback-text"></p>
-                </div>
-              </div>
-
-              <div class="quiz-actions">
-                <button id="next-btn" type="button" class="btn btn-primary" disabled>Avanti</button>
-              </div>
-            </section>
-
-            <section id="quiz-summary" hidden aria-live="polite">
-              <span class="eyebrow">Risultato finale</span>
-              <h3 class="summary-heading">Verifica completata</h3>
-              <p id="summary-message" class="summary-message"></p>
-
-              <div class="summary-grid">
-                <div class="stat">
-                  <span>Risposte corrette</span>
-                  <strong id="summary-score">0 / 10</strong>
-                </div>
-                <div class="stat">
-                  <span>Percentuale</span>
-                  <strong id="summary-percent">0%</strong>
-                </div>
-              </div>
-
-              <div id="summary-topics" class="summary-topics"></div>
-
-              <div class="quiz-actions">
-                <button id="new-quiz-btn" type="button" class="btn btn-secondary">Nuovo quiz</button>
-                <button id="back-theory-btn" type="button" class="btn btn-primary" data-target="teoria">Torna alla teoria</button>
-              </div>
-            </section>
-
-            <div id="quiz-error" class="quiz-error" hidden></div>
-          </div>
-        </article>
       </div>
 
       <div class="card-controls">
@@ -1295,13 +1230,11 @@ keysContainer.addEventListener("click", function (event) {
     <footer class="site-footer">
       <div class="app-shell footer-inner">
         <span>Template didattico HTML · CSS · JS — Classe 5ª Informatica</span>
-        <a href="#quiz" data-target="quiz">Vai al quiz →</a>
+        <a href="../index.html">Torna alla home →</a>
       </div>
     </footer>
   </div>
 
-  <script src="js/questions.js"></script>
-  <script src="js/quiz.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

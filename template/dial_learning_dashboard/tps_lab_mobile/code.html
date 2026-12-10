@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="it" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TPS / LAB — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#62E8A2',
+        'on-accent': '#003920',
+        'dark-primary': '#A6FFC9',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#62E8A2',
+        'dark-on-primary-container': '#003920',
+        'dark-secondary': '#A0D2B1',
+        'dark-on-secondary': '#053821',
+        'dark-secondary-container': '#235238',
+        'dark-on-secondary-container': '#BBEECC',
+        'dark-tertiary': '#FFE8D3',
+        'dark-on-tertiary': '#472A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#09100B',
+        'dark-on-background': '#DDE4DC',
+        'dark-surface': '#0E1510',
+        'dark-surface-container-lowest': '#09100B',
+        'dark-surface-container-low': '#121A14',
+        'dark-surface-container': '#161D18',
+        'dark-surface-container-high': '#1E2721',
+        'dark-surface-container-highest': '#27332B',
+        'dark-on-surface': '#EBF3EA',
+        'dark-on-surface-variant': '#A6ADA6',
+        'dark-outline': '#6D7A70',
+        'dark-outline-variant': '#27332B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'dial-rotate': '450ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dial-rotate': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dial-rotate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 232, 162, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 232, 162, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .switch-transition {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch-dragging {
+      transition: none !important;
+    }
+    .content-transition {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out;
+    }
+  </style>
+</head>
+<body class="bg-black text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container min-h-[884px] p-gutter-sm flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full flex-1 flex flex-col rounded-lg border border-dark-outline-variant bg-dark-surface overflow-hidden">
+
+    <!-- Compact Mobile Header -->
+    <header class="w-full border-b border-dark-outline-variant bg-dark-surface px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">memory</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-tight">TPS / LAB</span>
+      </div>
+
+      <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">CLASSE 5ª</span>
+      </span>
+    </header>
+
+    <!-- Top Swipeable Switch Bar (Replaces Desktop Rotary Knob) -->
+    <section class="bg-dark-surface-container-high border-b border-dark-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Modalità attiva" class="inline-block w-2 h-2 rounded-full bg-dark-primary-container"></span>
+          <span id="active-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary uppercase">TEORIA ATTIVA</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">SCORRI O TOCCA</span>
+      </div>
+
+      <!-- Interactive 4-Segment Sliding Switch Track -->
+      <div id="mode-switch" role="tablist" tabindex="0" aria-label="Interruttore modalità a 4 sezioni" class="relative w-full h-11 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-xs grid grid-cols-4 items-center select-none touch-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <!-- Sliding Mint Thumb -->
+        <div id="switch-thumb" class="absolute top-1 bottom-1 left-1 w-[calc(25%-2px)] rounded-full bg-dark-primary-container switch-transition pointer-events-none" style="box-shadow: 0 0 12px rgba(98, 232, 162, 0.35);"></div>
+
+        <!-- Teoria -->
+        <button id="btn-switch-teoria" type="button" class="relative z-10 h-full flex items-center justify-center rounded-full focus-visible:outline-none">
+          <span id="switch-label-teoria" data-design-text-token="body-sm" class="font-label text-body-sm font-semibold text-dark-on-primary-container transition-colors duration-state-change">Teoria</span>
+        </button>
+
+        <!-- Pratica -->
+        <button id="btn-switch-pratica" type="button" class="relative z-10 h-full flex items-center justify-center rounded-full focus-visible:outline-none">
+          <span id="switch-label-pratica" data-design-text-token="body-sm" class="font-label text-body-sm font-medium text-dark-on-surface-variant transition-colors duration-state-change">Pratica</span>
+        </button>
+
+        <!-- Quiz -->
+        <button id="btn-switch-quiz" type="button" class="relative z-10 h-full flex items-center justify-center rounded-full focus-visible:outline-none">
+          <span id="switch-label-quiz" data-design-text-token="body-sm" class="font-label text-body-sm font-medium text-dark-on-surface-variant transition-colors duration-state-change">Quiz</span>
+        </button>
+
+        <!-- Libera -->
+        <button id="btn-switch-libera" type="button" class="relative z-10 h-full flex items-center justify-center rounded-full focus-visible:outline-none">
+          <span id="switch-label-libera" data-design-text-token="body-sm" class="font-label text-body-sm font-medium text-dark-on-surface-variant transition-colors duration-state-change">Libera</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Swipeable Content Area -->
+    <main id="swipe-area" class="flex-1 p-gutter-md flex flex-col gap-gutter-lg bg-dark-surface touch-pan-y overflow-x-hidden">
+
+      <div id="swipe-content" class="flex flex-col gap-gutter-lg content-transition">
+        <!-- Hero Presentation Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative overflow-hidden rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg hero-grid-bg">
+          <!-- Subtle Stylized Microchip Watermark -->
+          <svg class="absolute -right-6 -bottom-6 w-36 h-36 pointer-events-none opacity-35" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="40" y="40" width="80" height="80" rx="10" fill="#0E1510" stroke="#3D4A41" stroke-width="1.5"></rect>
+            <rect x="56" y="56" width="48" height="48" rx="6" fill="#161D18" stroke="#62E8A2" stroke-width="1.25"></rect>
+            <circle cx="80" cy="80" r="3.5" fill="#62E8A2"></circle>
+            <path d="M60 28 V40 M80 24 V40 M100 28 V40 M60 120 V132 M80 120 V136 M100 120 V132" stroke="#62E8A2" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M28 60 H40 M24 80 H40 M28 100 H40 M120 60 H132 M120 80 H136 M120 100 H132" stroke="#62E8A2" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+
+          <div class="relative z-10 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-primary-container text-dark-on-primary-container">
+                <span id="hero-badge-text" data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">01 / TEORIA</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">PROGRAMMA DI QUINTA</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 id="hero-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+                Tecnologie e progettazione.
+              </h1>
+              <p id="hero-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                Sistemi distribuiti, protocolli e servizi web: i concetti chiave del programma di quinta.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <span class="w-6 h-px bg-dark-outline-variant" aria-hidden="true"></span>
+              <span id="hero-footer-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">01–04 / SCHEDE DI RIPASSO</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Section Header + Stacked Cards -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="section-eyebrow" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">01 / MATERIALI</span>
+              <h2 id="section-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Moduli di teoria</h2>
+            </div>
+
+            <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant">
+              <span id="section-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">04 MODULI</span>
+            </span>
+          </div>
+
+          <div id="cards-grid" class="grid grid-cols-1 gap-gutter-sm items-stretch">
+            <!-- Populated by script -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Module / Level Detail Modal -->
+  <div id="module-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-dark-background/85">
+    <div class="w-full max-w-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary-container uppercase">01 / NODI E PROCESSI</span>
+          <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Sistemi distribuiti</h3>
+        </div>
+        <button id="modal-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chiudi finestra" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p id="modal-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+
+      <div class="rounded bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">ARGOMENTI DEL PERCORSO</span>
+        <ul id="modal-topics" class="flex flex-col gap-gutter-xs font-body text-body-sm text-dark-on-surface"></ul>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="modal-cancel" type="button" class="px-gutter-md py-gutter-sm rounded border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Chiudi</span>
+        </button>
+        <a id="modal-action" href="#apri-scheda" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">open_in_new</span>
+          <span id="modal-action-text" data-design-text-token="label-lg" class="font-label text-label-lg">Apri scheda</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="8060afa9aedba27b===../../images/card_gif_teoria.jpg|||8060afa9aedba27b===../../images/card_gif_teoria.jpg|||8060afa9aedba27b===../../images/card_gif_teoria.jpg|||8060afa9aedba27b===../../images/card_gif_teoria.jpg|||cbcbb624e2871dc9===../../images/diff_level_1.jpg|||c79188f09806d2f4===../../images/diff_level_2.jpg|||92ca716aeb54cf59===../../images/diff_level_3.jpg|||462507af522d3d15===../../images/diff_level_4.jpg|||0e662647ecfe10eb===../../images/card_gif_quiz.jpg|||0e662647ecfe10eb===../../images/card_gif_quiz.jpg|||0e662647ecfe10eb===../../images/card_gif_quiz.jpg|||0e662647ecfe10eb===../../images/card_gif_quiz.jpg|||490eab6c8804b5cd===../../images/card_gif_libera.jpg|||490eab6c8804b5cd===../../images/card_gif_libera.jpg">
+    (function () {
+      const DATA = {
+        teoria: {
+          badge: "01 / TEORIA",
+          title: "Tecnologie e progettazione.",
+          subtitle: "Sistemi distribuiti, protocolli e servizi web: i concetti chiave del programma di quinta.",
+          footerTag: "01–04 / SCHEDE DI RIPASSO",
+          eyebrow: "01 / MATERIALI",
+          heading: "Moduli di teoria",
+          count: "04 MODULI",
+          statusText: "TEORIA ATTIVA",
+          actionLabel: "Apri scheda",
+          items: [
+            {
+              num: "01",
+              tag: "NODI E PROCESSI",
+              title: "Sistemi distribuiti",
+              desc: "Processi su nodi diversi cooperano scambiando messaggi. La rete introduce ritardi e guasti parziali.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrD3IBJNZD5Sps5ZXrl6qK994EQojwKLjTKhHCKQL8zWP0YrFeJ0P2RDV_VunPlevZKMnO-sgx_tEPNZj6aqqc-h-smJQNMzchzJQ9Oy1-iiBznC4HSfSkElmElqSHjC77YGJgpC7zLAg65IzB8kRvwRFyPviCz9KA6c_eMuELuPaJMC6jG8_Icu8kMi3boisJ_MoK4wmDI041ra8xAnDvVI125gqdPCItQqM6MaJRUqEGE50aA4vO5Qq5c",
+              gifAlt: "Anteprima GIF teoria 1",
+              topics: [
+                "Architetture client–server e peer-to-peer",
+                "Latenza, partizioni di rete e teorema CAP",
+                "Sincronizzazione logica e scambio di messaggi"
+              ]
+            },
+            {
+              num: "02",
+              tag: "TCP / UDP",
+              title: "Socket e protocolli",
+              desc: "TCP offre un flusso ordinato e affidabile; UDP invia datagrammi senza garanzie di consegna.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrD3IBJNZD5Sps5ZXrl6qK994EQojwKLjTKhHCKQL8zWP0YrFeJ0P2RDV_VunPlevZKMnO-sgx_tEPNZj6aqqc-h-smJQNMzchzJQ9Oy1-iiBznC4HSfSkElmElqSHjC77YGJgpC7zLAg65IzB8kRvwRFyPviCz9KA6c_eMuELuPaJMC6jG8_Icu8kMi3boisJ_MoK4wmDI041ra8xAnDvVI125gqdPCItQqM6MaJRUqEGE50aA4vO5Qq5c",
+              gifAlt: "Anteprima GIF teoria 2",
+              topics: [
+                "Three-way handshake e controllo di flusso TCP",
+                "Datagrammi UDP per streaming e bassa latenza",
+                "Porte effimere, binding e ciclo di vita del socket"
+              ]
+            },
+            {
+              num: "03",
+              tag: "RICHIESTA / RISPOSTA",
+              title: "Architettura client–server",
+              desc: "Il client avvia la richiesta; il server ascolta su una porta e risponde. Ogni connessione TCP ha due endpoint.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrD3IBJNZD5Sps5ZXrl6qK994EQojwKLjTKhHCKQL8zWP0YrFeJ0P2RDV_VunPlevZKMnO-sgx_tEPNZj6aqqc-h-smJQNMzchzJQ9Oy1-iiBznC4HSfSkElmElqSHjC77YGJgpC7zLAg65IzB8kRvwRFyPviCz9KA6c_eMuELuPaJMC6jG8_Icu8kMi3boisJ_MoK4wmDI041ra8xAnDvVI125gqdPCItQqM6MaJRUqEGE50aA4vO5Qq5c",
+              gifAlt: "Anteprima GIF teoria 3",
+              topics: [
+                "Server iterativi vs server concorrenti multithread",
+                "Gestione delle connessioni e timeout di rete",
+                "Serializzazione dei messaggi tra client e server"
+              ]
+            },
+            {
+              num: "04",
+              tag: "HTTP / JSON",
+              title: "Servizi web e API REST",
+              desc: "Le risorse hanno un URL: GET legge, POST crea. Gli esiti si leggono nei codici di stato HTTP.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrD3IBJNZD5Sps5ZXrl6qK994EQojwKLjTKhHCKQL8zWP0YrFeJ0P2RDV_VunPlevZKMnO-sgx_tEPNZj6aqqc-h-smJQNMzchzJQ9Oy1-iiBznC4HSfSkElmElqSHjC77YGJgpC7zLAg65IzB8kRvwRFyPviCz9KA6c_eMuELuPaJMC6jG8_Icu8kMi3boisJ_MoK4wmDI041ra8xAnDvVI125gqdPCItQqM6MaJRUqEGE50aA4vO5Qq5c",
+              gifAlt: "Anteprima GIF teoria 4",
+              topics: [
+                "Metodi HTTP (GET, POST, PUT, DELETE) e idempotenza",
+                "Struttura di richieste e risposte in formato JSON",
+                "Codici di stato 2xx, 4xx e 5xx nelle API REST"
+              ]
+            }
+          ]
+        },
+        pratica: {
+          badge: "02 / PRATICA",
+          title: "Laboratorio e codice.",
+          subtitle: "Esercitazioni guidate su socket, protocolli di rete, architetture client–server e API REST.",
+          footerTag: "01–04 / ESERCITAZIONI GUIDATE",
+          eyebrow: "02 / LABORATORIO",
+          heading: "Livelli di pratica",
+          count: "04 LIVELLI",
+          statusText: "PRATICA ATTIVA",
+          actionLabel: "Avvia livello",
+          items: [
+            {
+              num: "01",
+              tag: "PING & LATENZA",
+              title: "Simulatore di rete",
+              desc: "Misura tempi di risposta e perdita pacchetti tra nodi distribuiti su topologie simulate.",
+              difficultyImg: "https://lh3.googleusercontent.com/aida/ALJJyrCQBlopM4Ano9Ds1HaWb_g-2_2Io6e4RfgxvzBhS7Xxi_FkXgDFFumSRwJuyKBzD2y2Gof9Urnd-a79lq4lsZHxu3xHriwI9gAlNd_ikv1S4YSUq3f5aO2Q8VjfTtiOEyh99ZaB1P7GR2QZpE7TU6mwZN-M68wBKnHGCh1cGH2AhXTgJEBM9zqmfzRJJnA60peeIEAJOGe6k5LzoM02F1vLjqRmaCyZmUfhFhF5gSjt00dusEyQOg",
+              difficultyAlt: "Difficoltà livello 1",
+              topics: [
+                "Analisi RTT e jitter su collegamenti multi-hop",
+                "Simulazione di guasto parziale su un nodo intermedio",
+                "Verifica della riconnessione automatica"
+              ]
+            },
+            {
+              num: "02",
+              tag: "PYTHON / C",
+              title: "Socket TCP/UDP",
+              desc: "Implementa un server echo multithread e confronta la trasmissione con datagrammi UDP.",
+              difficultyImg: "https://lh3.googleusercontent.com/aida/ALJJyrAcFFOmmYtQaUbXeBxAmrbc4xaUhknm1xMe52ZsvTm2zJTiCwIT4NQ7Olkztu8zFpEPDd8BVxZDYT6E_2OOFWXoYvnknWzBAtKtQxDJ8yzVa8DMJnyV9Npt_J5boSqbdXgX5-Sfc-5z_fyiKu36riyrFY76oBIAdhb69AwOV1z0UDabdMb1QrQj_js1Qb_ZOQLovrdsmPeIAxT9D8tnpnjsfgm9AD-IRbVIUxZ5l-yFwOzty5ifmg",
+              difficultyAlt: "Difficoltà livello 2",
+              topics: [
+                "Creazione socket AF_INET con SOCK_STREAM e SOCK_DGRAM",
+                "Gestione buffer di ricezione e chiusura pulita",
+                "Test di invio pacchetti con Wireshark / netcat"
+              ]
+            },
+            {
+              num: "03",
+              tag: "PORTA 8080",
+              title: "Client–server live",
+              desc: "Costruisci una sessione di handshake e gestisci connessioni concorrenti con timeout.",
+              difficultyImg: "https://lh3.googleusercontent.com/aida/ALJJyrBmCHk7-gw0TACFFBTJtMCFMxIUC_t9m-EW7nHDNeE_w46fJ7r08LR96Q15B5uUgDSq3jEC_bkj1Vfr4swXeZKfUHPhAQzQEtF9Sv4RLqKODUGjo_O1z7RYSYjE2NE9Jq4GxEPP8w7J9-0bTYlHHVlL7nMneNpglzHFmNgmYG4uGJBWRQO6mWZFu4gvTZBUXdj83ZrllZuQ_ySRS3dWEU8dYUfRvpu8VUt-EEiojswnT2IIxXkpXQ",
+              difficultyAlt: "Difficoltà livello 3",
+              topics: [
+                "Server concorrente con thread pool su porta locale",
+                "Protocollo applicativo testuale con comandi strutturati",
+                "Gestione errori di connessione e disconnessione client"
+              ]
+            },
+            {
+              num: "04",
+              tag: "ENDPOINTS",
+              title: "API REST & JSON",
+              desc: "Progetta e testa route GET/POST con payload JSON e codici di stato HTTP reali.",
+              difficultyImg: "https://lh3.googleusercontent.com/aida/ALJJyrAj8NpaMGAmT6O5SfsVVJtpUefosg6rO8542AbZjoF1lr292qgVSK_ezA2Tb6kfj-7fHc5gtcCq1b-QvlqutWoHR0J3rjo2zq9Xklwnu4I4rjYNBhm4gNSgY75oKMBrtz18ZN26scKuxtqHrYeOeKtRRkJ-AjdFxnD4PqLlAVBMlBW686SEjy3WYhm4YigFPRL4xodqx_XeIzVzZG_BiOerTqYQZxWh1HduVRZxlAetYQ",
+              difficultyAlt: "Difficoltà livello 4",
+              topics: [
+                "Definizione endpoint CRUD per una risorsa di laboratorio",
+                "Validazione del corpo JSON e risposta 201 Created / 400",
+                "Verifica automatica con richieste HTTP client"
+              ]
+            }
+          ]
+        },
+        quiz: {
+          badge: "03 / QUIZ",
+          title: "Verifica e ripasso.",
+          subtitle: "Domande a risposta multipla in stile pixel per mettere alla prova i concetti chiave.",
+          footerTag: "01–04 / VERIFICA RAPIDA",
+          eyebrow: "03 / VERIFICA",
+          heading: "Quiz di valutazione",
+          count: "05 DOMANDE",
+          statusText: "QUIZ ATTIVO",
+          actionLabel: "Apri quiz",
+          items: [
+            {
+              num: "01",
+              tag: "PIXEL QUIZ",
+              title: "Quiz completo (5 domande)",
+              desc: "Affronta tutte le domande su sistemi distribuiti, TCP/UDP, client–server e API REST.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrDLjuBwfeevNfD7B7r-2LkTFjdAGZHUiC0Jxcpwv1XW0ghy1LZ3cGsKAaNch16p1lDTG3vZ_qPLzXlgVlvCXFmU2oUIZqdTVjN5Rz5vmFMN4Ez730Ah5toJzaEsosF0UGmnJIc3Ra1Bw-ShQbXXG0Vn0O5_NYmD5bA9UaecW1RC0r_3dMNEL3fX8et5nUqmhiQfYpRFeyKjyAAFVk5Im24GCGQuodrbJix6DgOS4u3Xc_AMrjKhyLS3",
+              gifAlt: "Anteprima GIF quiz 1",
+              href: "../tps-lab-quiz-mobile/TpsLabQuizMobile.html"
+            },
+            {
+              num: "02",
+              tag: "SISTEMI DISTRIBUITI",
+              title: "Teorema CAP e nodi",
+              desc: "Verifica la comprensione di partizioni di rete, coerenza e disponibilità.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrDLjuBwfeevNfD7B7r-2LkTFjdAGZHUiC0Jxcpwv1XW0ghy1LZ3cGsKAaNch16p1lDTG3vZ_qPLzXlgVlvCXFmU2oUIZqdTVjN5Rz5vmFMN4Ez730Ah5toJzaEsosF0UGmnJIc3Ra1Bw-ShQbXXG0Vn0O5_NYmD5bA9UaecW1RC0r_3dMNEL3fX8et5nUqmhiQfYpRFeyKjyAAFVk5Im24GCGQuodrbJix6DgOS4u3Xc_AMrjKhyLS3",
+              gifAlt: "Anteprima GIF quiz 2",
+              href: "../tps-lab-quiz-mobile/TpsLabQuizMobile.html"
+            },
+            {
+              num: "03",
+              tag: "TCP / UDP",
+              title: "Handshake e socket",
+              desc: "Metti alla prova i concetti di three-way handshake, endpoint e porte.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrDLjuBwfeevNfD7B7r-2LkTFjdAGZHUiC0Jxcpwv1XW0ghy1LZ3cGsKAaNch16p1lDTG3vZ_qPLzXlgVlvCXFmU2oUIZqdTVjN5Rz5vmFMN4Ez730Ah5toJzaEsosF0UGmnJIc3Ra1Bw-ShQbXXG0Vn0O5_NYmD5bA9UaecW1RC0r_3dMNEL3fX8et5nUqmhiQfYpRFeyKjyAAFVk5Im24GCGQuodrbJix6DgOS4u3Xc_AMrjKhyLS3",
+              gifAlt: "Anteprima GIF quiz 3",
+              href: "../tps-lab-quiz-mobile/TpsLabQuizMobile.html"
+            },
+            {
+              num: "04",
+              tag: "HTTP / REST",
+              title: "Codici di stato e metodi",
+              desc: "Riconosci subito i codici 201, 404, 503 e l'idempotenza di GET e PUT.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrDLjuBwfeevNfD7B7r-2LkTFjdAGZHUiC0Jxcpwv1XW0ghy1LZ3cGsKAaNch16p1lDTG3vZ_qPLzXlgVlvCXFmU2oUIZqdTVjN5Rz5vmFMN4Ez730Ah5toJzaEsosF0UGmnJIc3Ra1Bw-ShQbXXG0Vn0O5_NYmD5bA9UaecW1RC0r_3dMNEL3fX8et5nUqmhiQfYpRFeyKjyAAFVk5Im24GCGQuodrbJix6DgOS4u3Xc_AMrjKhyLS3",
+              gifAlt: "Anteprima GIF quiz 4",
+              href: "../tps-lab-quiz-mobile/TpsLabQuizMobile.html"
+            }
+          ]
+        },
+        libera: {
+          badge: "04 / LIBERA",
+          title: "Sezione riservata.",
+          subtitle: "Spazio libero pronto per essere assegnato a un nuovo modulo o strumento futuro.",
+          footerTag: "SLOT 04 / DA ASSEGNARE",
+          eyebrow: "04 / SLOT LIBERO",
+          heading: "Spazio personalizzabile",
+          count: "IN ATTESA",
+          statusText: "SEZIONE LIBERA",
+          actionLabel: "Assegna contenuto",
+          items: [
+            {
+              num: "01",
+              tag: "SLOT LIBERO",
+              title: "Modulo da assegnare",
+              desc: "Questa sezione è riservata per collegare nuovi materiali o strumenti in futuro.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrAsdyhZmyw237EPNN75RohAwBfSBJPwDSEU9WBVVEO3UClpnYK28CvIiqsc0gium_zCTaXDM4qE_ptj7fE79LeQpZCVBQsUwf9vrDGSlkvG3JvgafIsF8uoA7tceGB9BedwOZ2_662RSVBGo3PrEprQKq6SqUG-0EFsmbb34DDg2T-IWKp3zjxxlWuzAFvWgMNQEwBfESr170YuSg4-9UBF6dBHthQGWKOy3J22DcCdt3ZV_FikKr35XNc",
+              gifAlt: "Anteprima GIF libera 1",
+              topics: [
+                "Posizione 04 sull'interruttore",
+                "Pronta per nuovi contenuti didattici",
+                "Configurabile in autonomia"
+              ]
+            },
+            {
+              num: "02",
+              tag: "SLOT LIBERO",
+              title: "Risorsa da definire",
+              desc: "Spazio disponibile per dispense, link esterni o esercizi aggiuntivi.",
+              gifImg: "https://lh3.googleusercontent.com/aida/ALJJyrAsdyhZmyw237EPNN75RohAwBfSBJPwDSEU9WBVVEO3UClpnYK28CvIiqsc0gium_zCTaXDM4qE_ptj7fE79LeQpZCVBQsUwf9vrDGSlkvG3JvgafIsF8uoA7tceGB9BedwOZ2_662RSVBGo3PrEprQKq6SqUG-0EFsmbb34DDg2T-IWKp3zjxxlWuzAFvWgMNQEwBfESr170YuSg4-9UBF6dBHthQGWKOy3J22DcCdt3ZV_FikKr35XNc",
+              gifAlt: "Anteprima GIF libera 2",
+              topics: [
+                "Slot predisposto nel layout",
+                "Stessa struttura a card cliccabili"
+              ]
+            }
+          ]
+        }
+      };
+
+      const MODES = ["teoria", "pratica", "quiz", "libera"];
+      let currentMode = "teoria";
+
+      const modeSwitch = document.getElementById("mode-switch");
+      const switchThumb = document.getElementById("switch-thumb");
+      const switchLabels = {
+        teoria: document.getElementById("switch-label-teoria"),
+        quiz: document.getElementById("switch-label-quiz"),
+        pratica: document.getElementById("switch-label-pratica"),
+        libera: document.getElementById("switch-label-libera")
+      };
+      const activeStatusText = document.getElementById("active-status-text");
+
+      const swipeArea = document.getElementById("swipe-area");
+      const swipeContent = document.getElementById("swipe-content");
+      const cardsGrid = document.getElementById("cards-grid");
+
+      const heroBadgeText = document.getElementById("hero-badge-text");
+      const heroTitle = document.getElementById("hero-title");
+      const heroSubtitle = document.getElementById("hero-subtitle");
+      const heroFooterTag = document.getElementById("hero-footer-tag");
+      const sectionEyebrow = document.getElementById("section-eyebrow");
+      const sectionHeading = document.getElementById("section-heading");
+      const sectionCount = document.getElementById("section-count");
+
+      const modal = document.getElementById("module-modal");
+      const modalTag = document.getElementById("modal-tag");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const modalTopics = document.getElementById("modal-topics");
+      const modalActionText = document.getElementById("modal-action-text");
+      const modalClose = document.getElementById("modal-close");
+      const modalCancel = document.getElementById("modal-cancel");
+
+      function renderCards(mode) {
+        const cfg = DATA[mode];
+        cardsGrid.innerHTML = "";
+        cfg.items.forEach((item) => {
+          const card = document.createElement("a");
+          card.href = item.href ? item.href : `#${mode}-${item.num}`;
+          card.setAttribute("data-component-id", "card-interactive");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "interactive");
+          card.className = "group flex flex-col justify-between rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md hover:bg-dark-surface-container hover:border-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change";
+
+          const thumbImg = item.gifImg || item.difficultyImg;
+          const thumbAlt = item.gifAlt || item.difficultyAlt || "Anteprima";
+          const difficultySlot = thumbImg
+            ? `<div class="w-11 h-11 rounded-sm border border-dark-outline-variant bg-dark-surface-container-lowest overflow-hidden shrink-0">
+                 <img src="${thumbImg}" alt="${thumbAlt}" class="w-full h-full object-cover">
+               </div>`
+            : "";
+
+          card.innerHTML = `
+            <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary-container">${item.num}</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">${item.tag}</span>
+            </header>
+            <div class="flex items-end justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface group-hover:text-dark-primary transition-colors duration-state-change">${item.title}</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">${item.desc}</p>
+              </div>
+              ${difficultySlot}
+            </div>
+          `;
+
+          if (!item.href) {
+            card.addEventListener("click", (e) => {
+              e.preventDefault();
+              openModal(item, cfg.actionLabel);
+            });
+          }
+
+          cardsGrid.appendChild(card);
+        });
+      }
+
+      function openModal(item, actionLabel) {
+        modalTag.textContent = `${item.num} / ${item.tag}`;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modalActionText.textContent = actionLabel;
+        modalTopics.innerHTML = "";
+        (item.topics || []).forEach((t) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center gap-gutter-sm";
+          li.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-dark-primary-container shrink-0"></span><span>${t}</span>`;
+          modalTopics.appendChild(li);
+        });
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modalCancel.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      function applySwitchVisual(mode) {
+        switchThumb.classList.remove("switch-dragging");
+        const idx = MODES.indexOf(mode);
+        switchThumb.style.transform = `translateX(${idx * 100}%)`;
+        MODES.forEach((m) => {
+          if (m === mode) {
+            switchLabels[m].className = "font-label text-body-sm font-semibold text-dark-on-primary-container transition-colors duration-state-change";
+          } else {
+            switchLabels[m].className = "font-label text-body-sm font-medium text-dark-on-surface-variant transition-colors duration-state-change";
+          }
+        });
+      }
+
+      function setMode(mode, animateSlide = false) {
+        const oldIdx = MODES.indexOf(currentMode);
+        const newIdx = MODES.indexOf(mode);
+        const changed = oldIdx !== newIdx;
+        currentMode = mode;
+        applySwitchVisual(mode);
+
+        const cfg = DATA[mode];
+        if (animateSlide && changed) {
+          const dir = newIdx > oldIdx ? -16 : 16;
+          swipeContent.style.opacity = "0";
+          swipeContent.style.transform = `translateX(${dir}px)`;
+          setTimeout(() => {
+            heroBadgeText.textContent = cfg.badge;
+            heroTitle.textContent = cfg.title;
+            heroSubtitle.textContent = cfg.subtitle;
+            heroFooterTag.textContent = cfg.footerTag;
+            sectionEyebrow.textContent = cfg.eyebrow;
+            sectionHeading.textContent = cfg.heading;
+            sectionCount.textContent = cfg.count;
+            activeStatusText.textContent = cfg.statusText;
+            renderCards(mode);
+            swipeContent.style.transform = `translateX(${-dir}px)`;
+            requestAnimationFrame(() => {
+              swipeContent.style.opacity = "1";
+              swipeContent.style.transform = "translateX(0px)";
+            });
+          }, 120);
+        } else {
+          heroBadgeText.textContent = cfg.badge;
+          heroTitle.textContent = cfg.title;
+          heroSubtitle.textContent = cfg.subtitle;
+          heroFooterTag.textContent = cfg.footerTag;
+          sectionEyebrow.textContent = cfg.eyebrow;
+          sectionHeading.textContent = cfg.heading;
+          sectionCount.textContent = cfg.count;
+          activeStatusText.textContent = cfg.statusText;
+          renderCards(mode);
+        }
+      }
+
+      MODES.forEach((m) => {
+        document.getElementById(`btn-switch-${m}`).addEventListener("click", (e) => {
+          if (switchDragged) return;
+          e.stopPropagation();
+          setMode(m, true);
+        });
+      });
+
+      modeSwitch.addEventListener("keydown", (e) => {
+        const idx = MODES.indexOf(currentMode);
+        if (e.key === "ArrowRight" || e.key === " ") {
+          e.preventDefault();
+          setMode(MODES[(idx + 1) % MODES.length], true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setMode(MODES[(idx - 1 + MODES.length) % MODES.length], true);
+        }
+      });
+
+      // Finger-drag directly on the top 4-segment switch track
+      let switchDragging = false;
+      let switchDragged = false;
+      let switchStartX = 0;
+      let currentProgress = 0;
+
+      modeSwitch.addEventListener("pointerdown", (e) => {
+        switchDragging = true;
+        switchDragged = false;
+        switchStartX = e.clientX;
+        modeSwitch.setPointerCapture(e.pointerId);
+        switchThumb.classList.add("switch-dragging");
+      });
+
+      modeSwitch.addEventListener("pointermove", (e) => {
+        if (!switchDragging) return;
+        const dx = e.clientX - switchStartX;
+        if (Math.abs(dx) > 6) switchDragged = true;
+        const segWidth = (modeSwitch.getBoundingClientRect().width - 8) / 4;
+        const base = MODES.indexOf(currentMode) * 100;
+        const deltaPct = (dx / segWidth) * 100;
+        currentProgress = Math.max(0, Math.min(300, base + deltaPct));
+        switchThumb.style.transform = `translateX(${currentProgress}%)`;
+      });
+
+      function endSwitchDrag() {
+        if (!switchDragging) return;
+        switchDragging = false;
+        switchThumb.classList.remove("switch-dragging");
+        if (switchDragged) {
+          const targetIdx = Math.max(0, Math.min(3, Math.round(currentProgress / 100)));
+          setMode(MODES[targetIdx], true);
+          setTimeout(() => { switchDragged = false; }, 50);
+        } else {
+          applySwitchVisual(currentMode);
+        }
+      }
+
+      modeSwitch.addEventListener("pointerup", endSwitchDrag);
+      modeSwitch.addEventListener("pointercancel", endSwitchDrag);
+
+      // Horizontal finger swipe anywhere on the main content area
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let trackingSwipe = false;
+
+      swipeArea.addEventListener("pointerdown", (e) => {
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+        trackingSwipe = true;
+      });
+
+      swipeArea.addEventListener("pointerup", (e) => {
+        if (!trackingSwipe) return;
+        trackingSwipe = false;
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          const idx = MODES.indexOf(currentMode);
+          if (dx < 0 && idx < MODES.length - 1) {
+            setMode(MODES[idx + 1], true);
+          } else if (dx > 0 && idx > 0) {
+            setMode(MODES[idx - 1], true);
+          }
+        }
+      });
+
+      swipeArea.addEventListener("pointercancel", () => {
+        trackingSwipe = false;
+      });
+
+      setMode("teoria", false);
+    })();
+  </script>
+
+
+</body></html>

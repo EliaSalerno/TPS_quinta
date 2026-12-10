@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="it" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TPS / LAB — Quiz (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#62E8A2',
+        'on-accent': '#003920',
+        'dark-primary': '#A6FFC9',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#62E8A2',
+        'dark-on-primary-container': '#003920',
+        'dark-secondary': '#A0D2B1',
+        'dark-on-secondary': '#053821',
+        'dark-secondary-container': '#235238',
+        'dark-on-secondary-container': '#BBEECC',
+        'dark-tertiary': '#FFE8D3',
+        'dark-on-tertiary': '#472A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#09100B',
+        'dark-on-background': '#DDE4DC',
+        'dark-surface': '#0E1510',
+        'dark-surface-container-lowest': '#09100B',
+        'dark-surface-container-low': '#121A14',
+        'dark-surface-container': '#161D18',
+        'dark-surface-container-high': '#1E2721',
+        'dark-surface-container-highest': '#27332B',
+        'dark-on-surface': '#EBF3EA',
+        'dark-on-surface-variant': '#A6ADA6',
+        'dark-outline': '#6D7A70',
+        'dark-outline-variant': '#27332B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'dial-rotate': '450ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dial-rotate': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dial-rotate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .pixel-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 232, 162, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 232, 162, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .pixel-shadow {
+      box-shadow: 4px 4px 0px #09100B;
+    }
+    .pixel-shadow-mint {
+      box-shadow: 4px 4px 0px #62E8A2;
+    }
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #09100B;
+    }
+  </style>
+</head>
+<body class="bg-black text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container min-h-[1024px] p-gutter-md md:p-gutter-lg flex flex-col justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Dark-Green Desk Container (Pixel Frame) -->
+  <div class="w-full max-w-7xl mx-auto flex flex-col rounded-none border-2 border-dark-outline-variant bg-dark-surface overflow-hidden pixel-shadow">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b-2 border-dark-outline-variant bg-dark-surface px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../tps-lab-hub/TpsLabHub.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:border-dark-primary-container hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">HOME</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-none bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0 border-2 border-dark-on-primary-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">memory</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-tight">TPS / LAB</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-dark-on-surface-variant uppercase">MODALITÀ VERIFICA · PIXEL QUIZ</span>
+        <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant text-dark-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">CLASSE 5ª</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Column: Pixel Question Box + 4 Multiple Choice Cards -->
+      <section class="lg:col-span-8 p-gutter-xl flex flex-col gap-gutter-xl bg-dark-surface">
+
+        <!-- Pixel Question Presentation Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative overflow-hidden rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant p-gutter-xl pixel-grid-bg pixel-shadow">
+          <!-- 8-bit Pixel Chip Watermark (Right Side) -->
+          <svg class="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-32 h-32 pointer-events-none opacity-45" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="5" y="1" width="1" height="2" fill="#62E8A2"></rect>
+            <rect x="10" y="1" width="1" height="2" fill="#62E8A2"></rect>
+            <rect x="5" y="13" width="1" height="2" fill="#62E8A2"></rect>
+            <rect x="10" y="13" width="1" height="2" fill="#62E8A2"></rect>
+            <rect x="1" y="5" width="2" height="1" fill="#62E8A2"></rect>
+            <rect x="1" y="10" width="2" height="1" fill="#62E8A2"></rect>
+            <rect x="13" y="5" width="2" height="1" fill="#62E8A2"></rect>
+            <rect x="13" y="10" width="2" height="1" fill="#62E8A2"></rect>
+            <rect x="3" y="3" width="10" height="10" fill="#161D18"></rect>
+            <rect x="3" y="3" width="10" height="1" fill="#62E8A2"></rect>
+            <rect x="3" y="12" width="10" height="1" fill="#62E8A2"></rect>
+            <rect x="3" y="3" width="1" height="10" fill="#62E8A2"></rect>
+            <rect x="12" y="3" width="1" height="10" fill="#62E8A2"></rect>
+            <rect x="6" y="6" width="4" height="4" fill="#235238"></rect>
+            <rect x="7" y="7" width="2" height="2" fill="#62E8A2"></rect>
+          </svg>
+
+          <div class="relative z-10 max-w-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container">
+                <span id="quiz-q-badge" data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">DOMANDA 01 / 05</span>
+              </span>
+              <span id="quiz-topic-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">SISTEMI DISTRIBUITI</span>
+            </div>
+
+            <h1 id="quiz-question" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+              Quale affermazione descrive correttamente il compromesso del teorema CAP in presenza di una partizione di rete?
+            </h1>
+
+            <!-- Stepped Pixel Progress Bar -->
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs" aria-label="Avanzamento quiz">
+              <span id="prog-0" class="h-2.5 flex-1 bg-dark-primary-container border border-dark-outline-variant"></span>
+              <span id="prog-1" class="h-2.5 flex-1 bg-dark-surface-container border border-dark-outline-variant"></span>
+              <span id="prog-2" class="h-2.5 flex-1 bg-dark-surface-container border border-dark-outline-variant"></span>
+              <span id="prog-3" class="h-2.5 flex-1 bg-dark-surface-container border border-dark-outline-variant"></span>
+              <span id="prog-4" class="h-2.5 flex-1 bg-dark-surface-container border border-dark-outline-variant"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Answers Section Header -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary-container uppercase">[ INPUT ]</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Scegli una risposta</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">4 OPZIONI · 1 CORRETTA</span>
+        </div>
+
+        <!-- 2x2 Grid of 4 Pixel Answer Cards -->
+        <div id="answers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Populated by script -->
+        </div>
+
+        <!-- Feedback & Next Question Bar (Shown after answering) -->
+        <div id="feedback-bar" class="hidden rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md pixel-shadow">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="feedback-status" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary-container uppercase">RISPOSTA CORRETTA · +25 PTS</span>
+            <p id="feedback-explain" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+          </div>
+          <button id="btn-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container hover:bg-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change">
+            <span id="btn-next-label" data-design-text-token="label-lg" class="font-label text-label-lg">Prossima domanda</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Distinct Dark-Green Pixel HUD Sidebar -->
+      <aside class="lg:col-span-4 border-t-2 lg:border-t-0 lg:border-l-2 border-dark-outline-variant bg-dark-surface-container-high p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b-2 border-dark-outline-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">HUD / 02</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Pannello punteggio</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Rispondi alle 5 domande di ripasso.</p>
+        </div>
+
+        <!-- Pixel Score Readout Box -->
+        <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md pixel-shadow">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">PUNTEGGIO</span>
+            <span class="material-symbols-outlined text-dark-primary-container text-headline-md" aria-hidden="true">videogame_asset</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="hud-score" data-design-text-token="display-lg" class="font-mono text-display-lg text-dark-primary-container tabular-nums">000</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant uppercase">PTS</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">CORRETTE</span>
+              <span id="hud-correct" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface tabular-nums">0 / 5</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">SERIE</span>
+              <span id="hud-streak" data-design-text-token="title-md" class="font-mono text-title-md text-dark-primary tabular-nums">x0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pixel Question Map -->
+        <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">MAPPA DOMANDE</span>
+          <div id="hud-map" class="grid grid-cols-5 gap-gutter-xs">
+            <div class="h-9 flex items-center justify-center border-2 border-dark-primary-container bg-dark-secondary-container font-mono text-mono-sm text-dark-on-surface">01</div>
+            <div class="h-9 flex items-center justify-center border-2 border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant">02</div>
+            <div class="h-9 flex items-center justify-center border-2 border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant">03</div>
+            <div class="h-9 flex items-center justify-center border-2 border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant">04</div>
+            <div class="h-9 flex items-center justify-center border-2 border-dark-outline-variant bg-dark-surface-container font-mono text-mono-sm text-dark-on-surface-variant">05</div>
+          </div>
+        </div>
+
+        <!-- Restart Button -->
+        <button id="btn-restart" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg uppercase">Ricomincia quiz</span>
+          <span class="material-symbols-outlined text-dark-primary-container text-headline-md" aria-hidden="true">refresh</span>
+        </button>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          topic: "SISTEMI DISTRIBUITI",
+          question: "Quale affermazione descrive correttamente il compromesso del teorema CAP in presenza di una partizione di rete?",
+          options: [
+            "Il sistema deve scegliere tra coerenza immediata (C) e disponibilità (A).",
+            "Il sistema garantisce sempre sia la coerenza sia la disponibilità totale.",
+            "La latenza di rete si azzera automaticamente su tutti i nodi attivi.",
+            "I nodi passano dal protocollo TCP al protocollo UDP senza perdita dati."
+          ],
+          correct: 0,
+          explain: "In caso di partizione di rete (P), un sistema distribuito deve scegliere tra restituire dati sempre coerenti (C) o rimanere sempre disponibile (A)."
+        },
+        {
+          topic: "SOCKET E PROTOCOLLI",
+          question: "Perché il protocollo TCP utilizza il three-way handshake prima di trasmettere i dati?",
+          options: [
+            "Per comprimere i pacchetti JSON prima dell'invio.",
+            "Per sincronizzare i numeri di sequenza e confermare che entrambi gli endpoint siano pronti.",
+            "Per assegnare un indirizzo IP pubblico al server locale.",
+            "Per evitare l'uso delle porte di rete durante la sessione."
+          ],
+          correct: 1,
+          explain: "Lo scambio SYN, SYN-ACK, ACK stabilisce una connessione affidabile e sincronizza i numeri di sequenza tra client e server."
+        },
+        {
+          topic: "ARCHITETTURA CLIENT–SERVER",
+          question: "In una connessione TCP attiva tra client e server, cosa identifica univocamente un endpoint di comunicazione?",
+          options: [
+            "Il solo nome del dominio DNS del server.",
+            "La coppia formata da indirizzo IP e numero di porta.",
+            "L'indirizzo MAC della scheda di rete del client.",
+            "Il codice di stato HTTP restituito nella risposta."
+          ],
+          correct: 1,
+          explain: "Ogni endpoint (socket) è identificato dalla coppia indirizzo IP + porta TCP, permettendo più connessioni sullo stesso host."
+        },
+        {
+          topic: "SERVIZI WEB E API REST",
+          question: "Quale codice di stato HTTP indica che una richiesta POST ha creato con successo una nuova risorsa sul server?",
+          options: [
+            "200 OK",
+            "201 Created",
+            "404 Not Found",
+            "503 Service Unavailable"
+          ],
+          correct: 1,
+          explain: "Il codice 201 Created conferma che la richiesta è stata soddisfatta e ha portato alla creazione di una nuova risorsa."
+        },
+        {
+          topic: "API REST & METODI HTTP",
+          question: "Qual è la caratteristica principale che rende idempotente il metodo HTTP PUT rispetto a POST?",
+          options: [
+            "PUT cifra automaticamente il payload senza usare HTTPS.",
+            "Ripetere la stessa richiesta PUT produce lo stesso stato finale della risorsa.",
+            "PUT può essere usato solo per leggere dati senza modificarli.",
+            "PUT non richiede un URL di destinazione valido."
+          ],
+          correct: 1,
+          explain: "Un metodo è idempotente quando eseguire più volte la stessa richiesta produce lo stesso effetto sul server rispetto a una singola esecuzione."
+        }
+      ];
+
+      const KEYS = ["A", "B", "C", "D"];
+      let currentIdx = 0;
+      let score = 0;
+      let correctCount = 0;
+      let streak = 0;
+      let answered = false;
+      const results = new Array(QUESTIONS.length).fill(null);
+
+      const qBadge = document.getElementById("quiz-q-badge");
+      const topicTag = document.getElementById("quiz-topic-tag");
+      const qText = document.getElementById("quiz-question");
+      const answersGrid = document.getElementById("answers-grid");
+      const feedbackBar = document.getElementById("feedback-bar");
+      const feedbackStatus = document.getElementById("feedback-status");
+      const feedbackExplain = document.getElementById("feedback-explain");
+      const btnNext = document.getElementById("btn-next");
+      const btnNextLabel = document.getElementById("btn-next-label");
+
+      const hudScore = document.getElementById("hud-score");
+      const hudCorrect = document.getElementById("hud-correct");
+      const hudStreak = document.getElementById("hud-streak");
+      const hudMap = document.getElementById("hud-map");
+
+      function updateHud() {
+        hudScore.textContent = String(score).padStart(3, "0");
+        hudCorrect.textContent = `${correctCount} / ${QUESTIONS.length}`;
+        hudStreak.textContent = `x${streak}`;
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const seg = document.getElementById(`prog-${i}`);
+          if (results[i] === true) {
+            seg.className = "h-2.5 flex-1 bg-dark-primary-container border border-dark-outline-variant";
+          } else if (results[i] === false) {
+            seg.className = "h-2.5 flex-1 bg-dark-error border border-dark-outline-variant";
+          } else if (i === currentIdx) {
+            seg.className = "h-2.5 flex-1 bg-dark-secondary border border-dark-outline-variant";
+          } else {
+            seg.className = "h-2.5 flex-1 bg-dark-surface-container border border-dark-outline-variant";
+          }
+        }
+
+        hudMap.innerHTML = "";
+        for (let i = 0; i < QUESTIONS.length; i++) {
+          const cell = document.createElement("div");
+          const num = String(i + 1).padStart(2, "0");
+          let cls = "h-9 flex items-center justify-center border-2 font-mono text-mono-sm ";
+          if (results[i] === true) {
+            cls += "border-dark-primary-container bg-dark-primary-container text-dark-on-primary-container";
+          } else if (results[i] === false) {
+            cls += "border-dark-error bg-dark-error text-dark-on-error";
+          } else if (i === currentIdx) {
+            cls += "border-dark-primary-container bg-dark-secondary-container text-dark-on-surface";
+          } else {
+            cls += "border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant";
+          }
+          cell.className = cls;
+          cell.textContent = num;
+          hudMap.appendChild(cell);
+        }
+      }
+
+      function renderQuestion() {
+        answered = false;
+        feedbackBar.classList.add("hidden");
+        const q = QUESTIONS[currentIdx];
+
+        qBadge.textContent = `DOMANDA ${String(currentIdx + 1).padStart(2, "0")} / 0${QUESTIONS.length}`;
+        topicTag.textContent = q.topic;
+        qText.textContent = q.question;
+
+        answersGrid.innerHTML = "";
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("data-component-id", "card-interactive-2");
+          btn.setAttribute("data-component-type", "card");
+          btn.setAttribute("data-component-variant", "interactive");
+          btn.className = "group text-left flex flex-col justify-between h-full rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant p-gutter-lg hover:bg-dark-surface-container hover:border-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change";
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+              <span data-design-text-token="mono-md" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-md text-dark-primary-container">[${KEYS[idx]}]</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">OPZIONE ${KEYS[idx]}</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">${opt}</p>
+          `;
+
+          btn.addEventListener("click", () => selectAnswer(idx));
+          answersGrid.appendChild(btn);
+        });
+
+        updateHud();
+      }
+
+      function selectAnswer(idx) {
+        if (answered) return;
+        answered = true;
+        const q = QUESTIONS[currentIdx];
+        const isCorrect = idx === q.correct;
+        results[currentIdx] = isCorrect;
+
+        if (isCorrect) {
+          score += 25;
+          correctCount += 1;
+          streak += 1;
+          feedbackStatus.textContent = "RISPOSTA CORRETTA · +25 PTS";
+          feedbackStatus.className = "font-mono text-mono-md text-dark-primary-container uppercase";
+        } else {
+          streak = 0;
+          feedbackStatus.textContent = `RISPOSTA ERRATA · CORRETTA: [${KEYS[q.correct]}]`;
+          feedbackStatus.className = "font-mono text-mono-md text-dark-error uppercase";
+        }
+
+        const buttons = answersGrid.querySelectorAll("button");
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.correct) {
+            b.className = "text-left flex flex-col justify-between h-full rounded-none bg-dark-secondary-container border-2 border-dark-primary-container p-gutter-lg pixel-shadow-mint";
+          } else if (i === idx && !isCorrect) {
+            b.className = "text-left flex flex-col justify-between h-full rounded-none bg-dark-surface-container border-2 border-dark-error p-gutter-lg pixel-shadow";
+          } else {
+            b.className = "text-left flex flex-col justify-between h-full rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant p-gutter-lg opacity-50";
+          }
+        });
+
+        feedbackExplain.textContent = q.explain;
+        btnNextLabel.textContent = currentIdx < QUESTIONS.length - 1 ? "Prossima domanda" : "Vedi risultato finale";
+        feedbackBar.classList.remove("hidden");
+        updateHud();
+      }
+
+      btnNext.addEventListener("click", () => {
+        if (currentIdx < QUESTIONS.length - 1) {
+          currentIdx += 1;
+          renderQuestion();
+        } else {
+          // Show final summary inside question card
+          qBadge.textContent = "QUIZ COMPLETATO";
+          topicTag.textContent = "RIEPILOGO FINALE";
+          qText.textContent = `Hai completato il quiz con ${score} punti (${correctCount} risposte corrette su ${QUESTIONS.length}).`;
+          feedbackBar.classList.add("hidden");
+          answersGrid.innerHTML = "";
+        }
+      });
+
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        currentIdx = 0;
+        score = 0;
+        correctCount = 0;
+        streak = 0;
+        results.fill(null);
+        renderQuestion();
+      });
+
+      renderQuestion();
+    })();
+  </script>
+
+
+</body></html>

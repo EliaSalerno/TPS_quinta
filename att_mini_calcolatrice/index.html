@@ -24,10 +24,10 @@
 								<header id="header">
 									<h1><a href="index.html" id="logo">Quaderno Web 5ª</a></h1>
 									<nav id="nav">
+										<a href="../index.html">Home</a>
 										<a href="#teoria" class="current-page-item" data-target="teoria">Attività</a>
 										<a href="#calcolatrice" data-target="calcolatrice">Calcolatrice</a>
 										<a href="#convertitore" data-target="convertitore">Convertitore</a>
-										<a href="#quiz" data-target="quiz">Quiz</a>
 									</nav>
 								</header>
 
@@ -57,7 +57,7 @@
 									<p><strong>Prerequisiti:</strong> variabili, condizioni, funzioni. <strong>Strumenti:</strong> VS Code + Live Server (oppure CodePen).</p>
 									<div class="intro-actions">
 										<button type="button" class="button" data-target="teoria">Inizia dalla teoria</button>
-										<button type="button" class="button alt" data-target="quiz">Vai al quiz finale</button>
+										<a class="button alt" href="../index.html#quiz">Vai ai quiz</a>
 									</div>
 								</section>
 
@@ -72,9 +72,8 @@
         <button type="button" class="index-chip" data-target="convertitore" aria-current="false">4. Convertitore</button>
         <button type="button" class="index-chip" data-target="errori" aria-current="false">5. Errori comuni</button>
         <button type="button" class="index-chip" data-target="esercizi" aria-current="false">6. Esercizi</button>
-        <button type="button" class="index-chip" data-target="quiz" aria-current="false">7. Quiz</button>
         <div class="card-progress">
-          <span id="card-progress-caption">Card 1 di 7</span>
+          <span id="card-progress-caption">Card 1 di 6</span>
           <div class="progress-track" aria-hidden="true">
             <div id="card-progress-bar" class="progress-fill" style="width: 14%;"></div>
           </div>
@@ -413,70 +412,7 @@ convertButton.addEventListener("click", ___);</code></pre>
           <p class="note"><strong>Nota sui tassi:</strong> quelli nel codice sono valori d'esempio. Un'app reale li scaricherebbe da un servizio online (possibile estensione futura).</p>
         </article>
 
-        <!-- CARD 7: QUIZ -->
-        <article class="card" id="quiz" tabindex="-1" hidden>
-          <header class="card-head">
-            <span class="eyebrow">Parte 5 · Verifica</span>
-            <h2>Quiz</h2>
-          </header>
-
-          <div id="quiz-root">
-            <p id="quiz-loading">Caricamento del quiz…</p>
-
-            <section id="quiz-stage" aria-live="polite" hidden>
-              <div class="quiz-meta">
-                <span id="question-counter" class="eyebrow">Domanda 1 di 10</span>
-                <span id="score-counter" class="score-pill">Punteggio: 0</span>
-              </div>
-              <div class="progress-track quiz-progress" aria-hidden="true">
-                <div id="quiz-progress-bar" class="progress-fill"></div>
-              </div>
-
-              <h3 id="question-text" class="quiz-question-text"></h3>
-              <pre id="question-code" class="quiz-code" hidden><code></code></pre>
-
-              <div id="options-list" class="options-list"></div>
-
-              <div id="feedback-box" class="feedback" aria-live="polite" hidden>
-                <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
-                <div>
-                  <p id="feedback-title" class="feedback-title"></p>
-                  <p id="feedback-text" class="feedback-text"></p>
-                </div>
-              </div>
-
-              <div class="quiz-actions">
-                <button id="next-btn" type="button" class="btn btn-primary" disabled>Avanti</button>
-              </div>
-            </section>
-
-            <section id="quiz-summary" hidden aria-live="polite">
-              <span class="eyebrow">Risultato finale</span>
-              <h3 class="summary-heading">Verifica completata</h3>
-              <p id="summary-message" class="summary-message"></p>
-
-              <div class="summary-grid">
-                <div class="stat">
-                  <span>Risposte corrette</span>
-                  <strong id="summary-score">0 / 10</strong>
-                </div>
-                <div class="stat">
-                  <span>Percentuale</span>
-                  <strong id="summary-percent">0%</strong>
-                </div>
-              </div>
-
-              <div id="summary-topics" class="summary-topics"></div>
-
-              <div class="quiz-actions">
-                <button id="new-quiz-btn" type="button" class="btn btn-secondary">Nuovo quiz</button>
-                <button id="back-theory-btn" type="button" class="btn btn-primary" data-target="teoria">Torna alla teoria</button>
-              </div>
-            </section>
-
-            <div id="quiz-error" class="quiz-error" hidden></div>
-          </div>
-        </article>
+        <!-- CARD 6: ESERCIZI -->
       </div>
 
       <div class="card-controls">
@@ -514,8 +450,6 @@ convertButton.addEventListener("click", ___);</code></pre>
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-			<script src="js/questions.js"></script>
-			<script src="js/quiz.js"></script>
 			<script src="js/app.js"></script>
 	</body>
 </html>

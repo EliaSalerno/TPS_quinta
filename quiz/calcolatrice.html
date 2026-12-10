@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="it" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz · Calcolatrice a pulsanti — TPS / LAB</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#62E8A2',
+        'on-accent': '#003920',
+        'dark-primary': '#A6FFC9',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#62E8A2',
+        'dark-on-primary-container': '#003920',
+        'dark-secondary': '#A0D2B1',
+        'dark-on-secondary': '#053821',
+        'dark-secondary-container': '#235238',
+        'dark-on-secondary-container': '#BBEECC',
+        'dark-tertiary': '#FFE8D3',
+        'dark-on-tertiary': '#472A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#09100B',
+        'dark-on-background': '#DDE4DC',
+        'dark-surface': '#0E1510',
+        'dark-surface-container-lowest': '#09100B',
+        'dark-surface-container-low': '#121A14',
+        'dark-surface-container': '#161D18',
+        'dark-surface-container-high': '#1E2721',
+        'dark-surface-container-highest': '#27332B',
+        'dark-on-surface': '#EBF3EA',
+        'dark-on-surface-variant': '#A6ADA6',
+        'dark-outline': '#6D7A70',
+        'dark-outline-variant': '#27332B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'dial-rotate': '450ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dial-rotate': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dial-rotate': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .pixel-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(98, 232, 162, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 232, 162, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .pixel-shadow { box-shadow: 4px 4px 0px #09100B; }
+    .pixel-shadow-mint { box-shadow: 4px 4px 0px #62E8A2; }
+    .pixel-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #09100B; }
+  </style>
+</head>
+<body class="bg-black text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container min-h-screen p-gutter-md md:p-gutter-lg flex flex-col justify-center">
+
+  <div class="w-full max-w-7xl mx-auto flex flex-col rounded-none border-2 border-dark-outline-variant bg-dark-surface overflow-hidden pixel-shadow">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b-2 border-dark-outline-variant bg-dark-surface px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../index.html#quiz" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:border-dark-primary-container hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">SEZIONE QUIZ</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-none bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shrink-0 border-2 border-dark-on-primary-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">memory</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tracking-tight">TPS / LAB</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-dark-on-surface-variant uppercase">MODALITÀ VERIFICA · PIXEL QUIZ</span>
+        <span data-component-id="badge-outlined" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant text-dark-on-surface-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">CLASSE 5ª</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Column: Question + Answers + Summary -->
+      <section class="lg:col-span-8 p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-lg md:gap-gutter-xl bg-dark-surface">
+
+        <div id="quiz-stage" class="flex flex-col gap-gutter-lg md:gap-gutter-xl">
+          <!-- Pixel Question Presentation Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative overflow-hidden rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant p-gutter-lg md:p-gutter-xl pixel-grid-bg pixel-shadow">
+            <!-- 8-bit Pixel Chip Watermark -->
+            <svg class="hidden md:block absolute right-6 top-1/2 -translate-y-1/2 w-32 h-32 pointer-events-none opacity-45" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="5" y="1" width="1" height="2" fill="#62E8A2"></rect>
+              <rect x="10" y="1" width="1" height="2" fill="#62E8A2"></rect>
+              <rect x="5" y="13" width="1" height="2" fill="#62E8A2"></rect>
+              <rect x="10" y="13" width="1" height="2" fill="#62E8A2"></rect>
+              <rect x="1" y="5" width="2" height="1" fill="#62E8A2"></rect>
+              <rect x="1" y="10" width="2" height="1" fill="#62E8A2"></rect>
+              <rect x="13" y="5" width="2" height="1" fill="#62E8A2"></rect>
+              <rect x="13" y="10" width="2" height="1" fill="#62E8A2"></rect>
+              <rect x="3" y="3" width="10" height="10" fill="#161D18"></rect>
+              <rect x="3" y="3" width="10" height="1" fill="#62E8A2"></rect>
+              <rect x="3" y="12" width="10" height="1" fill="#62E8A2"></rect>
+              <rect x="3" y="3" width="1" height="10" fill="#62E8A2"></rect>
+              <rect x="12" y="3" width="1" height="10" fill="#62E8A2"></rect>
+              <rect x="6" y="6" width="4" height="4" fill="#235238"></rect>
+              <rect x="7" y="7" width="2" height="2" fill="#62E8A2"></rect>
+            </svg>
+
+            <div class="relative z-10 max-w-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container">
+                  <span id="quiz-q-badge" data-design-text-token="mono-md" class="font-mono text-mono-md uppercase">DOMANDA 01 / 10</span>
+                </span>
+                <span id="quiz-topic-tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">ARGOMENTO</span>
+              </div>
+
+              <h1 id="quiz-question" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">
+                Caricamento della domanda…
+              </h1>
+
+              <pre id="quiz-code" class="hidden overflow-x-auto rounded-none border border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md font-mono text-mono-sm text-dark-on-surface-variant whitespace-pre-wrap break-words"><code id="quiz-code-text"></code></pre>
+
+              <div id="prog-bar" class="flex items-center gap-gutter-xs pt-gutter-xs" aria-label="Avanzamento quiz"></div>
+            </div>
+          </article>
+
+          <!-- Answers Section Header -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary-container uppercase">[ INPUT ]</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Scegli una risposta</h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">4 OPZIONI · 1 CORRETTA</span>
+          </div>
+
+          <!-- 2x2 Grid of Answer Cards -->
+          <div id="answers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+
+          <!-- Feedback & Next Question Bar -->
+          <div id="feedback-bar" class="hidden rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md pixel-shadow">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="feedback-status" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary-container uppercase">RISPOSTA CORRETTA · +10 PTS</span>
+              <p id="feedback-explain" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant"></p>
+            </div>
+            <button id="btn-next" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container hover:bg-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="btn-next-label" data-design-text-token="label-lg" class="font-label text-label-lg">Prossima domanda</span>
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div id="quiz-summary" class="hidden flex flex-col gap-gutter-lg">
+          <article class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg md:p-gutter-xl pixel-grid-bg pixel-shadow flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span id="summary-badge" data-design-text-token="mono-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container font-mono text-mono-md uppercase">QUIZ COMPLETATO</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">RIEPILOGO FINALE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">PUNTEGGIO TOTALE</span>
+                <span id="summary-score" data-design-text-token="display-lg" class="font-mono text-display-lg-mobile md:text-display-lg text-dark-primary-container tabular-nums">0 / 100</span>
+              </div>
+              <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">PERCENTUALE</span>
+                <span id="summary-percent" data-design-text-token="display-lg" class="font-mono text-display-lg-mobile md:text-display-lg text-dark-primary-container tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <p id="summary-message" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+
+            <div id="summary-topics" class="flex flex-col gap-gutter-sm rounded-none border border-dark-outline-variant bg-dark-surface-container p-gutter-md"></div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <button id="btn-restart-summary" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-none bg-dark-primary-container text-dark-on-primary-container border-2 border-dark-on-primary-container hover:bg-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ricomincia quiz</span>
+              </button>
+              <a href="../index.html#quiz" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface hover:border-dark-primary-container pixel-shadow pixel-btn transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Torna alla sezione Quiz</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div id="quiz-error" hidden role="alert" class="rounded-none border-2 border-dark-error bg-dark-surface-container p-gutter-lg font-body text-body-sm text-dark-error"></div>
+
+      </section>
+
+      <!-- Right Column: Pixel HUD Sidebar -->
+      <aside class="lg:col-span-4 border-t-2 lg:border-t-0 lg:border-l-2 border-dark-outline-variant bg-dark-surface-container-high p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs pb-gutter-md border-b-2 border-dark-outline-variant">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">HUD / 02 · CALCOLATRICE A PULSANTI</span>
+          <h2 id="quiz-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Quiz · Calcolatrice a pulsanti</h2>
+          <p id="quiz-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Selettori, stato, logica, stringhe e debug.</p>
+        </div>
+
+        <!-- Score Readout -->
+        <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md pixel-shadow">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">PUNTEGGIO</span>
+            <span class="material-symbols-outlined text-dark-primary-container text-headline-md" aria-hidden="true">videogame_asset</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="hud-score" data-design-text-token="display-lg" class="font-mono text-display-lg text-dark-primary-container tabular-nums">000</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant uppercase">PTS</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">CORRETTE</span>
+              <span id="hud-correct" data-design-text-token="title-md" class="font-mono text-title-md text-dark-on-surface tabular-nums">0 / 10</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">SERIE</span>
+              <span id="hud-streak" data-design-text-token="title-md" class="font-mono text-title-md text-dark-primary tabular-nums">x0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Map -->
+        <div class="rounded-none border-2 border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase">MAPPA DOMANDE</span>
+          <div id="hud-map" class="grid grid-cols-5 gap-gutter-xs"></div>
+        </div>
+
+        <!-- Restart -->
+        <button id="btn-restart" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded-none bg-dark-surface-container-low border-2 border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary pixel-shadow pixel-btn transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-mono text-label-lg uppercase">Ricomincia quiz</span>
+          <span class="material-symbols-outlined text-dark-primary-container text-headline-md" aria-hidden="true">refresh</span>
+        </button>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script src="data/questions-calcolatrice.js"></script>
+  <script>
+    window.QUIZ_CONFIG = {
+      id: "calcolatrice",
+      title: "Quiz · Calcolatrice a pulsanti",
+      subtitle: "Selettori, stato, logica, stringhe e debug.",
+      review: {
+        selettori: { href: "../att_calcolatrice/index.html#teoria", label: "Teoria" },
+        stato: { href: "../att_calcolatrice/index.html#passo3", label: "Passo 3" },
+        logica: { href: "../att_calcolatrice/index.html#passo3", label: "Passo 3" },
+        stringhe: { href: "../att_calcolatrice/index.html#passo2", label: "Passo 2" },
+        debug: { href: "../att_calcolatrice/index.html#errori", label: "Errori comuni" }
+      }
+    };
+  </script>
+  <script src="js/quiz-engine.js"></script>
+</body></html>
